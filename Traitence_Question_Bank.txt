@@ -1,0 +1,774 @@
+TRAITENCE — MASTER ASSESSMENT QUESTION BANK V1.0
+20 modules. Original draft items; not validated psychometric instruments.
+STANDARD OPTIONS: 1 Strongly disagree; 2 Disagree; 3 Neither agree nor disagree; 4 Agree; 5 Strongly agree. (R) reverse score = 6 - response. (P) preference, not quality. Allow skip/not applicable; missing is not zero. Dimension score = (mean corrected response - 1) × 25. Require provisionally 80% completion per dimension. Keep keys and dimensions server-side. Objective items: 0/1. Do not report IQ or population percentiles without validation.
+
+MODULE 01 — INTELLIGENCE & COGNITIVE ABILITY (iq)
+Numerical reasoning
+1. What comes next: 3, 8, 15, 24, 35? | 46 / 48 / 50 / 52
+2. What comes next: 2, 6, 18, 54? | 108 / 162 / 216 / 270
+3. Five machines make five products in five minutes. How long would 100 identical machines take to make 100 products? | 5 / 20 / 100 / 500 minutes
+4. A price increases by 20% and then decreases by 20%. What percentage of the original price remains? | 80% / 96% / 100% / 104%
+5. What comes next: 1, 4, 10, 22, 46? | 84 / 90 / 94 / 96
+6. A tank is one-third full. Adding 24 litres makes it two-thirds full. What is its capacity? | 48 / 60 / 72 / 96 litres
+7. The average of five numbers is 18. Removing one number changes the average to 15. Which number was removed? | 18 / 25 / 30 / 35
+8. What comes next: 81, 27, 9, 3? | 0 / 1 / 1.5 / 2
+Deductive reasoning
+9. All Veks are Tors. No Tors are Mips. Can any Vek be a Mip? | Yes / No / Cannot determine
+10. Some artists are engineers. All engineers are graduates. Must some artists be graduates? | Yes / No / Cannot determine
+11. Whenever a machine overheats, its warning light turns on. The light is on. Must the machine be overheating? | Yes / No / Cannot determine from the light alone
+12. A is taller than B. C is shorter than B. D is taller than A. Who is tallest? | A / B / C / D
+13. Three boxes contain apples, oranges or both. Every label is incorrect. From which labelled box should you first draw a fruit to identify all boxes? | Apples / Oranges / Both
+14. Only employees with access cards may enter a room. Riya entered the room in accordance with the rule. What must be true? | She is a manager / She has an access card / She owns the room / None
+15. Exactly one of A and B tells the truth. A says, "B is lying." Who is truthful? | A / B / Cannot determine
+16. All red objects are heavy. Some heavy objects are round. Must some red objects be round? | Yes / No / Cannot determine
+Verbal reasoning
+17. Blueprint is to building as recipe is to what? | Kitchen / Meal / Chef / Ingredient
+18. Which is the odd one out? | Hypothesis / Assumption / Conjecture / Certainty
+19. Scarcity is to abundance as ambiguity is to what? | Clarity / Complexity / Doubt / Silence
+20. Compass is to direction as thermometer is to what? | Pressure / Distance / Temperature / Speed
+21. Which word most closely means "scrutinize"? | Ignore / Examine / Predict / Simplify
+22. Which word is the opposite of "provisional"? | Temporary / Tentative / Permanent / Flexible
+23. Opaque is to transparent as rigid is to what? | Solid / Fragile / Flexible / Heavy
+24. Which is different in meaning? | Adapt / Adjust / Modify / Preserve
+Pattern recognition
+25. What comes next: A, C, F, J, O? | T / U / V / W
+26. What comes next: Z, W, S, N? | G / H / I / J
+27. What comes next: AB, DE, GH, JK? | LM / MN / NO / OP
+28. What comes next: 2A, 4C, 8E, 16G? | 24I / 32H / 32I / 64J
+29. Complete the pattern: 1, 2, 6, 24, 120. | 240 / 360 / 600 / 720
+30. Complete the pattern: 7, 10, 8, 11, 9, 12. | 10 / 13 / 14 / 15
+31. If letters are shifted forward by one position, CAT becomes DBU. What does MIND become? | NJOE / NIOE / MJOE / OJPF
+32. What comes next: B2, D4, H8, P16? Treat the alphabet as circular. | Z32 / F32 / D32 / F24
+Spatial and abstract reasoning
+33. Facing north, you turn right, then right again, then left. Which direction are you facing? | North / South / East / West
+34. A cube is painted on every face and divided into 27 equal smaller cubes. How many have exactly three painted faces? | 4 / 6 / 8 / 12
+35. In the same cube, how many smaller cubes have no painted faces? | 0 / 1 / 3 / 9
+36. A square sheet is folded in half twice along perpendicular axes. One hole is punched away from all folds. How many holes appear when unfolded? | 2 / 3 / 4 / 8
+37. What is the smaller angle between clock hands at 3:30? | 60° / 75° / 90° / 105°
+38. Walk 4 km north, 3 km east and 4 km south. How far are you from the starting point? | 1 / 3 / 4 / 7 km
+39. How many faces does a cube have that do not share an edge with a specified face, excluding that face itself? | 1 / 2 / 3 / 4
+40. An upward arrow rotates 90° clockwise, then 180° anticlockwise. Where does it point? | Up / Down / Left / Right
+KEY (original): 1 48; 2 162; 3 5; 4 96%; 5 94; 6 72; 7 30; 8 1; 9 No; 10 Yes; 11 Cannot determine from the light alone; 12 D; 13 Both; 14 Access card; 15 Cannot determine; 16 Cannot determine; 17 Meal; 18 Certainty; 19 Clarity; 20 Temperature; 21 Examine; 22 Permanent; 23 Flexible; 24 Preserve; 25 U; 26 H; 27 MN; 28 32I; 29 720; 30 10; 31 NJOE; 32 F32; 33 East; 34 8; 35 1; 36 4; 37 75°; 38 3; 39 1; 40 Left.
+Review: items 11 and 16 have ambiguous options; exclude pending revision.
+
+MODULE 02 — EMOTIONAL INTELLIGENCE (emotional-intelligence)
+Emotional self-awareness
+1. I can distinguish between feeling disappointed, embarrassed and angry.
+2. I recognize when my emotional reaction is greater than the situation warrants.
+3. I can usually identify the underlying reason for my frustration.
+4. I sometimes experience strong emotions without understanding their source. (R)
+5. I notice when tiredness influences my emotional reactions.
+Emotional regulation
+6. When criticized unexpectedly, I can resist the urge to respond immediately.
+7. I can experience anger without allowing it to control my actions.
+8. A minor inconvenience can affect my mood for several hours. (R)
+9. I can remain respectful during emotionally difficult conversations.
+10. I have constructive ways to manage overwhelming emotions.
+Empathy
+11. I try to understand someone's disappointment before offering advice.
+12. I can acknowledge another person's feelings without agreeing with their opinion.
+13. I consider how my words might affect someone who is already struggling.
+14. I dismiss emotional reactions that seem irrational to me. (R)
+15. I recognize that different people may react differently to the same experience.
+Emotional perception
+16. I notice when someone's tone contradicts their words.
+17. I check my assumptions before concluding that someone is upset.
+18. I recognize when another person needs space rather than conversation.
+19. I frequently overlook signs of discomfort during conversations. (R)
+20. I notice when someone becomes quieter after receiving feedback.
+Emotional communication
+21. I can explain why I feel hurt without blaming another person.
+22. I communicate my emotional needs directly.
+23. I expect close friends to understand my feelings without explanation. (R)
+24. I can express disappointment without becoming insulting.
+25. I acknowledge my feelings even when they are inconvenient.
+Emotional accountability
+26. I recognize when I have unfairly redirected frustration towards someone.
+27. I can apologize without attempting to justify every action.
+28. I reflect on emotionally difficult conversations afterwards.
+29. I generally blame other people for my emotional outbursts. (R)
+30. I change my behaviour when I recognize that my emotional reactions are harming a relationship.
+
+MODULE 03 — SOCIAL INTELLIGENCE (social-intelligence)
+Social awareness
+1. I notice when someone is being excluded from a group conversation.
+2. I recognize when a joke has made another person uncomfortable.
+3. I adjust my communication when a listener appears confused.
+4. I struggle to understand unspoken expectations in unfamiliar groups. (R)
+5. I notice when people agree publicly but appear hesitant privately.
+Social adaptability
+6. I can participate comfortably in groups with different backgrounds.
+7. I adjust my communication style without pretending to be someone else.
+8. I find it difficult to communicate with people whose interests differ from mine. (R)
+9. I can participate constructively in unfamiliar social environments.
+10. I adapt when a formal conversation becomes informal.
+Conversation skills
+11. I ask questions that encourage others to elaborate.
+12. I allow people to finish explaining their thoughts.
+13. I often redirect conversations towards myself. (R)
+14. I notice when I have been speaking for too long.
+15. I can disagree without unnecessarily damaging rapport.
+Interpersonal judgment
+16. I distinguish between constructive feedback and personal hostility.
+17. I avoid assuming someone's intentions from a single interaction.
+18. I notice patterns in how people treat those with less authority.
+19. I tend to trust people simply because they appear confident. (R)
+20. I consider context before interpreting unfamiliar social behaviour.
+Boundary management
+21. I recognize when persistence becomes pressure.
+22. I accept rejection without treating it as a personal insult.
+23. I can politely decline requests without unnecessary excuses.
+24. I continue asking questions after someone indicates discomfort. (R)
+25. I respect another person's choice not to participate.
+
+MODULE 04 — CREATIVE INTELLIGENCE (creative-intelligence)
+Creative curiosity
+1. I enjoy exploring questions without immediately practical answers.
+2. I regularly wonder how ordinary objects could be improved.
+3. I enjoy connecting ideas from unrelated subjects.
+4. I prefer familiar solutions even when alternatives are available. (R)
+5. I investigate ideas that initially appear unusual.
+Intellectual flexibility
+6. I can abandon an idea when a better alternative emerges.
+7. I enjoy considering contradictory perspectives.
+8. I can approach the same problem from several directions.
+9. I become uncomfortable when there is no single correct answer. (R)
+10. Unexpected restrictions sometimes help me discover new ideas.
+Divergent thinking — open-ended
+11. List five unconventional but practical uses for an empty cardboard box.
+12. Describe three ways to improve a school without increasing its budget.
+13. Invent three products by combining a mirror and a notebook.
+14. Suggest three non-monetary ways to encourage punctuality.
+15. Imagine clocks no longer exist. Propose three ways society could coordinate activities.
+Original problem-solving — open-ended
+16. Design a service that helps strangers exchange knowledge without exchanging money.
+17. How could a library become more useful to people who dislike reading?
+18. Invent a household product that addresses an inconvenience most people ignore.
+19. Describe a way to reduce food waste at a public event without relying on fines.
+20. Design a useful mobile application that works without internet access.
+Idea evaluation and improvement — open-ended
+21. A restaurant wants to eliminate waiting queues. Suggest an unconventional improvement and explain its limitations.
+22. Improve an ordinary umbrella without increasing its size.
+23. Redesign a typical examination to reward understanding rather than memorization.
+24. Imagine a social network without likes or follower counts. How would you encourage participation?
+25. Propose an improvement to public transport and explain how you would test its effectiveness.
+Scoring: relevance, variety, novelty, feasibility and improvement using task-specific rubrics; no fixed answer key. Separate self-report and performance.
+
+MODULE 05 — DECISION-MAKING (decision-making)
+Analytical judgment
+1. I distinguish between information that is interesting and information that is relevant.
+2. I consider alternatives before making consequential decisions.
+3. I identify the assumptions behind my conclusions.
+4. I accept compelling explanations without checking their supporting evidence. (R)
+5. I reconsider decisions when important new information emerges.
+Risk assessment
+6. I consider the consequences of failure before accepting a major risk.
+7. I distinguish between calculated risks and unnecessary gambles.
+8. I become less cautious when several previous decisions have succeeded. (R)
+9. I consider how easily a decision can be reversed.
+10. I evaluate both the likelihood and severity of possible negative outcomes.
+Bias awareness
+11. I actively search for evidence that contradicts my opinion.
+12. I recognize that a confident explanation can still be incorrect.
+13. I continue unsuccessful projects mainly because I have already invested heavily in them. (R)
+14. I distinguish an isolated experience from a recurring pattern.
+15. I question decisions influenced by social pressure.
+Decisiveness
+16. I can make reasonable decisions without possessing complete information.
+17. I postpone decisions because I fear choosing incorrectly. (R)
+18. I know when additional research is unlikely to improve a decision.
+19. I can commit to an option after evaluating its alternatives.
+20. I distinguish reversible decisions from irreversible ones.
+Practical reasoning
+21. A disease affects 1% of people. A test detects 90% of affected people and falsely flags 10% of unaffected people. Approximately what proportion of positive results are true positives? | 8% / 50% / 90% / 99%
+22. You invested ₹10,000 in a project. Continuing will cost ₹5,000 and generate only ₹2,000, with no other benefits. What minimizes future loss? | Continue / Stop / Invest another ₹10,000 / Ignore the costs
+23. A business reports a 100% revenue increase, from ₹100 to ₹200. Does this alone establish strong business performance? | Yes / No
+24. A friend recommends a product because it worked for them once. What additional evidence is most informative? | Their confidence / Independent comparative results / Product popularity / Packaging
+25. Two projects offer equal expected benefits. One has no significant downside; the other could cause a substantial loss. All else is equal. Which is preferable? | First / Second / Both are equivalent
+KEY: 21 8%; 22 Stop; 23 No; 24 Independent comparative results; 25 First.
+
+MODULE 06 — PSYCHOLOGICAL PROFILE (psychological-profile)
+Cognitive flexibility
+1. I can change my opinion without feeling that I have lost an argument.
+2. I can consider multiple explanations for the same event.
+3. I find it difficult to abandon deeply held assumptions. (R)
+4. I accept that two contradictory perspectives may contain some truth.
+5. I adjust my expectations when circumstances change.
+Rumination and mental disengagement
+6. I repeatedly revisit conversations that ended several days ago. (R)
+7. I can redirect my attention after making an embarrassing mistake.
+8. I spend considerable time imagining how past events could have unfolded differently. (R)
+9. I can distinguish productive reflection from repetitive overthinking.
+10. Unresolved disagreements frequently occupy my thoughts for extended periods. (R)
+Uncertainty tolerance
+11. I can move forward without knowing exactly what will happen.
+12. Unexpected changes make me feel unable to proceed. (R)
+13. I can accept that some questions may remain unanswered.
+14. I spend considerable energy preparing for unlikely negative outcomes. (R)
+15. I can make plans without expecting complete control over the future.
+Self-awareness
+16. I recognize recurring patterns in my own behaviour.
+17. I understand which situations tend to trigger defensiveness in me.
+18. Other people frequently notice my behavioural patterns before I do. (R)
+19. I reflect on the difference between my intentions and my actions.
+20. I recognize when personal insecurity influences my judgment.
+Psychological autonomy
+21. I can make meaningful decisions without seeking everyone's approval.
+22. I frequently change my preferences to avoid disappointing others. (R)
+23. I distinguish between my own goals and expectations imposed by others.
+24. I can maintain an unpopular preference without becoming defensive.
+25. I depend heavily on other people's reactions to determine whether my choices are acceptable. (R)
+Coping orientation
+26. When faced with a problem, I identify what remains within my control.
+27. I avoid thinking about important problems until they become urgent. (R)
+28. I seek appropriate support when a situation exceeds my abilities.
+29. I can break overwhelming problems into manageable steps.
+30. I rely primarily on distractions to avoid dealing with difficult situations. (R)
+Acceptance and self-compassion
+31. I can acknowledge personal mistakes without defining myself by them.
+32. I hold myself to harsher standards than I hold other people. (R)
+33. I accept that personal growth may involve uncomfortable experiences.
+34. I consider temporary failure evidence of permanent inadequacy. (R)
+35. I allow myself to rest without treating rest as a personal failure.
+Present-moment awareness
+36. I notice when my thoughts distract me from an ongoing experience.
+37. I frequently perform activities without remembering much about them afterwards. (R)
+38. I can return my attention to the present after becoming mentally distracted.
+39. I notice how my body responds to emotional experiences.
+40. I find it difficult to enjoy the present because I am thinking about the future. (R)
+
+MODULE 07 — CORE PERSONALITY (personality)
+Openness to experience
+1. I enjoy learning about subjects unrelated to my profession or studies.
+2. I am interested in cultures and lifestyles different from my own.
+3. I enjoy discussing abstract questions.
+4. I prefer familiar experiences to unfamiliar ones. (R)
+5. I appreciate art that challenges conventional ideas.
+6. I enjoy exploring possibilities that others consider impractical.
+7. I rarely question traditional ways of doing things. (R)
+8. I enjoy activities that stimulate my imagination.
+9. I welcome opportunities to reconsider established beliefs.
+10. I prefer straightforward facts to imaginative interpretations. (R)
+Conscientiousness
+11. I prepare adequately before beginning important tasks.
+12. I complete responsibilities even when they become repetitive.
+13. I frequently misplace things that I need. (R)
+14. I keep track of important commitments.
+15. I finish tasks before moving to new priorities when practical.
+16. I often leave responsibilities unfinished. (R)
+17. I pay attention to details that could affect the final outcome.
+18. I prefer working towards clearly defined objectives.
+19. I sometimes neglect commitments because something more interesting appears. (R)
+20. Other people can generally rely on me to complete agreed responsibilities.
+Extraversion
+21. I gain energy from interacting with other people.
+22. I enjoy initiating conversations with unfamiliar people.
+23. I generally prefer spending my free time alone. (R)
+24. I feel comfortable contributing to group discussions.
+25. I enjoy participating in lively social environments.
+26. I prefer listening rather than actively participating in most conversations. (R)
+27. I enjoy meeting new people.
+28. I frequently seek opportunities for social interaction.
+29. Extended social gatherings tend to exhaust me. (R)
+30. I enjoy expressing my ideas in front of groups.
+Agreeableness
+31. I consider other people's needs when making shared decisions.
+32. I try to resolve disagreements without unnecessary hostility.
+33. I frequently suspect that others are acting against my interests. (R)
+34. I appreciate opportunities to help others.
+35. I am willing to compromise when doing so is reasonable.
+36. I enjoy proving other people wrong. (R)
+37. I consider how decisions affect vulnerable individuals.
+38. I generally approach disagreements with goodwill.
+39. I find other people's emotional concerns inconvenient. (R)
+40. I try to treat others considerately even when we disagree.
+Emotional stability
+41. I generally remain composed when plans change unexpectedly.
+42. Minor disagreements can leave me emotionally unsettled for long periods. (R)
+43. I recover my usual mood after ordinary disappointments.
+44. I frequently worry about situations outside my control. (R)
+45. I can remain relatively calm during uncertainty.
+46. My mood changes sharply in response to everyday inconveniences. (R)
+47. I maintain emotional balance during demanding periods.
+48. I become irritated easily by minor frustrations. (R)
+49. I can experience disappointment without becoming overwhelmed.
+50. I generally feel emotionally steady in familiar situations.
+Report five independent dimensions, not personality quality.
+
+MODULE 08 — BEHAVIOURAL ASSESSMENT (behavioural)
+Behavioural adaptability
+1. I modify my approach when familiar methods stop working.
+2. I adjust my routine when unexpected responsibilities appear.
+3. I continue using ineffective methods because they are familiar. (R)
+4. I experiment with different approaches to recurring problems.
+5. I can function effectively when my usual routine is disrupted.
+Action orientation
+6. I take the first practical step when a new responsibility appears.
+7. I spend more time planning than executing straightforward tasks. (R)
+8. I act on constructive feedback rather than merely acknowledging it.
+9. I begin solving problems before they become emergencies.
+10. I frequently wait for someone else to initiate necessary action. (R)
+Habit awareness
+11. I recognize which habits interfere with my personal objectives.
+12. I notice the circumstances that trigger unwanted habits.
+13. I repeat undesirable habits without examining their causes. (R)
+14. I modify my environment to encourage better habits.
+15. I periodically evaluate whether my routines remain useful.
+Response to disagreement
+16. I can hear criticism without immediately interrupting.
+17. I become defensive when someone challenges my methods. (R)
+18. I seek clarification when another person misunderstands my actions.
+19. I distinguish criticism of my work from criticism of my worth.
+20. I deliberately avoid discussing issues that require resolution. (R)
+Behavioural consistency
+21. My actions generally reflect commitments I have made.
+22. I behave respectfully regardless of another person's social status.
+23. I frequently make promises that I do not seriously intend to fulfil. (R)
+24. My conduct remains reasonably consistent when nobody is observing me.
+25. I communicate when circumstances prevent me from keeping a commitment.
+Response to consequences
+26. I examine what went wrong when my actions produce unwanted results.
+27. I repeat unsuccessful behaviour without changing my approach. (R)
+28. I recognize when a short-term reward creates long-term problems.
+29. I adjust my behaviour after experiencing negative consequences.
+30. I consider how my actions might influence future opportunities.
+
+MODULE 09 — CHARACTER ASSESSMENT (character)
+Integrity
+1. I acknowledge receiving credit for work that another person completed.
+2. I correct a financial mistake that benefits me when I notice it.
+3. I am comfortable misleading someone if the consequences appear insignificant. (R)
+4. I try to maintain my principles even when nobody is monitoring my actions.
+5. I disclose information that materially affects another person's decisions.
+Accountability
+6. I acknowledge my contribution to problems instead of automatically blaming circumstances.
+7. I admit mistakes even when doing so may damage my reputation.
+8. I generally look for excuses before considering my responsibility. (R)
+9. I take reasonable steps to repair harm caused by my actions.
+10. I accept fair consequences for decisions I made voluntarily.
+Fairness
+11. I apply similar standards to people I like and people I dislike.
+12. I consider whether a decision unfairly disadvantages someone.
+13. I excuse conduct by my friends that I would condemn in strangers. (R)
+14. I believe people deserve an opportunity to explain their actions.
+15. I consider whether a rule is reasonable rather than merely beneficial to me.
+Moral courage
+16. I can respectfully disagree with a group when its actions appear unfair.
+17. I remain silent about misconduct primarily to protect my popularity. (R)
+18. I can refuse a personal benefit that conflicts with my principles.
+19. I raise legitimate concerns through appropriate channels despite social discomfort.
+20. I can acknowledge wrongdoing by someone I admire.
+Humility
+21. I recognize that other people may possess knowledge I lack.
+22. I appreciate constructive criticism from less experienced individuals.
+23. I find it humiliating to admit that someone else knows more than I do. (R)
+24. I share recognition when others contribute to my success.
+25. I can revise my self-image after receiving credible feedback.
+Compassion
+26. I consider someone's circumstances before judging their mistakes.
+27. I treat service workers with the same basic respect as influential people.
+28. I consider another person's suffering irrelevant if it does not affect me. (R)
+29. I avoid unnecessarily humiliating someone even when I disagree with them.
+30. I offer reasonable assistance without always expecting something in return.
+
+MODULE 10 — DARK PERSONALITY (dark-personality)
+Status seeking and entitlement
+1. I feel irritated when another person receives recognition that I believe I deserve.
+2. I sometimes exaggerate my achievements to improve other people's impressions of me.
+3. I expect special consideration because of my abilities.
+4. I am comfortable allowing someone else to receive the spotlight. (R)
+5. I frequently compare my importance with that of others.
+6. I find public criticism particularly difficult to accept.
+7. I believe ordinary rules should sometimes be relaxed for exceptional people like me.
+8. I enjoy being admired more than being understood.
+9. I can appreciate another person's success without comparing it with mine. (R)
+10. I feel overlooked when people fail to acknowledge my contributions.
+Manipulative and strategic interpersonal tendencies
+11. I sometimes conceal my intentions to obtain an advantage.
+12. I maintain certain relationships primarily because they may benefit me later.
+13. I consider manipulating someone's emotions acceptable when it produces a desirable outcome.
+14. I prefer openly communicating my intentions, even when secrecy might benefit me. (R)
+15. I selectively reveal information depending on what I want another person to do.
+16. I sometimes express agreement primarily to gain another person's cooperation.
+17. I consider relationships largely in terms of their practical usefulness.
+18. I would rather accept a disadvantage than deliberately exploit someone's trust. (R)
+19. I sometimes use compliments strategically rather than sincerely.
+20. I consider withholding important information acceptable if it helps me win a negotiation.
+Callousness and disregard for consequences
+21. I find it relatively easy to ignore another person's distress when pursuing my own objectives.
+22. I sometimes act without considering how my behaviour may harm others.
+23. I feel uncomfortable when my success causes another person unnecessary suffering. (R)
+24. I find it difficult to feel regret after unfairly treating someone I dislike.
+25. I sometimes enjoy witnessing the humiliation of people who oppose me.
+26. I consider another person's distress their problem rather than mine.
+27. I am willing to repair harm even when I could avoid responsibility. (R)
+28. I sometimes disregard rules mainly for the excitement of breaking them.
+29. I find another person's emotional vulnerability easy to dismiss.
+30. I consider revenge more satisfying than resolving certain disagreements peacefully.
+Higher scores indicate endorsement of tendencies, not diagnoses or dangerousness.
+
+MODULE 11 — MENTAL RESILIENCE (mental-resilience)
+Recovery
+1. I gradually regain my usual functioning after setbacks.
+2. A failed attempt can prevent me from trying again for a long time. (R)
+3. I can recover enthusiasm after experiencing disappointment.
+4. I can resume ordinary responsibilities after manageable stressful experiences.
+5. I find it difficult to regain motivation after unexpected failures. (R)
+Perseverance
+6. I continue working towards meaningful goals despite temporary obstacles.
+7. I search for alternative approaches when my first attempt fails.
+8. I abandon important goals after relatively minor difficulties. (R)
+9. I can sustain effort when progress is slower than expected.
+10. I distinguish between a temporary setback and a genuinely unsuitable goal.
+Adaptability
+11. I establish new routines when circumstances require them.
+12. I can redefine success when my original plans become unrealistic.
+13. Unexpected changes leave me unable to identify alternatives. (R)
+14. I recognize opportunities within difficult situations when they exist.
+15. I modify my expectations without completely abandoning my aspirations.
+Resourceful coping
+16. I identify practical resources when facing difficulties.
+17. I seek assistance when handling a problem alone becomes ineffective.
+18. I isolate myself even when appropriate support is available. (R)
+19. I separate overwhelming challenges into smaller problems.
+20. I develop alternative plans when important outcomes are uncertain.
+Learning from adversity
+21. I extract useful lessons from unsuccessful experiences.
+22. I view ordinary failures primarily as proof of personal inadequacy. (R)
+23. I recognize personal capabilities that become apparent during challenges.
+24. I adjust future decisions using lessons from difficult experiences.
+25. I can acknowledge an unpleasant experience without allowing it to define my identity.
+
+MODULE 12 — STRESS MANAGEMENT (stress-management)
+Answer for previous 30 days.
+Perceived control
+1. I felt that I had reasonable control over my everyday responsibilities.
+2. Unexpected demands made me feel incapable of managing my schedule. (R)
+3. I could identify practical steps when situations became overwhelming.
+4. I frequently felt that circumstances were determining everything for me. (R)
+5. I could distinguish problems I could influence from those outside my control.
+Pressure management
+6. I prioritized responsibilities effectively during demanding periods.
+7. Simultaneous responsibilities made me unable to decide where to begin. (R)
+8. I maintained reasonable composure when deadlines approached.
+9. I communicated when workloads exceeded my available capacity.
+10. I responded to pressure by making unnecessarily rushed decisions. (R)
+Recovery habits
+11. I allowed myself appropriate breaks during demanding periods.
+12. I continued working despite recognizing that exhaustion was affecting my performance. (R)
+13. I found activities that helped me mentally disengage from responsibilities.
+14. I protected time for rest whenever reasonably possible.
+15. I felt unable to relax even after completing my responsibilities. (R)
+Coping strategies
+16. I addressed the underlying causes of manageable stress.
+17. I postponed dealing with stressful responsibilities until they became urgent. (R)
+18. I discussed significant concerns with someone appropriate when necessary.
+19. I adjusted unrealistic expectations that were increasing my stress.
+20. I used constructive activities to reduce unnecessary tension.
+Stress awareness
+21. I noticed physical signs that indicated I was becoming stressed.
+22. I recognized when stress was influencing my interactions with others.
+23. I ignored early signs of exhaustion until they became difficult to manage. (R)
+24. I identified recurring situations that increased my stress.
+25. I changed my routines when I noticed accumulating pressure.
+
+MODULE 13 — DISCIPLINE & SELF-CONTROL (discipline)
+Impulse control
+1. I can postpone an enjoyable activity until an important responsibility is completed.
+2. I frequently make purchases that conflict with my existing plans. (R)
+3. I pause before acting on strong impulses.
+4. I can resist distractions when completing meaningful tasks.
+5. Immediate rewards frequently override my longer-term intentions. (R)
+Delayed gratification
+6. I am willing to accept smaller immediate benefits for meaningful future gains.
+7. I abandon long-term plans when progress feels unrewarding. (R)
+8. I can continue working towards rewards that are not immediately visible.
+9. I consider future consequences before choosing short-term comfort.
+10. I maintain meaningful commitments even when better short-term alternatives appear.
+Procrastination management
+11. I begin important tasks before they become urgent.
+12. I frequently delay tasks because beginning them feels uncomfortable. (R)
+13. I break difficult responsibilities into manageable starting steps.
+14. I wait to feel motivated before beginning necessary work. (R)
+15. I can initiate useful work even when I am not particularly enthusiastic.
+Routine consistency
+16. I maintain important routines when initial excitement disappears.
+17. I return to useful habits after missing a day.
+18. A single disruption frequently causes me to abandon an entire routine. (R)
+19. I allocate regular time to activities that support my objectives.
+20. I track important commitments using a system that works for me.
+Commitment management
+21. I establish realistic commitments rather than making excessively ambitious promises.
+22. I complete important responsibilities even when nobody reminds me.
+23. I regularly create new goals without completing previous ones. (R)
+24. I modify unrealistic plans instead of abandoning their underlying objectives.
+25. I monitor whether my daily actions support my longer-term priorities.
+
+MODULE 14 — CONFIDENCE & SELF-ESTEEM (confidence)
+Self-worth
+1. I consider myself worthy of respect regardless of my professional achievements.
+2. I feel inferior when people around me achieve more than I do. (R)
+3. I recognize personal qualities that are independent of my appearance.
+4. I can acknowledge my weaknesses without losing respect for myself.
+5. My sense of personal worth depends heavily on external recognition. (R)
+Self-efficacy
+6. I believe I can develop unfamiliar skills through appropriate effort.
+7. I avoid worthwhile challenges because I assume I will fail. (R)
+8. I trust my ability to learn from mistakes.
+9. I can begin unfamiliar tasks without expecting immediate excellence.
+10. I believe that previous failures permanently limit my future capabilities. (R)
+Assertiveness
+11. I can communicate my needs without unnecessarily apologizing.
+12. I express disagreement when an issue matters to me.
+13. I agree to unreasonable requests primarily to avoid displeasing others. (R)
+14. I can defend reasonable personal boundaries respectfully.
+15. I ask for clarification when I do not understand something.
+Independence from validation
+16. I can appreciate my accomplishments without publicly sharing them.
+17. Negative opinions frequently change how I view my entire personality. (R)
+18. I can make personal choices without receiving widespread approval.
+19. I frequently compare my life with carefully selected representations of other people's lives. (R)
+20. I distinguish useful feedback from unnecessary judgment.
+Confidence under evaluation
+21. I can contribute ideas even when more experienced people are present.
+22. Fear of embarrassment frequently prevents me from participating. (R)
+23. I can acknowledge uncertainty without feeling incompetent.
+24. I can recover my confidence after receiving constructive criticism.
+25. I avoid opportunities that might expose imperfections in my abilities. (R)
+
+MODULE 15 — FOCUS & ATTENTION (focus-attention)
+Sustained attention
+1. I can remain engaged with a demanding task for a reasonable period.
+2. My thoughts frequently drift during activities that require concentration. (R)
+3. I can continue reading complex material without repeatedly checking unrelated information.
+4. I can complete repetitive activities while maintaining reasonable accuracy.
+5. I frequently stop tasks simply because they become mentally demanding. (R)
+Distraction management
+6. I deliberately reduce distractions before beginning important work.
+7. Notifications frequently interrupt tasks that I intended to complete. (R)
+8. I can return to my original task after an interruption.
+9. I switch between unrelated activities without a practical reason. (R)
+10. I recognize which environments improve my concentration.
+Attention awareness
+11. I notice when my thoughts have drifted away from a conversation.
+12. I can identify when declining concentration is affecting my performance.
+13. I frequently discover that I have read a paragraph without understanding it. (R)
+14. I recognize when mental fatigue makes continued concentration ineffective.
+15. I deliberately redirect my attention when I notice unnecessary distractions.
+Task organization
+16. I identify the most important task before beginning a working session.
+17. I frequently start multiple tasks without establishing priorities. (R)
+18. I record important responsibilities instead of relying entirely on memory.
+19. I divide mentally demanding tasks into manageable sections.
+20. I can distinguish productive activity from activity that merely feels productive.
+Objective attention exercises
+21. How many times does the letter A appear in ABACADABAACBA? | 5 / 6 / 7 / 8
+22. Which option is identical to P7K9M2Q4? | P7K9N2Q4 / P7K9M2Q4 / P7K9M2O4 / P7K6M2Q4
+23. How many times does the digit 7 occur in 717347277517? | 4 / 5 / 6 / 7
+24. Which adjacent pair occurs exactly twice in ABCDABEF? | AB / BC / CD / EF
+25. Which option matches XQ5R8T2L exactly? | XQ5R8T2I / XQ5R8T2L / XQ5RBT2L / XQ5R8T3L
+KEY: 21 7; 22 Second option; 23 6; 24 AB; 25 Second option.
+Separate objective and self-report scores. Not an ADHD test.
+
+MODULE 16 — RELATIONSHIP INTELLIGENCE (relationship-intelligence)
+Answer for current or previous close relationship; allow not applicable.
+Relationship security
+1. I can feel emotionally connected to someone without needing continuous contact.
+2. Delayed replies frequently make me assume that someone is losing interest in me. (R)
+3. I can tolerate reasonable periods of independence in close relationships.
+4. I frequently seek reassurance that someone still cares about me. (R)
+5. I can discuss relationship concerns without immediately expecting abandonment.
+Emotional openness
+6. I can communicate vulnerability with someone I reasonably trust.
+7. I withdraw when conversations become emotionally personal. (R)
+8. I can accept emotional support without feeling unnecessarily uncomfortable.
+9. I frequently conceal meaningful feelings to avoid emotional closeness. (R)
+10. I can express affection in ways that feel comfortable and authentic.
+Communication
+11. I directly explain what bothers me instead of expecting someone to guess.
+12. I listen to concerns without immediately preparing a defence.
+13. I use silence primarily to punish someone after a disagreement. (R)
+14. I clarify misunderstandings before drawing conclusions.
+15. I distinguish between expressing a concern and attacking someone's character.
+Trust
+16. I evaluate trustworthiness through consistent behaviour rather than promises alone.
+17. I frequently assume dishonesty without sufficient evidence. (R)
+18. I can trust someone while maintaining appropriate personal boundaries.
+19. I respect another person's reasonable expectation of privacy.
+20. I can rebuild trust gradually when circumstances genuinely support doing so.
+Personal boundaries
+21. I communicate when an interaction makes me uncomfortable.
+22. I tolerate repeated disrespect mainly because I fear losing a relationship. (R)
+23. I respect another person's right to refuse a request.
+24. I consider access to someone's private communications necessary to prove their loyalty. (R)
+25. I recognize that close relationships do not eliminate personal autonomy.
+Conflict and repair
+26. I focus on resolving disagreements rather than establishing who won.
+27. I deliberately bring unrelated past mistakes into current disagreements. (R)
+28. I acknowledge when my behaviour has contributed to relationship tension.
+29. I can accept a reasonable apology without repeatedly using the mistake against someone.
+30. I distinguish ordinary disagreement from repeated harmful conduct.
+
+MODULE 17 — LEADERSHIP POTENTIAL (leadership)
+Initiative
+1. I take constructive action when a group lacks direction.
+2. I volunteer for reasonable responsibilities without waiting for recognition.
+3. I avoid taking initiative because another person might disagree. (R)
+4. I recognize when a team requires clearer objectives.
+5. I can begin organizing efforts before every detail has been established.
+Strategic thinking
+6. I distinguish important long-term objectives from immediate distractions.
+7. I anticipate how present decisions could affect future responsibilities.
+8. I concentrate on immediate results while ignoring foreseeable consequences. (R)
+9. I identify dependencies between different parts of a project.
+10. I consider alternative strategies before committing significant resources.
+Communication and influence
+11. I explain the purpose behind important decisions.
+12. I adapt explanations according to another person's level of understanding.
+13. I expect people to follow instructions without understanding their purpose. (R)
+14. I communicate disagreement without unnecessarily diminishing another person.
+15. I encourage people to raise concerns about my decisions.
+Delegation
+16. I assign responsibilities according to people's relevant abilities.
+17. I find it difficult to delegate even when others are competent. (R)
+18. I provide adequate information before assigning responsibilities.
+19. I allow others reasonable independence after establishing expectations.
+20. I offer guidance without taking over every difficult task.
+Accountability
+21. I acknowledge leadership decisions that contribute to unsuccessful outcomes.
+22. I claim personal credit for successes while blaming others for failures. (R)
+23. I communicate problems before they become unnecessarily severe.
+24. I evaluate my decisions using outcomes rather than intentions alone.
+25. I accept constructive feedback from people with less formal authority.
+Team development
+26. I recognize contributions that might otherwise go unnoticed.
+27. I feel threatened when someone I supervise demonstrates greater expertise. (R)
+28. I help others develop capabilities rather than keeping them dependent on me.
+29. I address disagreements without encouraging unnecessary divisions.
+30. I recognize when a team member requires additional resources or guidance.
+
+MODULE 18 — ENTREPRENEURIAL MINDSET (entrepreneurial-mindset)
+Opportunity recognition
+1. I notice recurring inconveniences that could become useful business opportunities.
+2. I investigate why customers tolerate inefficient products or services.
+3. I frequently consider whether existing solutions could serve overlooked users.
+4. I rarely notice opportunities outside my established area of expertise. (R)
+5. I distinguish interesting ideas from problems people genuinely want solved.
+Execution orientation
+6. I prefer testing a small version of an idea before developing the complete product.
+7. I frequently develop business ideas without taking practical steps to test them. (R)
+8. I seek real customer feedback rather than relying entirely on personal enthusiasm.
+9. I can prioritize essential features over unnecessary complexity.
+10. I define measurable objectives when developing a new project.
+Calculated risk-taking
+11. I am willing to accept manageable uncertainty when potential benefits justify it.
+12. I consider the maximum acceptable loss before making substantial commitments.
+13. I avoid promising opportunities solely because success is not guaranteed. (R)
+14. I distinguish recoverable mistakes from potentially irreversible losses.
+15. I evaluate assumptions before committing significant financial resources.
+Resourcefulness
+16. I search for ways to test ideas using resources already available to me.
+17. Limited resources make me abandon ideas before exploring alternatives. (R)
+18. I identify potential collaborators whose capabilities complement mine.
+19. I can simplify plans when available resources are insufficient.
+20. I investigate unconventional ways to solve practical business problems.
+Customer orientation
+21. I investigate why customers might reject a product that I personally like.
+22. I consider customer complaints useful information for improvement.
+23. I prioritize adding features over understanding actual customer needs. (R)
+24. I examine whether customers would genuinely pay for a proposed solution.
+25. I modify an idea when evidence indicates that customer needs differ from my assumptions.
+Learning and adaptability
+26. I reconsider business assumptions when experiments produce unexpected results.
+27. I continue pursuing unsuccessful business models mainly because I have already invested in them. (R)
+28. I study unsuccessful ventures to understand their underlying mistakes.
+29. I recognize when abandoning one business approach creates space for a better alternative.
+30. I actively develop capabilities that improve my ability to execute future projects.
+
+MODULE 19 — AMBITION & MOTIVATION (ambition-motivation)
+Intrinsic motivation
+1. I enjoy developing skills even when nobody will recognize my progress.
+2. I continue meaningful activities without requiring immediate rewards.
+3. I pursue some interests primarily because the process itself is enjoyable.
+4. I lose interest in activities when external recognition disappears. (R)
+5. I find satisfaction in understanding difficult subjects.
+Achievement orientation
+6. I establish meaningful personal standards for performance.
+7. I enjoy working towards challenging but attainable objectives.
+8. I rarely evaluate whether I am progressing towards important goals. (R)
+9. I deliberately seek opportunities to improve existing capabilities.
+10. I appreciate measurable improvements in my performance.
+External motivation (preference dimension, not negative)
+11. Public recognition is an important source of motivation for me.
+12. Financial rewards strongly influence the goals I pursue.
+13. I find competitive environments motivating.
+14. I enjoy achieving accomplishments that improve my professional reputation.
+15. Recognition from respected individuals encourages me to work harder.
+Goal clarity
+16. I can explain why my major personal goals matter to me.
+17. I pursue goals mainly because other people consider them impressive. (R)
+18. I understand which sacrifices I am willing to make for important objectives.
+19. I distinguish between personally meaningful ambitions and temporary excitement.
+20. I frequently change major goals without examining why they initially mattered. (R)
+Persistence of motivation
+21. I maintain meaningful effort after initial excitement declines.
+22. I can continue pursuing a goal during periods of slow progress.
+23. I frequently abandon goals when their rewards are delayed. (R)
+24. I adjust my plans when motivation becomes inconsistent.
+25. I can reconnect with the underlying purpose of a demanding activity.
+
+MODULE 20 — CAREER & LIFE ORIENTATION (career-life)
+Questions 1–30: 1 Strongly dislike; 2 Dislike; 3 Neutral; 4 Like; 5 Strongly like. Rate appeal even without prior experience.
+Realistic — Practical and technical interests
+1. Building or repairing useful physical objects.
+2. Working with technical equipment or mechanical systems.
+3. Solving practical problems involving materials and tools.
+4. Developing a physical prototype of a useful product.
+5. Performing activities that produce tangible, visible results.
+Investigative — Analytical and scientific interests
+6. Investigating why a complex system behaves in a particular way.
+7. Analyzing data to uncover meaningful patterns.
+8. Testing a hypothesis through a structured experiment.
+9. Solving intellectually demanding problems.
+10. Conducting detailed research into unfamiliar subjects.
+Artistic — Creative and expressive interests
+11. Developing original stories, visual designs or creative concepts.
+12. Expressing complex ideas through artistic or written work.
+13. Working on projects with considerable creative freedom.
+14. Experimenting with unconventional forms of communication.
+15. Producing content that encourages people to think differently.
+Social — Helping and educational interests
+16. Helping someone understand a difficult concept.
+17. Supporting individuals who are developing new capabilities.
+18. Organizing activities that benefit a community.
+19. Guiding someone through a challenging decision.
+20. Working in roles that involve meaningful interpersonal interaction.
+Enterprising — Business and influence interests
+21. Developing and presenting a new business proposal.
+22. Negotiating agreements between different parties.
+23. Leading initiatives that involve uncertainty and responsibility.
+24. Identifying opportunities to create commercial value.
+25. Persuading others to support a worthwhile project.
+Conventional — Structured and organizational interests
+26. Organizing information into a clear and usable system.
+27. Maintaining accurate financial or operational records.
+28. Developing reliable procedures for repetitive activities.
+29. Monitoring whether established processes are functioning correctly.
+30. Coordinating responsibilities according to detailed plans.
+Questions 31–40: standard agreement scale.
+Professional autonomy preferences
+31. I prefer deciding how to complete my responsibilities. (P)
+32. I value predictable working hours and responsibilities. (P)
+33. I prefer environments where I can frequently experiment with new approaches. (P)
+34. I value professional stability more than rapid advancement. (P)
+35. I prefer work that provides significant independence in decision-making. (P)
+Personal values and life priorities
+36. Having meaningful personal relationships is a central life priority for me. (P)
+37. Financial independence is one of my most important long-term objectives. (P)
+38. Contributing to society is an important component of a fulfilling life for me. (P)
+39. I value freedom and flexibility more than professional status. (P)
+40. Developing expertise in a chosen field is central to my idea of personal fulfilment. (P)
+Report six independent interest scores and individual preferences; no success score.
+
+IMPLEMENTATION NOTES
+Keep all question wording and options versioned. Randomize ordinary items but preserve dependencies. Never expose answer keys or scoring rules in public API. No right/wrong keys for self-report or preference items. AI may interpret results, not invent scores. Protect paid reports with payment and ownership checks. Provide deletion controls. Never share profiles with affiliates. No diagnoses, unsupported percentiles or definitive moral judgments. Review and pilot all items with a qualified psychometrician before launch.
