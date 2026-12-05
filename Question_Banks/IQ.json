@@ -1,0 +1,802 @@
+[
+  {
+    "question": "Which number comes next? 4, 9, 14, 19, 24, ?",
+    "number": 1,
+    "type": "mcq",
+    "options": [
+      "28",
+      "29",
+      "30",
+      "34"
+    ],
+    "answer": "29",
+    "weightage": 1,
+    "difficulty": "easy",
+    "domain": "numerical_reasoning",
+    "estimated_seconds": 20,
+    "memorize_before": {
+      "text": "583714",
+      "display_seconds": 5
+    }
+  },
+  {
+    "question": "A thermometer measures temperature. In the same way, a stopwatch measures what?",
+    "number": 2,
+    "type": "mcq",
+    "options": [
+      "Distance",
+      "Speed",
+      "Elapsed time",
+      "Weight"
+    ],
+    "answer": "Elapsed time",
+    "weightage": 1,
+    "difficulty": "easy",
+    "domain": "verbal_reasoning",
+    "estimated_seconds": 20
+  },
+  {
+    "question": "Every package in the blue cabinet is sealed. A particular package is in the blue cabinet. What must be true?",
+    "number": 3,
+    "type": "mcq",
+    "options": [
+      "The package is sealed.",
+      "The package is empty.",
+      "Every sealed package is in the blue cabinet.",
+      "The package is blue."
+    ],
+    "answer": "The package is sealed.",
+    "weightage": 1,
+    "difficulty": "easy",
+    "domain": "logical_reasoning",
+    "estimated_seconds": 20
+  },
+  {
+    "question": "Which letter comes next? B, D, F, H, J, ?",
+    "number": 4,
+    "type": "mcq",
+    "options": [
+      "K",
+      "M",
+      "N",
+      "L"
+    ],
+    "answer": "L",
+    "weightage": 1,
+    "difficulty": "easy",
+    "domain": "abstract_reasoning",
+    "estimated_seconds": 20
+  },
+  {
+    "question": "Six identical notebooks cost 90 rupees in total. At the same price per notebook, what do eight cost?",
+    "number": 5,
+    "type": "mcq",
+    "options": [
+      "105 rupees",
+      "120 rupees",
+      "135 rupees",
+      "150 rupees"
+    ],
+    "answer": "120 rupees",
+    "weightage": 1,
+    "difficulty": "easy",
+    "domain": "numerical_reasoning",
+    "estimated_seconds": 25
+  },
+  {
+    "question": "Which word expresses the opposite of temporary?",
+    "number": 6,
+    "type": "mcq",
+    "options": [
+      "Brief",
+      "Occasional",
+      "Permanent",
+      "Uncertain"
+    ],
+    "answer": "Permanent",
+    "weightage": 1,
+    "difficulty": "easy",
+    "domain": "verbal_reasoning",
+    "estimated_seconds": 20
+  },
+  {
+    "question": "Meera arrived before Dev. Dev arrived before Riya. Who arrived last among these three people?",
+    "number": 7,
+    "type": "mcq",
+    "options": [
+      "Riya",
+      "Meera",
+      "Dev",
+      "Cannot be determined"
+    ],
+    "answer": "Riya",
+    "weightage": 1,
+    "difficulty": "easy",
+    "domain": "logical_reasoning",
+    "estimated_seconds": 25
+  },
+  {
+    "question": "Each term in the sequence is obtained by applying the same rule to the previous term. Which number comes next? 5, 12, 26, 54, 110, ?",
+    "number": 8,
+    "type": "mcq",
+    "options": [
+      "220",
+      "218",
+      "224",
+      "222"
+    ],
+    "answer": "222",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "abstract_reasoning",
+    "estimated_seconds": 40
+  },
+  {
+    "question": "A container holds 48 litres when full. It is three-quarters full. How many litres are in it?",
+    "number": 9,
+    "type": "mcq",
+    "options": [
+      "24",
+      "32",
+      "36",
+      "40"
+    ],
+    "answer": "36",
+    "weightage": 1,
+    "difficulty": "easy",
+    "domain": "numerical_reasoning",
+    "estimated_seconds": 25
+  },
+  {
+    "question": "A blueprint guides the construction of a building. Which pair expresses the most similar relationship?",
+    "number": 10,
+    "type": "mcq",
+    "options": [
+      "Recipe : prepared meal",
+      "Book : library",
+      "Scissors : paper",
+      "Painter : canvas"
+    ],
+    "answer": "Recipe : prepared meal",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "verbal_reasoning",
+    "estimated_seconds": 35
+  },
+  {
+    "question": "All certified inspectors have completed training. Some volunteers are certified inspectors. Which statement must be true?",
+    "number": 11,
+    "type": "mcq",
+    "options": [
+      "All volunteers have completed training.",
+      "Some trained people are not inspectors.",
+      "All trained people are volunteers.",
+      "Some volunteers have completed training."
+    ],
+    "answer": "Some volunteers have completed training.",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "logical_reasoning",
+    "estimated_seconds": 45
+  },
+  {
+    "question": "Which pair comes next in the sequence? A1, B2, C3, D4, ?",
+    "number": 12,
+    "type": "mcq",
+    "options": [
+      "E4",
+      "E5",
+      "F5",
+      "F6"
+    ],
+    "answer": "E5",
+    "weightage": 1,
+    "difficulty": "easy",
+    "domain": "abstract_reasoning",
+    "estimated_seconds": 25
+  },
+  {
+    "question": "A price of 500 rupees is increased by 20%, then reduced by 20% of the increased price. What is the final price?",
+    "number": 13,
+    "type": "mcq",
+    "options": [
+      "460 rupees",
+      "500 rupees",
+      "480 rupees",
+      "520 rupees"
+    ],
+    "answer": "480 rupees",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "numerical_reasoning",
+    "estimated_seconds": 45
+  },
+  {
+    "question": "Which statement has the same meaning as: A reliable witness need not be a confident speaker?",
+    "number": 14,
+    "type": "mcq",
+    "options": [
+      "Reliability does not require speaking confidently.",
+      "A confident speaker cannot be a reliable witness.",
+      "Every reliable witness lacks confidence.",
+      "Confidence guarantees reliability."
+    ],
+    "answer": "Reliability does not require speaking confidently.",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "verbal_reasoning",
+    "estimated_seconds": 40
+  },
+  {
+    "question": "A device can start only if its battery is charged. The device has started. Which conclusion is justified?",
+    "number": 15,
+    "type": "mcq",
+    "options": [
+      "A charged battery always makes the device start.",
+      "The battery must be charged.",
+      "The battery must be fully charged.",
+      "The device cannot stop."
+    ],
+    "answer": "The battery must be charged.",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "logical_reasoning",
+    "estimated_seconds": 45
+  },
+  {
+    "question": "Four identical machines produce 40 items in one hour in total. How many items does one of these machines produce in three hours at the same rate?",
+    "number": 16,
+    "type": "mcq",
+    "options": [
+      "20",
+      "40",
+      "120",
+      "30"
+    ],
+    "answer": "30",
+    "weightage": 1,
+    "difficulty": "easy",
+    "domain": "numerical_reasoning",
+    "estimated_seconds": 25
+  },
+  {
+    "question": "The sequence uses two alternating operations. What number comes next? 6, 9, 18, 21, 42, 45, ?",
+    "number": 17,
+    "type": "mcq",
+    "options": [
+      "48",
+      "84",
+      "90",
+      "93"
+    ],
+    "answer": "90",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "abstract_reasoning",
+    "estimated_seconds": 45
+  },
+  {
+    "question": "No archived records may be edited. All records in Folder K are archived. Some records in Folder K contain errors. Which statement must be true?",
+    "number": 18,
+    "type": "mcq",
+    "options": [
+      "Some records containing errors may not be edited.",
+      "Every record containing an error is archived.",
+      "No archived record contains errors.",
+      "All records containing errors are in Folder K."
+    ],
+    "answer": "Some records containing errors may not be edited.",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "logical_reasoning",
+    "estimated_seconds": 45
+  },
+  {
+    "question": "Which pair has the same relationship as evidence : conclusion?",
+    "number": 19,
+    "type": "mcq",
+    "options": [
+      "Question : uncertainty",
+      "Promise : obligation",
+      "Map : location",
+      "Premises : inference"
+    ],
+    "answer": "Premises : inference",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "verbal_reasoning",
+    "estimated_seconds": 40
+  },
+  {
+    "question": "The average of five numbers is 18. Four of the numbers are 12, 15, 20 and 23. What is the fifth number?",
+    "number": 20,
+    "type": "mcq",
+    "options": [
+      "18",
+      "20",
+      "22",
+      "25"
+    ],
+    "answer": "20",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "numerical_reasoning",
+    "estimated_seconds": 50
+  },
+  {
+    "question": "The gaps between consecutive letters increase by one each time. Which letter comes next? C, E, H, L, Q, ?",
+    "number": 21,
+    "type": "mcq",
+    "options": [
+      "U",
+      "V",
+      "W",
+      "X"
+    ],
+    "answer": "W",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "abstract_reasoning",
+    "estimated_seconds": 50
+  },
+  {
+    "question": "Five distinct review stages P, Q, R, S and T each occur once. P occurs before R; S occurs immediately after T; Q occurs after R but before T. Which order satisfies every condition?",
+    "number": 22,
+    "type": "mcq",
+    "options": [
+      "P, R, T, S, Q",
+      "R, P, Q, T, S",
+      "P, R, Q, T, S",
+      "P, Q, R, T, S"
+    ],
+    "answer": "P, R, Q, T, S",
+    "weightage": 3,
+    "difficulty": "hard",
+    "domain": "logical_reasoning",
+    "estimated_seconds": 80
+  },
+  {
+    "question": "Enter the six-digit number shown before Question 1, in its original order.",
+    "number": 23,
+    "type": "memory_recall",
+    "options": [],
+    "answer": "583714",
+    "weightage": 3,
+    "difficulty": "delayed_recall",
+    "domain": "memory_recall",
+    "estimated_seconds": 25,
+    "stimulus_question": 1
+  },
+  {
+    "question": "Which word best describes a conclusion that is reasonable given the available evidence, but not certain?",
+    "number": 24,
+    "type": "mcq",
+    "options": [
+      "Inevitable",
+      "Impossible",
+      "Irrelevant",
+      "Plausible"
+    ],
+    "answer": "Plausible",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "verbal_reasoning",
+    "estimated_seconds": 45
+  },
+  {
+    "question": "A tank starts with 24 litres of water. Each minute 7 litres enter and 3 litres leave. Assuming no overflow, how many litres are in the tank after 8 minutes?",
+    "number": 25,
+    "type": "mcq",
+    "options": [
+      "48",
+      "56",
+      "64",
+      "80"
+    ],
+    "answer": "56",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "numerical_reasoning",
+    "estimated_seconds": 50
+  },
+  {
+    "question": "If a form is complete, it is eligible for review. This form is complete. What follows?",
+    "number": 26,
+    "type": "mcq",
+    "options": [
+      "It has passed the review.",
+      "It is incomplete.",
+      "It is eligible for review.",
+      "It has already been reviewed."
+    ],
+    "answer": "It is eligible for review.",
+    "weightage": 1,
+    "difficulty": "easy",
+    "domain": "logical_reasoning",
+    "estimated_seconds": 20,
+    "memorize_before": {
+      "text": "RKTMFH",
+      "display_seconds": 5
+    }
+  },
+  {
+    "question": "Two interleaved sequences each follow a constant increment. Find the next number: 8, 31, 13, 27, 18, 23, ?",
+    "number": 27,
+    "type": "mcq",
+    "options": [
+      "23",
+      "19",
+      "27",
+      "28"
+    ],
+    "answer": "23",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "abstract_reasoning",
+    "estimated_seconds": 50
+  },
+  {
+    "question": "A person travels 60 km at 30 km/h and then 60 km at 60 km/h, without stopping. What is the average speed for the entire journey?",
+    "number": 28,
+    "type": "mcq",
+    "options": [
+      "45 km/h",
+      "50 km/h",
+      "36 km/h",
+      "40 km/h"
+    ],
+    "answer": "40 km/h",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "numerical_reasoning",
+    "estimated_seconds": 55
+  },
+  {
+    "question": "Which sentence means the same as: Only members with an invitation may attend the meeting?",
+    "number": 29,
+    "type": "mcq",
+    "options": [
+      "Every invited member must attend.",
+      "Anyone who attends must be a member with an invitation.",
+      "Every member may attend without an invitation.",
+      "Anyone with an invitation may attend, even if not a member."
+    ],
+    "answer": "Anyone who attends must be a member with an invitation.",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "verbal_reasoning",
+    "estimated_seconds": 40
+  },
+  {
+    "question": "Four applicants A, B, C and D are ranked from highest to lowest with no ties. A ranks higher than C; D ranks lower than C; B ranks immediately below A. Which order must be correct?",
+    "number": 30,
+    "type": "mcq",
+    "options": [
+      "A, C, B, D",
+      "A, B, C, D",
+      "B, A, C, D",
+      "A, B, D, C"
+    ],
+    "answer": "A, B, C, D",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "logical_reasoning",
+    "estimated_seconds": 50
+  },
+  {
+    "question": "Two interleaved sequences follow different rules. The odd-position terms have a constant multiplier, and the even-position terms have a constant difference. Which two numbers continue the sequence? 2, 50, 6, 43, 18, 36, 54, 29, ?",
+    "number": 31,
+    "type": "mcq",
+    "options": [
+      "162, 22",
+      "108, 22",
+      "162, 23",
+      "81, 21"
+    ],
+    "answer": "162, 22",
+    "weightage": 3,
+    "difficulty": "hard",
+    "domain": "abstract_reasoning",
+    "estimated_seconds": 75
+  },
+  {
+    "question": "Which word is closest in meaning to reluctant?",
+    "number": 32,
+    "type": "mcq",
+    "options": [
+      "Unwilling",
+      "Eager",
+      "Certain",
+      "Careless"
+    ],
+    "answer": "Unwilling",
+    "weightage": 1,
+    "difficulty": "easy",
+    "domain": "verbal_reasoning",
+    "estimated_seconds": 20
+  },
+  {
+    "question": "A bag contains red and blue tokens in the ratio 3:5. After adding 12 red tokens, the numbers of red and blue tokens are equal. How many blue tokens were originally in the bag?",
+    "number": 33,
+    "type": "mcq",
+    "options": [
+      "18",
+      "30",
+      "36",
+      "48"
+    ],
+    "answer": "30",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "numerical_reasoning",
+    "estimated_seconds": 50
+  },
+  {
+    "question": "A delivery service uses exactly one of two routes, East or West. An East delivery requires a permit. Any delivery with a permit requires a security check. A particular delivery did not require a security check. Which conclusion must be true?",
+    "number": 34,
+    "type": "mcq",
+    "options": [
+      "It used East but had no permit.",
+      "It had a permit but did not use East.",
+      "It used West and did not have a permit.",
+      "It used West and had a permit."
+    ],
+    "answer": "It used West and did not have a permit.",
+    "weightage": 3,
+    "difficulty": "hard",
+    "domain": "logical_reasoning",
+    "estimated_seconds": 90
+  },
+  {
+    "question": "Which observation most directly weakens the claim that a new training course caused an increase in productivity?",
+    "number": 35,
+    "type": "mcq",
+    "options": [
+      "Participants liked the course.",
+      "Productivity increased after the course.",
+      "The course covered work-related skills.",
+      "A similar group without the course showed the same increase."
+    ],
+    "answer": "A similar group without the course showed the same increase.",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "verbal_reasoning",
+    "estimated_seconds": 45
+  },
+  {
+    "question": "A team of 6 people can finish a job in 12 days if everyone works at the same constant rate. After 4 days, 2 people leave. How many additional days will the remaining team need to finish?",
+    "number": 36,
+    "type": "mcq",
+    "options": [
+      "12",
+      "8",
+      "10",
+      "16"
+    ],
+    "answer": "12",
+    "weightage": 3,
+    "difficulty": "hard",
+    "domain": "numerical_reasoning",
+    "estimated_seconds": 90
+  },
+  {
+    "question": "The first and second letters of each pair change independently by fixed amounts in the alphabet. Which pair follows? AZ, CX, EV, GT, ?",
+    "number": 37,
+    "type": "mcq",
+    "options": [
+      "IR",
+      "IS",
+      "HQ",
+      "JR"
+    ],
+    "answer": "IR",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "abstract_reasoning",
+    "estimated_seconds": 50
+  },
+  {
+    "question": "All applicants selected for interview passed screening. All applicants who passed screening submitted valid identification. No applicant with an expired document submitted valid identification. Some applicants in Group M have expired documents. Which conclusion must be true?",
+    "number": 38,
+    "type": "mcq",
+    "options": [
+      "No applicant in Group M passed screening.",
+      "Some applicants in Group M were not selected for interview.",
+      "Every applicant who submitted identification was selected for interview.",
+      "Some applicants with expired documents passed screening."
+    ],
+    "answer": "Some applicants in Group M were not selected for interview.",
+    "weightage": 3,
+    "difficulty": "hard",
+    "domain": "logical_reasoning",
+    "estimated_seconds": 90
+  },
+  {
+    "question": "Enter the six-letter sequence shown before Question 26, in its original order.",
+    "number": 39,
+    "type": "memory_recall",
+    "options": [],
+    "answer": "RKTMFH",
+    "weightage": 3,
+    "difficulty": "delayed_recall",
+    "domain": "memory_recall",
+    "estimated_seconds": 25,
+    "stimulus_question": 26
+  },
+  {
+    "question": "Which number continues the sequence? 1, 4, 9, 16, 25, ?",
+    "number": 40,
+    "type": "mcq",
+    "options": [
+      "30",
+      "32",
+      "36",
+      "49"
+    ],
+    "answer": "36",
+    "weightage": 1,
+    "difficulty": "easy",
+    "domain": "abstract_reasoning",
+    "estimated_seconds": 25
+  },
+  {
+    "question": "Which statement is logically equivalent to: Not all successful projects were inexpensive?",
+    "number": 41,
+    "type": "mcq",
+    "options": [
+      "Every successful project was expensive.",
+      "Every inexpensive project failed.",
+      "No successful project was inexpensive.",
+      "At least one successful project was not inexpensive."
+    ],
+    "answer": "At least one successful project was not inexpensive.",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "verbal_reasoning",
+    "estimated_seconds": 45
+  },
+  {
+    "question": "A box contains 4 red and 6 blue identical-sized balls. Two balls are selected at random, one after the other, without replacement. What is the probability that both are red?",
+    "number": 42,
+    "type": "mcq",
+    "options": [
+      "2/15",
+      "4/25",
+      "1/5",
+      "2/9"
+    ],
+    "answer": "2/15",
+    "weightage": 3,
+    "difficulty": "hard",
+    "domain": "numerical_reasoning",
+    "estimated_seconds": 85
+  },
+  {
+    "question": "A system can process orders only when its database is online. Whenever the database is online, at least one of two network links is active. Both network links are inactive. Which conclusion must follow?",
+    "number": 43,
+    "type": "mcq",
+    "options": [
+      "Orders are being processed.",
+      "Only one network link is inactive.",
+      "The database is online but orders cannot be processed.",
+      "Orders cannot be processed."
+    ],
+    "answer": "Orders cannot be processed.",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "logical_reasoning",
+    "estimated_seconds": 45
+  },
+  {
+    "question": "The odd-position and even-position terms form separate sequences. In each sequence, the differences between successive terms change by a constant amount. Which two numbers come next? 7, 60, 11, 57, 17, 53, 25, 48, ?",
+    "number": 44,
+    "type": "mcq",
+    "options": [
+      "33, 42",
+      "35, 43",
+      "36, 41",
+      "35, 42"
+    ],
+    "answer": "35, 42",
+    "weightage": 3,
+    "difficulty": "hard",
+    "domain": "abstract_reasoning",
+    "estimated_seconds": 80,
+    "memorize_before": {
+      "text": "8V3K7R",
+      "display_seconds": 5
+    }
+  },
+  {
+    "question": "A shop sells two kinds of tickets. Adult tickets cost 80 rupees and child tickets cost 50 rupees. A group buys 7 tickets for 440 rupees. How many adult tickets were bought?",
+    "number": 45,
+    "type": "mcq",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": "3",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "numerical_reasoning",
+    "estimated_seconds": 55
+  },
+  {
+    "question": "Consider the argument: Every effective policy reduces waste. This policy reduces waste. Therefore, this policy is effective. Which criticism identifies the logical error?",
+    "number": 46,
+    "type": "mcq",
+    "options": [
+      "The argument assumes that a necessary condition is sufficient.",
+      "The argument infers a general rule from an unrepresentative sample.",
+      "The argument mistakes a sufficient condition for a necessary one.",
+      "The argument uses the conclusion itself as a premise."
+    ],
+    "answer": "The argument assumes that a necessary condition is sufficient.",
+    "weightage": 3,
+    "difficulty": "hard",
+    "domain": "verbal_reasoning",
+    "estimated_seconds": 75
+  },
+  {
+    "question": "A file must be reviewed by exactly one of two teams, A or B. Every file reviewed by Team A requires a signature. Files reviewed by Team B may or may not require a signature. A file requires a signature. What can be concluded about its reviewing team?",
+    "number": 47,
+    "type": "mcq",
+    "options": [
+      "It must be Team A.",
+      "It must be Team B.",
+      "Both teams must review it.",
+      "Either team could review it."
+    ],
+    "answer": "Either team could review it.",
+    "weightage": 2,
+    "difficulty": "moderate",
+    "domain": "logical_reasoning",
+    "estimated_seconds": 50
+  },
+  {
+    "question": "A container holds 40 litres of a mixture that is 30% concentrate. Ten litres of the well-mixed liquid are removed and replaced with 10 litres of pure concentrate. What percentage of the new mixture is concentrate?",
+    "number": 48,
+    "type": "mcq",
+    "options": [
+      "40%",
+      "47.5%",
+      "50%",
+      "55%"
+    ],
+    "answer": "47.5%",
+    "weightage": 3,
+    "difficulty": "hard",
+    "domain": "numerical_reasoning",
+    "estimated_seconds": 100
+  },
+  {
+    "question": "Enter the six-character alphanumeric sequence shown before Question 44, in its original order.",
+    "number": 49,
+    "type": "memory_recall",
+    "options": [],
+    "answer": "8V3K7R",
+    "weightage": 3,
+    "difficulty": "delayed_recall",
+    "domain": "memory_recall",
+    "estimated_seconds": 25,
+    "stimulus_question": 44
+  },
+  {
+    "question": "A project can be approved only if both an audit and a budget review have been completed. The audit is completed if and only if the records are verified. The budget review is completed only if a cost estimate exists. For a project whose records are not verified but whose cost estimate exists, which conclusion must be true?",
+    "number": 50,
+    "type": "mcq",
+    "options": [
+      "The audit is complete but the budget review is not.",
+      "The budget review is complete and the project is approved.",
+      "The project cannot be approved.",
+      "Neither the audit nor the budget review is complete."
+    ],
+    "answer": "The project cannot be approved.",
+    "weightage": 3,
+    "difficulty": "hard",
+    "domain": "logical_reasoning",
+    "estimated_seconds": 100
+  }
+]

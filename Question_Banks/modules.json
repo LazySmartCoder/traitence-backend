@@ -1,0 +1,142 @@
+[
+  {
+    "n": 1,
+    "name": "Intelligence Quotient",
+    "code": "IQ",
+    "slug": "logical-reasoning",
+    "bank": "IQ.json"
+  },
+  {
+    "n": 2,
+    "name": "Emotional Intelligence",
+    "code": "EQ",
+    "slug": "emotional-intelligence",
+    "bank": "EQ.json"
+  },
+  {
+    "n": 3,
+    "name": "Social Intelligence",
+    "code": "SQ",
+    "slug": "verbal-insight",
+    "bank": "SQ.json"
+  },
+  {
+    "n": 4,
+    "name": "Creative Intelligence",
+    "code": "CQ",
+    "slug": "pattern-spatial",
+    "bank": "CQ.json"
+  },
+  {
+    "n": 5,
+    "name": "Decision-Making Ability",
+    "code": "DMA",
+    "slug": "decision-making",
+    "bank": "DMA.json"
+  },
+  {
+    "n": 6,
+    "name": "Psychological Profile",
+    "code": "PSY",
+    "slug": "numerical-reasoning",
+    "bank": "PSY.json"
+  },
+  {
+    "n": 7,
+    "name": "Personality Assessment",
+    "code": "PA",
+    "slug": "big-five",
+    "bank": "PA.json"
+  },
+  {
+    "n": 8,
+    "name": "Behavioural Assessment",
+    "code": "BA",
+    "slug": "communication-style",
+    "bank": "BA.json"
+  },
+  {
+    "n": 9,
+    "name": "Character Assessment",
+    "code": "CA",
+    "slug": "growth-mindset",
+    "bank": "CA.json"
+  },
+  {
+    "n": 10,
+    "name": "Dark Personality Traits",
+    "code": "DPT",
+    "slug": "conflict-style",
+    "bank": "DPT.json"
+  },
+  {
+    "n": 11,
+    "name": "Mental Resilience",
+    "code": "MR",
+    "slug": "resilience",
+    "bank": "MR.json"
+  },
+  {
+    "n": 12,
+    "name": "Stress Management",
+    "code": "SM",
+    "slug": "stress-response",
+    "bank": "SM.json"
+  },
+  {
+    "n": 13,
+    "name": "Discipline & Self-Control",
+    "code": "DSC",
+    "slug": "habits-discipline",
+    "bank": "DSC.json"
+  },
+  {
+    "n": 14,
+    "name": "Confidence & Self-Esteem",
+    "code": "CSE",
+    "slug": "self-worth",
+    "bank": "CSE.json"
+  },
+  {
+    "n": 15,
+    "name": "Focus & Attention",
+    "code": "FA",
+    "slug": "focus-attention",
+    "bank": "FA.json"
+  },
+  {
+    "n": 16,
+    "name": "Relationship Intelligence",
+    "code": "RI",
+    "slug": "attachment-style",
+    "bank": "RI.json"
+  },
+  {
+    "n": 17,
+    "name": "Leadership Potential",
+    "code": "LP",
+    "slug": "social-energy",
+    "bank": "LP.json"
+  },
+  {
+    "n": 18,
+    "name": "Entrepreneurial Mindset",
+    "code": "EM",
+    "slug": "creative-style",
+    "bank": "EM.json"
+  },
+  {
+    "n": 19,
+    "name": "Ambition & Motivation",
+    "code": "AM",
+    "slug": "grit",
+    "bank": "AM.json"
+  },
+  {
+    "n": 20,
+    "name": "Career & Life Orientation",
+    "code": "CLO",
+    "slug": "values-compass",
+    "bank": "CLO.json"
+  }
+]
