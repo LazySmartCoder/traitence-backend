@@ -1,0 +1,772 @@
+[
+  {
+    "question": "Over the past four weeks, how often did you repeat an unsuccessful creative approach without changing anything?",
+    "number": 1,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "experimentation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "I prefer copying an existing approach rather than exploring my own when both are feasible.",
+    "number": 2,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "originality_orientation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you develop a rough idea into a more detailed concept?",
+    "number": 3,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "elaboration",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I find it difficult to abandon assumptions when exploring a new idea.",
+    "number": 4,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I enjoy generating options before choosing an approach.",
+    "number": 5,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "idea_fluency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I enjoy asking what would happen if a familiar rule were changed.",
+    "number": 6,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "creative_curiosity",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I look for connections between concepts that are usually considered separately.",
+    "number": 7,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "originality_orientation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you revise a creative concept after observing how it performs?",
+    "number": 8,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "experimentation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I can switch between practical and imaginative approaches when needed.",
+    "number": 9,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can think of several uses for an ordinary object.",
+    "number": 10,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "idea_fluency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I seek inspiration outside my usual interests.",
+    "number": 11,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "creative_curiosity",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you leave promising ideas unexplored once you have written them down?",
+    "number": 12,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "elaboration",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "I struggle to suggest alternatives when an initial plan is rejected.",
+    "number": 13,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "idea_fluency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you abandon an idea because its first version is incomplete?",
+    "number": 14,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "elaboration",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "I avoid exploring unconventional possibilities even when the stakes are low.",
+    "number": 15,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "originality_orientation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you avoid trying alternatives even when experiments are inexpensive?",
+    "number": 16,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "experimentation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "I can approach a familiar problem from an unfamiliar perspective.",
+    "number": 17,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I find open-ended exploration uninteresting.",
+    "number": 18,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "creative_curiosity",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I enjoy combining approaches from unrelated fields.",
+    "number": 19,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I notice unusual features in everyday experiences.",
+    "number": 20,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "creative_curiosity",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I enjoy proposing ideas that differ from conventional solutions.",
+    "number": 21,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "originality_orientation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you add useful details to make a concept easier to communicate?",
+    "number": 22,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "elaboration",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I find it natural to brainstorm without immediately judging each suggestion.",
+    "number": 23,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "idea_fluency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you compare different prototypes before deciding which to develop?",
+    "number": 24,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "experimentation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you sketch or outline how an imagined solution could work?",
+    "number": 25,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "elaboration",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you test a small variation of a familiar method?",
+    "number": 26,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "experimentation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I stick with a category of ideas even when it produces little progress.",
+    "number": 27,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I enjoy altering familiar formats to produce something new.",
+    "number": 28,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "originality_orientation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I rarely explore a topic unless it has an immediate purpose.",
+    "number": 29,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "creative_curiosity",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I tend to settle on the first idea that comes to mind.",
+    "number": 30,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "idea_fluency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  }
+]

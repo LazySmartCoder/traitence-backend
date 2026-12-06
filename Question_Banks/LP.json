@@ -1,0 +1,1002 @@
+[
+  {
+    "question": "I clarify which decisions a person can make independently when delegating.",
+    "number": 1,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "delegation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I prepare alternative arrangements for foreseeable disruptions.",
+    "number": 2,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can separate a legitimate concern from the tone in which it was expressed.",
+    "number": 3,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "team_conflict",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can describe what success would look like before work begins.",
+    "number": 4,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "direction_setting",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I expect people to improve without clarifying what improved performance would look like.",
+    "number": 5,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "coaching",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I make it clear when a decision is open for input and when it has been made.",
+    "number": 6,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "inclusive_communication",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I prefer withholding relevant information from my team to protect my reputation.",
+    "number": 7,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "ethical_leadership",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I distinguish a decision that needs consultation from one requiring immediate action.",
+    "number": 8,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_ownership",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I create manageable opportunities for someone to practise a new responsibility.",
+    "number": 9,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "coaching",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I communicate uncertainty honestly when announcing a decision based on incomplete information.",
+    "number": 10,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_ownership",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I consider the accounts of all affected people before drawing a conclusion.",
+    "number": 11,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "team_conflict",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I consider whether a team goal could encourage undesirable shortcuts.",
+    "number": 12,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "ethical_leadership",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I assign responsibility without providing the information needed to carry it out.",
+    "number": 13,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "delegation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I interpret requests to change an inefficient process as resistance to my authority.",
+    "number": 14,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I change priorities without communicating why they changed.",
+    "number": 15,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "direction_setting",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I allow the most confident speaker to determine a discussion's direction regardless of their evidence.",
+    "number": 16,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "inclusive_communication",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I continue defending a procedure when credible evidence shows it is ineffective.",
+    "number": 17,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I postpone a necessary choice mainly to avoid being associated with its consequences.",
+    "number": 18,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_ownership",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I avoid addressing recurring team disagreements until they interfere with a deadline.",
+    "number": 19,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "team_conflict",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I match responsibilities to people's current abilities and opportunities to learn.",
+    "number": 20,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "delegation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I apply standards to myself that I expect others to follow.",
+    "number": 21,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "ethical_leadership",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I try to communicate important changes through channels everyone involved can access.",
+    "number": 22,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "inclusive_communication",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I distinguish a team's essential priorities from desirable extras.",
+    "number": 23,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "direction_setting",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I focus on correcting errors without recognizing what a learner is doing effectively.",
+    "number": 24,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "coaching",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I use feedback from the people doing the work to improve the process.",
+    "number": 25,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I excuse an unfair practice when it produces favourable results for my group.",
+    "number": 26,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "ethical_leadership",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I give feedback that identifies a specific behaviour and a possible improvement.",
+    "number": 27,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "coaching",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I actively seek input from people who have not yet contributed to a discussion.",
+    "number": 28,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "inclusive_communication",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I encourage people in a disagreement to identify the issue rather than attack each other.",
+    "number": 29,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "team_conflict",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can explain a shared goal in a way that connects individual tasks to its purpose.",
+    "number": 30,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "direction_setting",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can explain the reasons for a difficult team decision to those affected.",
+    "number": 31,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_ownership",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can agree on a review point without monitoring every small action.",
+    "number": 32,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "delegation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I assign tasks without explaining the outcome they are intended to support.",
+    "number": 33,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "direction_setting",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I treat criticism of a team procedure as disloyalty to the leader.",
+    "number": 34,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "team_conflict",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can revise a team plan while preserving its essential purpose.",
+    "number": 35,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I ask a person what support would help them develop a skill.",
+    "number": 36,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "coaching",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I avoid acknowledging my role when a decision I supported produces a poor outcome.",
+    "number": 37,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_ownership",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I take back a task at the first sign that someone is using a different reasonable approach.",
+    "number": 38,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "delegation",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I make it possible for people to raise concerns without retaliation.",
+    "number": 39,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "ethical_leadership",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I interpret a team member's quietness as lack of useful ideas.",
+    "number": 40,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "inclusive_communication",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  }
+]

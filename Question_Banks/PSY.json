@@ -1,0 +1,1502 @@
+[
+  {
+    "question": "I take ownership of the parts of a plan that are my responsibility.",
+    "number": 1,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "agency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I repeatedly apply an explanation even after it stops fitting the facts.",
+    "number": 2,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "cognitive_flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can identify situations in which I tend to become defensive.",
+    "number": 3,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can identify personal values that guide my decisions.",
+    "number": 4,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_reflection",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can postpone a conclusion until sufficient information becomes available.",
+    "number": 5,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_comfort",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I compare my private difficulties with other people's visible successes.",
+    "number": 6,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_acceptance",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can distinguish an obstacle from a permanent limitation.",
+    "number": 7,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "agency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can recognize a personal limitation without being ashamed of needing help.",
+    "number": 8,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_acceptance",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can describe what makes an experience personally meaningful.",
+    "number": 9,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can accept that some questions may remain unanswered.",
+    "number": 10,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_comfort",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I tend to view a mixed outcome as entirely good or entirely bad.",
+    "number": 11,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "cognitive_flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I find it difficult to examine my own assumptions about myself.",
+    "number": 12,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_reflection",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I tend to let others make choices that I could reasonably make myself.",
+    "number": 13,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "agency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I find it hard to tell whether I need rest or emotional support.",
+    "number": 14,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I avoid ordinary opportunities because the outcome cannot be guaranteed.",
+    "number": 15,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_comfort",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I notice recurring themes in the choices I make.",
+    "number": 16,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_reflection",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can take feedback seriously without treating it as a verdict on my worth.",
+    "number": 17,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_acceptance",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I dismiss unfamiliar viewpoints before examining their reasoning.",
+    "number": 18,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "cognitive_flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can acknowledge an unhelpful habit without treating it as my whole identity.",
+    "number": 19,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_reflection",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can acknowledge an area of weakness without dismissing my strengths.",
+    "number": 20,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_acceptance",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can hold an unresolved question without immediately forcing an answer.",
+    "number": 21,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "cognitive_flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can proceed with a flexible plan when details are unsettled.",
+    "number": 22,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_comfort",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I recognize physical signs that accompany changes in my emotions.",
+    "number": 23,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can identify an action within my control when a situation is difficult.",
+    "number": 24,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "agency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I distinguish what I know from what I am guessing.",
+    "number": 25,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "cognitive_flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I feel that I must perform well in every area to respect myself.",
+    "number": 26,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_acceptance",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can make room for uncertainty without letting it dominate my attention.",
+    "number": 27,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_comfort",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can distinguish what I want from what others expect of me.",
+    "number": 28,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_reflection",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I have difficulty distinguishing my own feelings from the mood of a group.",
+    "number": 29,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I feel that my choices rarely influence outcomes even when I have options.",
+    "number": 30,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "agency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I feel compelled to resolve minor uncertainties immediately.",
+    "number": 31,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_comfort",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can accept praise without feeling obliged to minimize it.",
+    "number": 32,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_acceptance",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I give up on small changes because they will not fix everything.",
+    "number": 33,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "agency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I explain my reactions only in terms of other people's actions.",
+    "number": 34,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_reflection",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can adapt an expectation when circumstances change.",
+    "number": 35,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "cognitive_flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I notice my emotional reactions only after they become intense.",
+    "number": 36,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can recognize progress even when my goal remains unfinished.",
+    "number": 37,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_acceptance",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can notice a feeling without immediately acting on it.",
+    "number": 38,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I assume a setback means further effort will be pointless.",
+    "number": 39,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "agency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I rarely consider why certain situations produce a strong reaction in me.",
+    "number": 40,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_reflection",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I find ambiguity difficult even when there is little at stake.",
+    "number": 41,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_comfort",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I find it hard to imagine more than one explanation for an unexpected event.",
+    "number": 42,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "cognitive_flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can describe how my past experiences influence my current expectations.",
+    "number": 43,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_reflection",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can revise my interpretation of a situation when I learn something new.",
+    "number": 44,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "cognitive_flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I interpret unexpected changes as inherently negative.",
+    "number": 45,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_comfort",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I struggle to forgive myself for minor errors after correcting them.",
+    "number": 46,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_acceptance",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I assume that having an emotion makes its associated thought accurate.",
+    "number": 47,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I look for ways to improve my circumstances rather than waiting for ideal conditions.",
+    "number": 48,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "agency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I regard ordinary mistakes as evidence that I am inadequate as a person.",
+    "number": 49,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_acceptance",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can ask for assistance while remaining involved in decisions about my life.",
+    "number": 50,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "agency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can remain engaged with a situation while its outcome is unknown.",
+    "number": 51,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_comfort",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can recognize when a recurring concern is occupying my attention.",
+    "number": 52,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can recognize when my view of an event has changed over time.",
+    "number": 53,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_reflection",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I am comfortable acknowledging that two perspectives may each contain useful information.",
+    "number": 54,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "cognitive_flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can initiate a manageable step toward a personal goal.",
+    "number": 55,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "agency",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can reconsider a belief without feeling that my identity is threatened.",
+    "number": 56,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "cognitive_flexibility",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I recognize when a feeling is temporary rather than a settled opinion.",
+    "number": 57,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can distinguish useful preparation from repeated reassurance seeking.",
+    "number": 58,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_comfort",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I avoid reflecting on experiences that challenge my self-image.",
+    "number": 59,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_reflection",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I allow myself to learn at a pace appropriate to my circumstances.",
+    "number": 60,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_acceptance",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+]

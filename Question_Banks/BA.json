@@ -1,0 +1,1082 @@
+[
+  {
+    "question": "Over the past four weeks, how often did you abandon a useful routine after missing it once?",
+    "number": 1,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "habit_formation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you wait for someone else to address a manageable shared problem?",
+    "number": 2,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "initiative",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you finish an activity that you had agreed to complete?",
+    "number": 3,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "follow_through",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you check whether a change you made has resolved the original issue?",
+    "number": 4,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "feedback_response",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you promise a favour before checking whether you can actually do it?",
+    "number": 5,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "interpersonal_conduct",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you continue making the same unrealistic daily plan despite repeated overruns?",
+    "number": 6,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "routine_monitoring",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you continue a routine that no longer suits your circumstances?",
+    "number": 7,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptability",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you choose a simpler method when it meets the same practical requirement?",
+    "number": 8,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "resource_use",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you check whether you have completed the actions you planned for the day?",
+    "number": 9,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "follow_through",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you repeatedly spend time looking for items that could be kept in an accessible place?",
+    "number": 10,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "resource_use",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you reorganize your activities when an unexpected obligation appears?",
+    "number": 11,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptability",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you repeat a planned behaviour at its intended time?",
+    "number": 12,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "habit_formation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you apply a useful correction to a subsequent attempt?",
+    "number": 13,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "feedback_response",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you leave an obvious next step unattended because nobody specifically assigned it?",
+    "number": 14,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "initiative",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you acknowledge another person's contribution to shared work?",
+    "number": 15,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "interpersonal_conduct",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you adjust your schedule using observations from previous days?",
+    "number": 16,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "routine_monitoring",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you move to a more enjoyable task while a necessary task remains unfinished?",
+    "number": 17,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "follow_through",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you try a different practical method after an obstacle arises?",
+    "number": 18,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptability",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you give someone your full attention while they are explaining a request?",
+    "number": 19,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "interpersonal_conduct",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you ask for a specific example when receiving unclear feedback?",
+    "number": 20,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "feedback_response",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you begin a necessary task without waiting for a reminder?",
+    "number": 21,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "initiative",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you attach a new habit to an existing daily routine?",
+    "number": 22,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "habit_formation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you review which activities consumed more time than you expected?",
+    "number": 23,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "routine_monitoring",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you reuse a useful process instead of recreating it unnecessarily?",
+    "number": 24,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "resource_use",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you respect an agreed boundary even when nobody reminds you of it?",
+    "number": 25,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "interpersonal_conduct",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you dismiss a suggestion because it was uncomfortable to hear?",
+    "number": 26,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "feedback_response",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you ignore recurring problems in your daily routine?",
+    "number": 27,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "routine_monitoring",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you leave a shared responsibility for someone else to discover unfinished?",
+    "number": 28,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "follow_through",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you ask for instructions when a new procedure is unfamiliar?",
+    "number": 29,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptability",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you take on additional tasks without checking your available time?",
+    "number": 30,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "resource_use",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you make a small improvement to a process that you use regularly?",
+    "number": 31,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "initiative",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you prepare your environment to make a desired behaviour easier?",
+    "number": 32,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "habit_formation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you make a decision affecting others without informing them?",
+    "number": 33,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "interpersonal_conduct",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you notice the conditions under which a useful habit is easiest to maintain?",
+    "number": 34,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "routine_monitoring",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you postpone a manageable task because the usual method is unavailable?",
+    "number": 35,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptability",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you repeat a behaviour after learning that it caused avoidable difficulties?",
+    "number": 36,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "feedback_response",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you rely on remembering a routine without any cue when a cue would help?",
+    "number": 37,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "habit_formation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you prepare necessary materials before starting an activity?",
+    "number": 38,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "resource_use",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you inform others in advance when a commitment cannot be met?",
+    "number": 39,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "follow_through",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you seek the information needed to move a stalled task forward?",
+    "number": 40,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "initiative",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  }
+]

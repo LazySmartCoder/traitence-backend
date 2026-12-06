@@ -1,0 +1,762 @@
+[
+  {
+    "question": "I can respect myself while recognizing areas where I need development.",
+    "number": 1,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_worth",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can acknowledge a genuine compliment without immediately dismissing it.",
+    "number": 2,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "feedback_security",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I trust myself to make ordinary decisions within my experience.",
+    "number": 3,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "task_confidence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you decline a request that conflicts with an important personal boundary?",
+    "number": 4,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "assertiveness",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I can express an idea in a small group even if it is not fully developed.",
+    "number": 5,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "social_confidence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I seek another person's approval for even low-stakes personal preferences.",
+    "number": 6,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_trust",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I believe I have value even when I am not achieving a particular goal.",
+    "number": 7,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_worth",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you express your preference when a decision directly affects you?",
+    "number": 8,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "assertiveness",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I can begin a task before feeling completely confident about every step.",
+    "number": 9,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "task_confidence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I need repeated reassurance after receiving a minor correction.",
+    "number": 10,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "feedback_security",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can recover from an awkward moment without feeling the entire interaction was a failure.",
+    "number": 11,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "social_confidence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can acknowledge that a decision was reasonable even if its outcome was disappointing.",
+    "number": 12,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_trust",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can recognize when feedback is about a particular action rather than my character.",
+    "number": 13,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "feedback_security",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I expect that I can learn a manageable new task with practice.",
+    "number": 14,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "task_confidence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can change my mind when new evidence emerges without losing trust in myself.",
+    "number": 15,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_trust",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can introduce myself in a setting where I know few people.",
+    "number": 16,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "social_confidence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you remain silent about a reasonable concern because someone might disagree?",
+    "number": 17,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "assertiveness",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "I feel that my worth depends entirely on how well I perform.",
+    "number": 18,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_worth",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I frequently abandon a manageable task because I assume I will perform poorly.",
+    "number": 19,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "task_confidence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I avoid contributing to ordinary conversations because I fear making a minor mistake.",
+    "number": 20,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "social_confidence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can appreciate qualities in myself that are not rewarded publicly.",
+    "number": 21,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_worth",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I find it difficult to attempt something again after being criticized for it.",
+    "number": 22,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "feedback_security",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can rely on my judgment for choices that match my knowledge and experience.",
+    "number": 23,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_trust",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you request clarification when you do not understand an instruction?",
+    "number": 24,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "assertiveness",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I can evaluate criticism without assuming it reflects my entire ability.",
+    "number": 25,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "feedback_security",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you agree with an opinion you do not hold solely to avoid disapproval?",
+    "number": 26,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "assertiveness",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "I doubt my ability to attempt unfamiliar activities even when adequate support is available.",
+    "number": 27,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "task_confidence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I judge my value mainly by comparing myself with other people.",
+    "number": 28,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_worth",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I assume other people are judging me negatively when a conversation briefly pauses.",
+    "number": 29,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "social_confidence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I interpret uncertainty about a decision as proof that I cannot make good choices.",
+    "number": 30,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_trust",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  }
+]

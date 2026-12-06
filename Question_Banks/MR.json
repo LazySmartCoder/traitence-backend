@@ -1,0 +1,762 @@
+[
+  {
+    "question": "Over the past four weeks, how often did you change your approach when a coping strategy is no longer useful?",
+    "number": 1,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptive_coping",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I can sustain effort when progress is slower than I hoped.",
+    "number": 2,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "persistence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can allow myself time to recover without abandoning my longer-term goals.",
+    "number": 3,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "recovery",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can adjust my expectations when resources or circumstances change.",
+    "number": 4,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "flexible_goals",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I avoid asking for assistance even when working alone is making a situation worse.",
+    "number": 5,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "support_utilization",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I focus on what cannot be changed at the expense of what can be changed.",
+    "number": 6,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "constructive_appraisal",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I insist on an original target even when it is no longer realistically achievable.",
+    "number": 7,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "flexible_goals",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can communicate what kind of assistance would actually help me.",
+    "number": 8,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "support_utilization",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can recognize that a setback may have causes unrelated to my abilities.",
+    "number": 9,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "constructive_appraisal",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you divide an overwhelming demand into manageable parts?",
+    "number": 10,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptive_coping",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "A disruption tends to leave me unable to regain momentum for longer than I expect.",
+    "number": 11,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "recovery",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can modify a goal's route without losing sight of its purpose.",
+    "number": 12,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "persistence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I assume that one unsuccessful experience predicts every similar experience.",
+    "number": 13,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "constructive_appraisal",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you avoid a manageable problem until it becomes more difficult to address?",
+    "number": 14,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptive_coping",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "I can identify a manageable next step while recovering from a setback.",
+    "number": 15,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "recovery",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can resume a meaningful effort after an unsuccessful attempt.",
+    "number": 16,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "persistence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can receive encouragement without treating it as a sign of dependence.",
+    "number": 17,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "support_utilization",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can distinguish persistence from continuing an unproductive course of action.",
+    "number": 18,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "flexible_goals",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can return to an ordinary routine after an upsetting event.",
+    "number": 19,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "recovery",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can identify someone I could approach when I need practical support.",
+    "number": 20,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "support_utilization",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can recognize a small improvement even in an otherwise difficult period.",
+    "number": 21,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "constructive_appraisal",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I tend to abandon a worthwhile goal after its first substantial obstacle.",
+    "number": 22,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "persistence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you repeatedly use a response that makes a difficult situation harder?",
+    "number": 23,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptive_coping",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "I can choose a different worthwhile goal when an old one becomes unavailable.",
+    "number": 24,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "flexible_goals",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I find it difficult to accept help when a challenge exceeds my current resources.",
+    "number": 25,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "support_utilization",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I regard modifying a goal as equivalent to admitting personal failure.",
+    "number": 26,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "flexible_goals",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I interpret a failed attempt as evidence that further attempts will be pointless.",
+    "number": 27,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "persistence",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I find it difficult to restart activities after a disappointing experience.",
+    "number": 28,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "recovery",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you distinguish a problem that needs action from one that requires acceptance?",
+    "number": 29,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "adaptive_coping",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I can identify useful lessons without dismissing the difficulty of what happened.",
+    "number": 30,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "constructive_appraisal",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+]

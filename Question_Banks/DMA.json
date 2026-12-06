@@ -1,0 +1,1012 @@
+[
+  {
+    "question": "I consider the consequences of both action and inaction.",
+    "number": 1,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "tradeoff_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you define a concrete next action after choosing an option?",
+    "number": 2,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "implementation_review",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I consider a range of possible outcomes rather than only my preferred outcome.",
+    "number": 3,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_management",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I recognize when a first impression is anchoring my judgment.",
+    "number": 4,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "bias_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "A team wants to measure whether a change reduces errors. Which measure directly addresses that goal if the number of tasks varies each day?",
+    "number": 5,
+    "type": "mcq",
+    "options": [
+      "Errors per completed task under comparable conditions.",
+      "Total number of team meetings.",
+      "Total errors without accounting for task volume.",
+      "Number of messages discussing the change."
+    ],
+    "answer": "Errors per completed task under comparable conditions.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you treat the first explanation of a problem as complete?",
+    "number": 6,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "problem_definition",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you check whether a claim comes from a reliable source?",
+    "number": 7,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "evidence_evaluation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you revise a choice when its underlying assumptions no longer hold?",
+    "number": 8,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "implementation_review",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "A product survey was sent only to existing customers who rated the product highly. What is the main limitation when estimating satisfaction among all customers?",
+    "number": 9,
+    "type": "mcq",
+    "options": [
+      "The sample excludes customers with less favourable experiences.",
+      "The survey necessarily contains incorrect arithmetic.",
+      "The respondents cannot have genuine opinions.",
+      "High ratings are impossible to interpret in any context."
+    ],
+    "answer": "The sample excludes customers with less favourable experiences.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you ask what information is missing before making a consequential choice?",
+    "number": 10,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "problem_definition",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I distinguish a persuasive presentation from strong supporting evidence.",
+    "number": 11,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "bias_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I consider what I would give up by choosing an option.",
+    "number": 12,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "tradeoff_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I identify which assumptions would most affect a decision if they were wrong.",
+    "number": 13,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_management",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you distinguish direct evidence from speculation when comparing options?",
+    "number": 14,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "evidence_evaluation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I try to separate a person's status from the quality of their argument.",
+    "number": 15,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "bias_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I confuse my confidence in a prediction with its actual likelihood.",
+    "number": 16,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_management",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you give more weight to information simply because it agrees with your opinion?",
+    "number": 17,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "evidence_evaluation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you continue a plan solely because you have already invested effort in it?",
+    "number": 18,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "implementation_review",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "I treat every feature as equally important when comparing choices.",
+    "number": 19,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "tradeoff_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "You need a service that must work offline. One option lacks offline capability but has extra features; another supports offline use and satisfies every mandatory requirement. Which option meets the stated requirements?",
+    "number": 20,
+    "type": "mcq",
+    "options": [
+      "The option with extra features but no offline use.",
+      "The option that supports offline use.",
+      "Neither option can meet the requirements.",
+      "Either option meets every requirement."
+    ],
+    "answer": "The option that supports offline use.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you start solving a problem before clarifying what success would mean?",
+    "number": 21,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "problem_definition",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "I become less willing to consider alternatives after stating my preference publicly.",
+    "number": 22,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "bias_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you separate relevant constraints from personal preferences?",
+    "number": 23,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "problem_definition",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you set a point at which to review a decision you have made?",
+    "number": 24,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "implementation_review",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I keep postponing a reversible choice while seeking unnecessary certainty.",
+    "number": 25,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_management",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I can accept an imperfect option when it offers the best available tradeoff.",
+    "number": 26,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "tradeoff_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you look for evidence that could disprove your preferred conclusion?",
+    "number": 27,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "evidence_evaluation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Two suppliers offer identical quality and delivery. Supplier A charges 500 rupees plus 80 rupees delivery; B charges 560 rupees including delivery. If minimizing total cost is the only objective, which choice meets it?",
+    "number": 28,
+    "type": "mcq",
+    "options": [
+      "Both cost the same",
+      "There is not enough information",
+      "Supplier A",
+      "Supplier B"
+    ],
+    "answer": "Supplier B",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you treat one striking example as proof of a general trend?",
+    "number": 29,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "evidence_evaluation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "I can make a provisional choice when complete information is unavailable.",
+    "number": 30,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "uncertainty_management",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you judge a decision only by its outcome without considering the information available at the time?",
+    "number": 31,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "implementation_review",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "A choice offers a guaranteed 80 rupee benefit. Another offers a 50% chance of 100 rupees and a 50% chance of zero. If maximizing expected monetary benefit is the only goal, which is preferable?",
+    "number": 32,
+    "type": "mcq",
+    "options": [
+      "Both have equal expected benefit.",
+      "The uncertain option.",
+      "The answer depends on which option was listed first.",
+      "The guaranteed 80 rupees."
+    ],
+    "answer": "The guaranteed 80 rupees.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you identify the actual problem before choosing a solution?",
+    "number": 33,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "problem_definition",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I focus on immediate benefits without considering later costs.",
+    "number": 34,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "tradeoff_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I assume a popular choice must be the best one for my situation.",
+    "number": 35,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "bias_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "You must choose between two reversible low-cost approaches. Neither has enough evidence to establish superiority, and a small trial of each is feasible. Which next action best reduces uncertainty?",
+    "number": 36,
+    "type": "mcq",
+    "options": [
+      "Choose whichever approach has the more impressive name.",
+      "Commit to one permanently before collecting evidence.",
+      "Run comparable small trials and compare the results.",
+      "Postpone all action until uncertainty disappears."
+    ],
+    "answer": "Run comparable small trials and compare the results.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "question": "You have already spent 2,000 rupees on a project. Continuing would cost 600 rupees and produce a benefit worth 400 rupees. Stopping costs nothing further. If only future monetary costs and benefits matter, what should you do?",
+    "number": 37,
+    "type": "mcq",
+    "options": [
+      "Spend another 2,000 rupees to recover the original investment.",
+      "Stop the project.",
+      "Continue because you have already spent 2,000 rupees.",
+      "Continue because the benefit is positive."
+    ],
+    "answer": "Stop the project.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "question": "A report claims that a new process saves time based on one unusually easy task. What additional evidence would best test the general claim?",
+    "number": 38,
+    "type": "mcq",
+    "options": [
+      "Measure how attractive the new interface looks.",
+      "Collect opinions from people who like the new process.",
+      "Compare the old and new processes on a representative set of comparable tasks.",
+      "Repeat the same easy task only."
+    ],
+    "answer": "Compare the old and new processes on a representative set of comparable tasks.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "question": "A plan depends on a supplier delivering by Friday. The supplier now confirms delivery will be on Monday. What should you examine first when updating the plan?",
+    "number": 39,
+    "type": "mcq",
+    "options": [
+      "Whether the original plan looked impressive.",
+      "Which activities depend on the delivery and what alternatives are feasible.",
+      "Whether the supplier usually uses formal emails.",
+      "How much time you spent writing the original plan."
+    ],
+    "answer": "Which activities depend on the delivery and what alternatives are feasible.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "question": "You have two credible forecasts that disagree because they assume different demand levels. Which action best identifies why their conclusions differ?",
+    "number": 40,
+    "type": "mcq",
+    "options": [
+      "Average their conclusions without inspecting the assumptions.",
+      "Discard both because they disagree.",
+      "Choose the forecast with more precise-looking numbers.",
+      "Compare the demand assumptions and test how results change under each."
+    ],
+    "answer": "Compare the demand assumptions and test how results change under each.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "decision_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      0,
+      0,
+      1
+    ]
+  }
+]

@@ -13,6 +13,8 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 
+import django
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -21,12 +23,12 @@ def _load_env_file(path: Path) -> None:
     """Load simple KEY=VALUE pairs without overriding real environment vars."""
     if not path.exists():
         return
-    for raw_line in path.read_text(encoding='utf-8').splitlines():
+    for raw_line in path.read_text(encoding='utf-8-sig').splitlines():
         line = raw_line.strip()
         if not line or line.startswith('#') or '=' not in line:
             continue
         key, value = line.split('=', 1)
-        key = key.strip()
+        key = key.strip().lstrip('\ufeff')
         value = value.strip().strip('"').strip("'")
         if key:
             os.environ.setdefault(key, value)
@@ -113,8 +115,12 @@ ASSESSMENT_DEFAULT_VERSION = '1.0'
 # Payments (Razorpay). Keep the key secret in the environment only - never in
 # source control or the frontend bundle.
 REPORT_PRICE_PAISE = int(os.environ.get('REPORT_PRICE_PAISE', '2500'))
+PLUS_PRICE_PAISE = int(os.environ.get('PLUS_PRICE_PAISE', '9900'))
+PLUS_PLAN_TOTAL_COUNT = int(os.environ.get('PLUS_PLAN_TOTAL_COUNT', '240'))
 RAZORPAY_KEY_ID = os.environ.get('RAZORPAY_KEY_ID', '')
 RAZORPAY_KEY_SECRET = os.environ.get('RAZORPAY_KEY_SECRET', '')
+RAZORPAY_WEBHOOK_SECRET = os.environ.get('RAZORPAY_WEBHOOK_SECRET', '')
+RAZORPAY_PLUS_PLAN_ID = os.environ.get('RAZORPAY_PLUS_PLAN_ID', '')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
@@ -197,13 +203,40 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 
-# Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
+# Email (SMTP)
+# Django 6.1+ configures mail through MAILERS; older versions use EMAIL_*.
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+_EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
+_EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '587'))
+_EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', 'traitence@gmail.com')
+_EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+_EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'true').strip().lower() in {'1', 'true', 'yes', 'on'}
+_EMAIL_TIMEOUT = int(os.environ.get('EMAIL_TIMEOUT', '10'))
+
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Traitence <traitence@gmail.com>')
+
+if django.VERSION >= (6, 1):
+    MAILERS = {
+        'default': {
+            'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+            'OPTIONS': {
+                'host': _EMAIL_HOST,
+                'port': _EMAIL_PORT,
+                'username': _EMAIL_HOST_USER,
+                'password': _EMAIL_HOST_PASSWORD,
+                'use_tls': _EMAIL_USE_TLS,
+                'timeout': _EMAIL_TIMEOUT,
+            },
+        },
+    }
+else:
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+    EMAIL_HOST = _EMAIL_HOST
+    EMAIL_PORT = _EMAIL_PORT
+    EMAIL_HOST_USER = _EMAIL_HOST_USER
+    EMAIL_HOST_PASSWORD = _EMAIL_HOST_PASSWORD
+    EMAIL_USE_TLS = _EMAIL_USE_TLS
+    EMAIL_USE_SSL = False
+    EMAIL_TIMEOUT = _EMAIL_TIMEOUT
 
 

@@ -1,0 +1,1002 @@
+[
+  {
+    "question": "Over the past four weeks, how often did you let a brief irritation dictate the rest of your day?",
+    "number": 1,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_regulation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "I can distinguish disappointment from anger when I feel upset.",
+    "number": 2,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I consider how expectations shape a person's emotional reaction.",
+    "number": 3,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_understanding",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you take time to recover after an emotionally demanding interaction?",
+    "number": 4,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_boundaries",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I can tell someone what kind of emotional support I need.",
+    "number": 5,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_expression",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "You want to thank a teammate for providing useful emotional support during a difficult week. Which statement is most specific without making demands?",
+    "number": 6,
+    "type": "mcq",
+    "options": [
+      "You should always be available when I am upset.",
+      "You are the only person who can make me feel better.",
+      "I appreciated that you listened when I was overwhelmed; it helped me feel understood.",
+      "If you cared, you would have done even more."
+    ],
+    "answer": "I appreciated that you listened when I was overwhelmed; it helped me feel understood.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "question": "I notice when someone needs listening rather than advice.",
+    "number": 7,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "empathy",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can identify the event that triggered a change in my mood.",
+    "number": 8,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you communicate a limit when a request becomes emotionally overwhelming?",
+    "number": 9,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_boundaries",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I find it difficult to take another person's perspective during a disagreement.",
+    "number": 10,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "empathy",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I expect people to work out what is bothering me without telling them.",
+    "number": 11,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_expression",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I assume a person who looks calm is necessarily feeling calm.",
+    "number": 12,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_understanding",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "A friend says, “I'm fine,” but adds that they would prefer some time alone. What response best respects both the uncertainty about their feelings and their stated preference?",
+    "number": 13,
+    "type": "mcq",
+    "options": [
+      "Acknowledge their request and offer to talk later if they wish.",
+      "Insist that they explain their feelings immediately.",
+      "Assume nothing is wrong and tell others they are happy.",
+      "Tell them you know they are angry."
+    ],
+    "answer": "Acknowledge their request and offer to talk later if they wish.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you use a calming strategy before returning to a difficult task?",
+    "number": 14,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_regulation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I can explain that I am hurt without attacking the other person.",
+    "number": 15,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_expression",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "A colleague appears quiet after receiving a message. You have no other information about their mood. What is the best-supported interpretation?",
+    "number": 16,
+    "type": "mcq",
+    "options": [
+      "They must be upset with you.",
+      "They are intentionally ignoring everyone.",
+      "They are definitely bored.",
+      "Their emotional state is uncertain; ask gently if appropriate."
+    ],
+    "answer": "Their emotional state is uncertain; ask gently if appropriate.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "question": "I understand how an emotion may change as new information becomes available.",
+    "number": 17,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_understanding",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you agree to provide support that exceeds what you can reasonably offer?",
+    "number": 18,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_boundaries",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "I try to understand why a situation matters to someone even when it would not matter to me.",
+    "number": 19,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "empathy",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I notice when fatigue is influencing my emotional reactions.",
+    "number": 20,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you send a message in anger that you later wish you had reconsidered?",
+    "number": 21,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_regulation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you ask whether someone wants to talk before discussing a sensitive subject?",
+    "number": 22,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_boundaries",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you pause before responding when a conversation becomes heated?",
+    "number": 23,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_regulation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I often discover my feelings only after reacting to them.",
+    "number": 24,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I hide my feelings even when expressing them would resolve a misunderstanding.",
+    "number": 25,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_expression",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I assume that others experience an upsetting event the same way I do.",
+    "number": 26,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "empathy",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "I interpret a person's silence as evidence of a particular emotion without checking.",
+    "number": 27,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_understanding",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "You are upset about a missed appointment and want to explain its impact without assigning an unverified motive. Which statement does that?",
+    "number": 28,
+    "type": "mcq",
+    "options": [
+      "You always put yourself first.",
+      "You missed it because you don't respect me.",
+      "Anyone who cared would have arrived.",
+      "I felt disappointed when the appointment was missed because I had set aside time for it."
+    ],
+    "answer": "I felt disappointed when the appointment was missed because I had set aside time for it.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "question": "I recognize that conflicting emotions can occur at the same time.",
+    "number": 29,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_understanding",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I can express appreciation in a way that feels natural to me.",
+    "number": 30,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_expression",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "I struggle to name the emotion I am experiencing.",
+    "number": 31,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "self_awareness",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you adjust how you express frustration to suit the situation?",
+    "number": 32,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_regulation",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ]
+  },
+  {
+    "question": "I can acknowledge another person's feelings without agreeing with their interpretation.",
+    "number": 33,
+    "type": "mcq",
+    "options": [
+      "Strongly disagree",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Strongly agree"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "empathy",
+    "estimated_seconds": 12,
+    "question_type": "agreement",
+    "option_scores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "question": "A friend is distressed, but you cannot talk until tomorrow. Which response offers support without making an unrealistic promise?",
+    "number": 34,
+    "type": "mcq",
+    "options": [
+      "Promise to be available all night despite your other obligations.",
+      "Say you care, explain your availability, and offer a specific time tomorrow.",
+      "Tell them that their distress is unreasonable.",
+      "Avoid responding until they stop asking."
+    ],
+    "answer": "Say you care, explain your availability, and offer a specific time tomorrow.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "question": "Over the past four weeks, how often did you accept responsibility for another person's mood when it is outside your control?",
+    "number": 35,
+    "type": "mcq",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Not applicable / no opportunity"
+    ],
+    "answer": null,
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotional_boundaries",
+    "estimated_seconds": 15,
+    "question_type": "frequency",
+    "option_scores": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      null
+    ]
+  },
+  {
+    "question": "A teammate says they feel both relieved and sad that a demanding project has ended. Which interpretation is most consistent with what they said?",
+    "number": 36,
+    "type": "mcq",
+    "options": [
+      "One feeling must be false.",
+      "Relief and sadness can coexist because different aspects of the event matter.",
+      "Relief always means the sadness will disappear immediately.",
+      "Sadness proves they wanted the project to continue."
+    ],
+    "answer": "Relief and sadness can coexist because different aspects of the event matter.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "question": "A person tells you they are nervous about a presentation. You had found similar presentations enjoyable. Which response acknowledges their experience?",
+    "number": 37,
+    "type": "mcq",
+    "options": [
+      "Ask what part is worrying them rather than assuming it feels the same to them.",
+      "Tell them to feel excited instead.",
+      "Assume they are exaggerating because you enjoyed it.",
+      "Tell them there is no reason to be nervous."
+    ],
+    "answer": "Ask what part is worrying them rather than assuming it feels the same to them.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "question": "You receive critical feedback and notice your heart racing. You have time to consider it before responding. Which step best separates your emotional reaction from the content of the feedback?",
+    "number": 38,
+    "type": "mcq",
+    "options": [
+      "Respond by criticizing the person who gave the feedback.",
+      "Accept every criticism as true because it felt intense.",
+      "Reject the feedback because it made you feel uncomfortable.",
+      "Take a brief pause and then examine the specific examples."
+    ],
+    "answer": "Take a brief pause and then examine the specific examples.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "question": "A colleague is disappointed after a project is cancelled. They explicitly say they want someone to listen, not advice. What response fits their request?",
+    "number": 39,
+    "type": "mcq",
+    "options": [
+      "Immediately suggest a replacement project.",
+      "Explain why the cancellation was actually good news.",
+      "List ways they could have prevented the cancellation.",
+      "Listen and acknowledge their disappointment."
+    ],
+    "answer": "Listen and acknowledge their disappointment.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "question": "You notice that you are unusually irritable after sleeping poorly, and a routine email feels insulting. What response best accounts for this uncertainty?",
+    "number": 40,
+    "type": "mcq",
+    "options": [
+      "Conclude that the sender intended to offend you.",
+      "Reply immediately based on your initial interpretation.",
+      "Ask a colleague to send an equally sharp reply.",
+      "Delay replying and reread the email when calmer."
+    ],
+    "answer": "Delay replying and reread the email when calmer.",
+    "weightage": 1,
+    "difficulty": null,
+    "domain": "emotion_judgment",
+    "estimated_seconds": 40,
+    "question_type": "situational_judgment",
+    "option_scores": [
+      0,
+      0,
+      0,
+      1
+    ]
+  }
+]
