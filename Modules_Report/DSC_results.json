@@ -1,0 +1,86 @@
+{
+  "module": "DSC",
+  "name": "Discipline & Self-Control",
+  "parameters": [
+    {
+      "domain": "impulse_regulation",
+      "label": "Impulse regulation habits",
+      "low": "Less frequent pausing before acting on impulses",
+      "high": "More frequent pausing before acting on impulses",
+      "action": "Introduce a short delay before acting on a discretionary urge."
+    },
+    {
+      "domain": "delayed_gratification",
+      "label": "Delayed gratification preference",
+      "low": "Greater preference for immediate convenience",
+      "high": "Greater preference for waiting in service of goals",
+      "action": "Choose a manageable delay when it serves a valued goal."
+    },
+    {
+      "domain": "goal_adherence",
+      "label": "Adherence to personal plans",
+      "low": "Less reported continuity after novelty fades",
+      "high": "More reported continuity after novelty fades",
+      "action": "Define the smallest sustainable action for a chosen goal."
+    },
+    {
+      "domain": "routine_reliability",
+      "label": "Routine reliability",
+      "low": "Less frequent adherence to planned routines",
+      "high": "More frequent adherence to planned routines",
+      "action": "Set a realistic cue for one regular activity."
+    },
+    {
+      "domain": "self_monitoring",
+      "label": "Self-monitoring habits",
+      "low": "Less frequent tracking of departures from plans",
+      "high": "More frequent tracking and review of departures from plans",
+      "action": "Record one planned behaviour and review it weekly."
+    },
+    {
+      "domain": "environment_design",
+      "label": "Environment design for self-control",
+      "low": "Less frequent preparation against predictable distractions",
+      "high": "More frequent preparation against predictable distractions",
+      "action": "Remove a predictable distraction before starting."
+    }
+  ],
+  "insights": [
+    {
+      "key": "impulse_and_delay",
+      "label": "Immediate versus delayed choices",
+      "domains": [
+        "impulse_regulation",
+        "delayed_gratification"
+      ],
+      "interpretation": "Compare reported pauses before acting with willingness to wait for valued outcomes."
+    },
+    {
+      "key": "intent_to_routine",
+      "label": "Plans versus routine practice",
+      "domains": [
+        "goal_adherence",
+        "routine_reliability"
+      ],
+      "interpretation": "Explore reported adherence to plans alongside daily routine reliability."
+    },
+    {
+      "key": "monitoring_to_environment",
+      "label": "Self-control supports",
+      "domains": [
+        "self_monitoring",
+        "environment_design"
+      ],
+      "interpretation": "Consider monitoring departures from plans and changing the environment to help."
+    },
+    {
+      "key": "routine_and_context",
+      "label": "Routine support reflection",
+      "domains": [
+        "routine_reliability",
+        "environment_design"
+      ],
+      "interpretation": "Explore whether repeatable routines are supported by deliberate environmental preparation."
+    }
+  ]
+}

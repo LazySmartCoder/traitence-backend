@@ -1,22 +1,68 @@
 ﻿from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.db import models
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
-from .models import Purchase, UserProfile, UserScores
+from .models import (
+    AMReport,
+    BAReport,
+    CAReport,
+    CLOReport,
+    CQReport,
+    CSEReport,
+    DMAReport,
+    DPTReport,
+    DSCReport,
+    EMReport,
+    EQReport,
+    FAReport,
+    LPReport,
+    MRReport,
+    PAReport,
+    PSYReport,
+    RIReport,
+    SMReport,
+    SQReport,
+    UserProfile,
+)
 from .scoring.iq import compute_iq_scores
 from .scoring.generic import compute_generic_scores
 from .scoring.explanations import generate_question_explanations
+from .scoring.reports import generate_module_report
 
 User = get_user_model()
+
+MODULE_REPORT_MODELS = {
+    "AM": AMReport,
+    "BA": BAReport,
+    "CA": CAReport,
+    "CLO": CLOReport,
+    "CQ": CQReport,
+    "CSE": CSEReport,
+    "DMA": DMAReport,
+    "DPT": DPTReport,
+    "DSC": DSCReport,
+    "EM": EMReport,
+    "EQ": EQReport,
+    "FA": FAReport,
+    "LP": LPReport,
+    "MR": MRReport,
+    "PA": PAReport,
+    "PSY": PSYReport,
+    "RI": RIReport,
+    "SM": SMReport,
+    "SQ": SQReport,
+}
 
 
 def _load_bank(module: str) -> list[dict]:
@@ -87,19 +133,7 @@ def submit_iq_assessment(request):
 
     module_id = str(data.get("module_id") or "IQ")
     module_name = str(data.get("module_name") or "Intelligence & Cognitive Ability")
-    completed_at = timezone.now()
-    record = None
-    if user:
-        record = UserScores.objects.create(
-            user=user, module_id=module_id, module_name=module_name,
-            answers=merged_answers,
-            response_times={str(k): v for k, v in response_times.items()},
-            memory_responses={str(k): v for k, v in memory_responses.items()},
-            scores=result,
-            overall_score=result.get("overall", {}).get("weighted_cognitive_score"),
-            completed_at=completed_at,
-        )
-    return Response({"success": True, "module_id": module_id, "module_name": module_name, "user_email": email or None, "score_id": record.id if record else None, "result": result}, status=status.HTTP_201_CREATED)
+    return Response({"success": True, "module_id": module_id, "module_name": module_name, "user_email": email or None, "score_id": None, "result": result}, status=status.HTTP_201_CREATED)
 
 
 @api_view(["POST"])
@@ -120,46 +154,149 @@ def submit_module_assessment(request, module_name: str):
     if not questions:
         return Response({"detail": "Module not found."}, status=status.HTTP_404_NOT_FOUND)
 
-    result = compute_generic_scores(questions, {str(k): v for k, v in answers.items()}, {str(k): v for k, v in response_times.items()})
+    clean_answers = {str(k): v for k, v in answers.items()}
+    clean_times = {str(k): v for k, v in response_times.items()}
+    result = compute_generic_scores(questions, clean_answers, clean_times)
     module_id = str(data.get("module_id") or module_name.upper())
     module_title = str(data.get("module_name") or module_name.upper())
-    record = UserScores.objects.create(
-        user=user, module_id=module_id, module_name=module_title,
-        answers={str(k): v for k, v in answers.items()},
-        response_times={str(k): v for k, v in response_times.items()},
-        memory_responses={},
-        scores=result,
-        overall_score=(result.get("overall") or {}).get("score"),
-        completed_at=timezone.now(),
-    )
-    return Response({"success": True, "module_id": module_id, "module_name": module_title, "user_email": email, "score_id": record.id, "result": result}, status=status.HTTP_201_CREATED)
+    completed_at = timezone.now()
 
-
-@api_view(["GET"])
-@permission_classes([AllowAny])
-def get_iq_result(request, score_id: int):
-    try:
-        record = UserScores.objects.select_related("user").get(
-            id=score_id,
-            user__email__iexact=(request.query_params.get("email") or "").strip(),
+    report_payload = None
+    report_record = None
+    report_model = MODULE_REPORT_MODELS.get(module_id.upper())
+    if report_model is not None:
+        profile, _ = UserProfile.objects.get_or_create(
+            user=user, defaults={"email": email, "name": email.split("@")[0]}
         )
-    except UserScores.DoesNotExist:
-        return Response({"detail": "Result not found."}, status=status.HTTP_404_NOT_FOUND)
-    if record.module_id.upper() != "IQ":
-        return Response({"detail": "Result not found."}, status=status.HTTP_404_NOT_FOUND)
-    if not Purchase.objects.filter(score=record, status=Purchase.Status.PAID).exists():
-        return Response({"detail": "Purchase required to access this result."}, status=status.HTTP_402_PAYMENT_REQUIRED)
-    return Response({"score_id": record.id, "module_id": record.module_id, "module_name": record.module_name, "user_email": record.user.email, "overall_score": record.overall_score, "completed_at": record.completed_at, "result": record.scores})
+        try:
+            report_payload = generate_module_report(
+                module_id.upper(), module_title, questions, clean_answers, clean_times, result
+            )
+        except Exception:
+            report_payload = {
+                "module": module_id.upper(),
+                "module_name": module_title,
+                "summary": "",
+                "dimensions": [],
+                "insights": [],
+                "timing": {},
+                "parameters": [],
+                "insights_definition": [],
+                "model": "template-fallback",
+            }
+        field_names = {field.name for field in report_model._meta.concrete_fields}
+        domain_kwargs = {}
+        for domain, domain_data in (result.get("domains") or {}).items():
+            if domain not in field_names:
+                continue
+            try:
+                domain_kwargs[domain] = float((domain_data or {}).get("score") or 0)
+            except (TypeError, ValueError):
+                continue
+        report_record = report_model.objects.create(
+            user_profile=profile,
+            parameters=report_payload.get("parameters") or [],
+            insights=report_payload.get("insights_definition") or [],
+            summary=report_payload.get("summary") or "",
+            report=report_payload,
+            timing=report_payload.get("timing") or {},
+            model_used=report_payload.get("model") or "",
+            overall_score=(result.get("overall") or {}).get("score"),
+            completed_at=completed_at,
+            **domain_kwargs,
+        )
+
+    return Response({
+        "success": True,
+        "module_id": module_id,
+        "module_name": module_title,
+        "user_email": email,
+        "score_id": None,
+        "result": result,
+        "report_id": report_record.id if report_record else None,
+        "report": report_payload,
+    }, status=status.HTTP_201_CREATED)
 
 
 @api_view(["GET"])
 @permission_classes([AllowAny])
-def list_user_scores(request):
+def module_report_history(request, module_name: str):
     email = (request.query_params.get("email") or "").strip().lower()
     if not email:
         return Response({"detail": "email is required."}, status=status.HTTP_400_BAD_REQUEST)
-    qs = UserScores.objects.filter(user__email=email).order_by("-created_at")
-    return Response([{"score_id": r.id, "module_id": r.module_id, "module_name": r.module_name, "overall_score": r.overall_score, "completed_at": r.completed_at} for r in qs[:50]])
+    code = (module_name or "").strip().upper()
+    model = MODULE_REPORT_MODELS.get(code)
+    if model is None:
+        return Response({"detail": "Module not found."}, status=status.HTTP_404_NOT_FOUND)
+
+    base_fields = {
+        "id",
+        "user_profile",
+        "parameters",
+        "insights",
+        "summary",
+        "report",
+        "timing",
+        "model_used",
+        "overall_score",
+        "completed_at",
+        "created_at",
+        "updated_at",
+    }
+    domain_fields = [
+        field.name
+        for field in model._meta.concrete_fields
+        if field.name not in base_fields and isinstance(field, models.FloatField)
+    ]
+    records = list(
+        model.objects.filter(user_profile__email__iexact=email)
+        .order_by("-completed_at", "-created_at")[:20]
+    )
+    records.reverse()
+    history = []
+    for record in records:
+        domains = {}
+        for name in domain_fields:
+            value = getattr(record, name, None)
+            if value is not None:
+                domains[name] = value
+        history.append(
+            {
+                "report_id": record.id,
+                "completed_at": record.completed_at,
+                "overall_score": record.overall_score,
+                "domains": domains,
+            }
+        )
+    return Response({"module_id": code, "history": history})
+
+
+USERNAME_RE = re.compile(r"^[a-z0-9](?:[a-z0-9_-]{1,28}[a-z0-9])$")
+RESERVED_USERNAMES = {
+    "api",
+    "admin",
+    "assessments",
+    "courses",
+    "intelligence-cognitive",
+    "login",
+    "profile",
+    "u",
+    "you",
+}
+
+
+def _clean_username(value: object) -> tuple[str | None, str | None]:
+    raw = value.strip().lower() if isinstance(value, str) else ""
+    if not raw:
+        return None, None
+    if not USERNAME_RE.match(raw):
+        return (
+            None,
+            "Username must be 3-30 characters using lowercase letters, numbers, hyphens or underscores, and start and end with a letter or number.",
+        )
+    if raw in RESERVED_USERNAMES:
+        return None, "That username is not available."
+    return raw, None
 
 
 @api_view(["GET", "POST"])
@@ -174,6 +311,18 @@ def profile_view(request):
     profile = user.profile
     if request.method == "POST":
         data = request.data
+        if "username" in data:
+            username, error = _clean_username(data.get("username"))
+            if error:
+                return Response({"detail": error}, status=status.HTTP_400_BAD_REQUEST)
+            if (
+                username
+                and UserProfile.objects.filter(username__iexact=username)
+                .exclude(pk=profile.pk)
+                .exists()
+            ):
+                return Response({"detail": "That username is already taken."}, status=status.HTTP_400_BAD_REQUEST)
+            profile.username = username
         for field in ("name", "mobile", "avatar"):
             if field in data:
                 setattr(profile, field, str(data.get(field) or ""))
@@ -181,4 +330,60 @@ def profile_view(request):
             profile.subscribed = bool(data.get("subscribed"))
         profile.email = email
         profile.save()
-    return Response({"username": user.username, "name": profile.name, "email": profile.email or user.email, "mobile": profile.mobile, "avatar": profile.avatar, "subscribed": profile.subscribed})
+    return Response(
+        {
+            "username": profile.username,
+            "name": profile.name,
+            "email": profile.email or user.email,
+            "mobile": profile.mobile,
+            "avatar": profile.avatar,
+            "subscribed": profile.subscribed,
+        }
+    )
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def public_profile(request, username: str):
+    profile = (
+        UserProfile.objects.select_related("user")
+        .filter(username__iexact=(username or "").strip())
+        .first()
+    )
+    if profile is None:
+        return Response({"detail": "Profile not found."}, status=status.HTTP_404_NOT_FOUND)
+
+    completed = []
+    for code, model in MODULE_REPORT_MODELS.items():
+        record = (
+            model.objects.filter(user_profile=profile)
+            .order_by("-completed_at", "-created_at")
+            .first()
+        )
+        if record is None:
+            continue
+        report = record.report or {}
+        completed.append(
+            {
+                "module_id": code,
+                "module_name": report.get("module_name") or code,
+                "overall_score": record.overall_score,
+                "completed_at": record.completed_at,
+                "report_id": record.id,
+                "summary": record.summary or report.get("summary") or "",
+            }
+        )
+
+    completed.sort(
+        key=lambda item: item["completed_at"].timestamp() if item["completed_at"] else 0.0,
+        reverse=True,
+    )
+
+    return Response(
+        {
+            "username": profile.username,
+            "name": profile.name or profile.username or "Traitence member",
+            "avatar": profile.avatar,
+            "completed": completed,
+        }
+    )

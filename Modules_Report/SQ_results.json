@@ -1,0 +1,92 @@
+{
+  "module": "SQ",
+  "name": "Social Intelligence",
+  "parameters": [
+    {
+      "domain": "social_awareness",
+      "label": "Social cue awareness",
+      "low": "Less reported attention to group cues",
+      "high": "More reported attention to conversational and group cues",
+      "action": "Check what silence or a change of tone means rather than assuming."
+    },
+    {
+      "domain": "social_navigation",
+      "label": "Social setting navigation",
+      "low": "Less reported ease adapting to unfamiliar groups",
+      "high": "More reported ease navigating different settings",
+      "action": "Identify a helpful contact and observe the setting before joining."
+    },
+    {
+      "domain": "communication_adaptability",
+      "label": "Communication adaptability",
+      "low": "Less frequent adjustment of explanations",
+      "high": "More frequent tailoring of explanations and checking understanding",
+      "action": "Ask the listener what level of detail is useful."
+    },
+    {
+      "domain": "conflict_navigation",
+      "label": "Social conflict navigation",
+      "low": "Less frequent constructive clarification",
+      "high": "More frequent clarification of disagreements and shared concerns",
+      "action": "Ask each person to explain their perspective before proposing a solution."
+    },
+    {
+      "domain": "reciprocity",
+      "label": "Social reciprocity",
+      "low": "Less endorsement of balanced exchanges",
+      "high": "More endorsement of reciprocal and respectful exchanges",
+      "action": "Make room for others to contribute and acknowledge help."
+    }
+  ],
+  "insights": [
+    {
+      "key": "cue_to_action",
+      "label": "Social observation versus navigation",
+      "domains": [
+        "social_awareness",
+        "social_navigation"
+      ],
+      "interpretation": "Explore noticing social cues versus acting comfortably in unfamiliar settings."
+    },
+    {
+      "key": "conversation_balance",
+      "label": "Conversational balance",
+      "domains": [
+        "communication_adaptability",
+        "reciprocity"
+      ],
+      "interpretation": "Discuss adapting messages and making room for others as separate tendencies."
+    },
+    {
+      "key": "disagreement_approach",
+      "label": "Group disagreement approach",
+      "domains": [
+        "social_awareness",
+        "conflict_navigation"
+      ],
+      "interpretation": "Consider how awareness of group dynamics relates to reported conflict responses."
+    },
+    {
+      "key": "group_integration",
+      "label": "Group integration preferences",
+      "domains": [
+        "social_navigation",
+        "reciprocity"
+      ],
+      "interpretation": "Explore joining groups while maintaining balanced exchanges."
+    }
+  ],
+  "pending_domains": [
+    {
+      "domain": "social_judgment",
+      "question_numbers": [
+        4,
+        7,
+        17,
+        21,
+        25
+      ],
+      "reason": "Answer-keyed items conflict with subjective-only scoring; exclude until replaced with reviewed self-report items."
+    }
+  ]
+}

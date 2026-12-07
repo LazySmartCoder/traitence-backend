@@ -1,0 +1,66 @@
+{
+  "module": "DPT",
+  "name": "Dark Personality Traits",
+  "parameters": [
+    {
+      "domain": "strategic_manipulation",
+      "label": "Strategic manipulation endorsement",
+      "low": "Less endorsement of concealed or misleading tactics",
+      "high": "More endorsement of concealed or misleading tactics",
+      "action": "Practise stating your interests and negotiating transparently."
+    },
+    {
+      "domain": "entitlement_and_admiration",
+      "label": "Entitlement and admiration seeking",
+      "low": "Less endorsement of special recognition or treatment",
+      "high": "More endorsement of special recognition or treatment",
+      "action": "Notice opportunities to share credit without seeking extra recognition."
+    },
+    {
+      "domain": "callousness_and_disregard",
+      "label": "Disregard for others' impact",
+      "low": "Less endorsement of overlooking harm to others",
+      "high": "More endorsement of overlooking harm to others",
+      "action": "Consider how a choice affects others and whether repair is appropriate."
+    }
+  ],
+  "insights": [
+    {
+      "key": "influence_and_recognition",
+      "label": "Influence and recognition reflection",
+      "domains": [
+        "strategic_manipulation",
+        "entitlement_and_admiration"
+      ],
+      "interpretation": "Consider endorsement of influence tactics and recognition needs separately; no disorder or risk label."
+    },
+    {
+      "key": "influence_and_impact",
+      "label": "Influence and interpersonal impact",
+      "domains": [
+        "strategic_manipulation",
+        "callousness_and_disregard"
+      ],
+      "interpretation": "Reflect on transparency and consideration of others' experiences in specific interactions."
+    },
+    {
+      "key": "recognition_and_impact",
+      "label": "Recognition and consideration",
+      "domains": [
+        "entitlement_and_admiration",
+        "callousness_and_disregard"
+      ],
+      "interpretation": "Explore how seeking acknowledgment and considering others coexist in reported preferences."
+    },
+    {
+      "key": "trait_pattern",
+      "label": "Antagonistic tendency profile",
+      "domains": [
+        "strategic_manipulation",
+        "entitlement_and_admiration",
+        "callousness_and_disregard"
+      ],
+      "interpretation": "Display three distinct endorsement scores without a total darkness score, diagnosis or prediction of harm."
+    }
+  ]
+}

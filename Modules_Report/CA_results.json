@@ -1,0 +1,100 @@
+{
+  "module": "CA",
+  "name": "Character Assessment",
+  "parameters": [
+    {
+      "domain": "honesty",
+      "label": "Reported honesty",
+      "low": "Less endorsement of transparent communication",
+      "high": "More endorsement of accurate, transparent communication",
+      "action": "Distinguish verified information from assumptions when sharing it."
+    },
+    {
+      "domain": "integrity",
+      "label": "Commitment to principles",
+      "low": "Less endorsement of keeping agreements without oversight",
+      "high": "More endorsement of keeping agreements and explaining limitations",
+      "action": "Clarify what you can actually deliver before making an agreement."
+    },
+    {
+      "domain": "fairness",
+      "label": "Fairness orientation",
+      "low": "Less endorsement of consistent or equitable treatment",
+      "high": "More endorsement of consistent or equitable treatment",
+      "action": "Consider the same decision from each affected person's position."
+    },
+    {
+      "domain": "compassion",
+      "label": "Compassionate conduct",
+      "low": "Less frequent reported consideration of hardship",
+      "high": "More frequent reported consideration of hardship",
+      "action": "Offer manageable support when someone expresses a need."
+    },
+    {
+      "domain": "humility",
+      "label": "Humility and acknowledgment",
+      "low": "Less endorsement of recognizing limits and others' contributions",
+      "high": "More endorsement of recognizing limits and others' contributions",
+      "action": "Explicitly acknowledge a contribution you benefited from."
+    },
+    {
+      "domain": "respect",
+      "label": "Respect for others",
+      "low": "Less endorsement of respecting others' boundaries and time",
+      "high": "More endorsement of respecting others' boundaries and time",
+      "action": "Ask permission before sharing someone else's information."
+    },
+    {
+      "domain": "accountability",
+      "label": "Accountability and repair",
+      "low": "Less frequent acknowledgment or repair of mistakes",
+      "high": "More frequent acknowledgment or repair of mistakes",
+      "action": "Name your contribution to an issue and a practical repair step."
+    },
+    {
+      "domain": "moral_courage",
+      "label": "Willingness to uphold principles",
+      "low": "Less reported willingness to raise difficult ethical concerns",
+      "high": "More reported willingness to raise difficult ethical concerns",
+      "action": "Identify a safe, constructive way to raise a concern."
+    }
+  ],
+  "insights": [
+    {
+      "key": "words_and_commitments",
+      "label": "Honesty and commitments",
+      "domains": [
+        "honesty",
+        "integrity"
+      ],
+      "interpretation": "Reflect on transparency and reported commitment to agreements, without certifying trustworthiness."
+    },
+    {
+      "key": "fairness_and_care",
+      "label": "Fairness and compassion",
+      "domains": [
+        "fairness",
+        "compassion"
+      ],
+      "interpretation": "Discuss equitable treatment alongside sensitivity to individual needs."
+    },
+    {
+      "key": "repair_and_humility",
+      "label": "Accountability reflection",
+      "domains": [
+        "accountability",
+        "humility"
+      ],
+      "interpretation": "Explore owning mistakes and acknowledging personal limitations together."
+    },
+    {
+      "key": "principles_and_respect",
+      "label": "Principled disagreement",
+      "domains": [
+        "moral_courage",
+        "respect"
+      ],
+      "interpretation": "Consider expressing concerns while respecting other people's boundaries and safety."
+    }
+  ]
+}

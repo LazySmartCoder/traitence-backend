@@ -1,0 +1,86 @@
+{
+  "module": "AM",
+  "name": "Ambition & Motivation",
+  "parameters": [
+    {
+      "domain": "achievement_drive",
+      "label": "Achievement orientation",
+      "low": "Less preference for exceeding demanding standards",
+      "high": "More preference for exceeding demanding standards",
+      "action": "Choose a challenge that is meaningful and achievable."
+    },
+    {
+      "domain": "intrinsic_motivation",
+      "label": "Intrinsic motivation",
+      "low": "Less endorsement of pursuing activities for inherent interest",
+      "high": "More endorsement of pursuing activities for inherent interest",
+      "action": "Identify a goal you would enjoy even without external recognition."
+    },
+    {
+      "domain": "external_recognition_orientation",
+      "label": "External recognition orientation",
+      "low": "Less importance placed on public recognition",
+      "high": "More importance placed on public recognition",
+      "action": "Reflect on when recognition helps or distracts from personally valued goals."
+    },
+    {
+      "domain": "goal_clarity",
+      "label": "Goal clarity",
+      "low": "Less reported prioritization and articulation of goals",
+      "high": "More reported prioritization and articulation of goals",
+      "action": "Define why a priority matters and one achievable milestone."
+    },
+    {
+      "domain": "growth_orientation",
+      "label": "Growth orientation",
+      "low": "Less attraction to developmental challenges",
+      "high": "More attraction to developmental challenges",
+      "action": "Identify a skill you would like to develop through practice."
+    },
+    {
+      "domain": "persistence_of_motivation",
+      "label": "Motivation continuity",
+      "low": "Less frequent return to valued tasks when enthusiasm fades",
+      "high": "More frequent return to valued tasks when enthusiasm fades",
+      "action": "Choose a small action that reconnects effort with purpose."
+    }
+  ],
+  "insights": [
+    {
+      "key": "motivation_sources",
+      "label": "Intrinsic and external motivation",
+      "domains": [
+        "intrinsic_motivation",
+        "external_recognition_orientation"
+      ],
+      "interpretation": "Show both drivers independently; neither is universally better and both can coexist."
+    },
+    {
+      "key": "ambition_to_clarity",
+      "label": "Ambition versus goal clarity",
+      "domains": [
+        "achievement_drive",
+        "goal_clarity"
+      ],
+      "interpretation": "Explore desire for challenge alongside clarity of chosen goals."
+    },
+    {
+      "key": "growth_and_persistence",
+      "label": "Learning and continued effort",
+      "domains": [
+        "growth_orientation",
+        "persistence_of_motivation"
+      ],
+      "interpretation": "Discuss attraction to development alongside sustained engagement when enthusiasm declines."
+    },
+    {
+      "key": "clarity_and_continuity",
+      "label": "Goal continuity reflection",
+      "domains": [
+        "goal_clarity",
+        "persistence_of_motivation"
+      ],
+      "interpretation": "Compare clearly articulated goals with reported return to meaningful tasks."
+    }
+  ]
+}

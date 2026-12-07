@@ -1,0 +1,86 @@
+{
+  "module": "CSE",
+  "name": "Confidence & Self-Esteem",
+  "parameters": [
+    {
+      "domain": "self_worth",
+      "label": "Unconditional self-worth",
+      "low": "Less reported self-respect independent of achievement",
+      "high": "More reported self-respect independent of achievement",
+      "action": "Name qualities you value independently of recent achievements."
+    },
+    {
+      "domain": "self_trust",
+      "label": "Trust in personal judgment",
+      "low": "Less reported reliance on personal judgment",
+      "high": "More reported reliance on personal judgment",
+      "action": "Make a low-stakes choice and reflect on your reasoning."
+    },
+    {
+      "domain": "task_confidence",
+      "label": "Task confidence",
+      "low": "Less reported willingness to begin despite uncertainty",
+      "high": "More reported willingness to begin despite uncertainty",
+      "action": "Start a manageable task before every detail feels certain."
+    },
+    {
+      "domain": "social_confidence",
+      "label": "Social confidence",
+      "low": "Less reported ease expressing ideas in social settings",
+      "high": "More reported ease expressing ideas in social settings",
+      "action": "Share a small contribution in a comfortable group."
+    },
+    {
+      "domain": "assertiveness",
+      "label": "Assertive self-expression",
+      "low": "Less frequent expression of preferences and limits",
+      "high": "More frequent expression of preferences and limits",
+      "action": "Practise stating a preference clearly and respectfully."
+    },
+    {
+      "domain": "feedback_security",
+      "label": "Security when receiving feedback",
+      "low": "More reported need for reassurance after feedback",
+      "high": "Less reported need for reassurance after feedback",
+      "action": "Separate one useful correction from your overall self-evaluation."
+    }
+  ],
+  "insights": [
+    {
+      "key": "worth_and_feedback",
+      "label": "Self-worth and feedback",
+      "domains": [
+        "self_worth",
+        "feedback_security"
+      ],
+      "interpretation": "Explore whether self-respect and responses to correction are reported similarly."
+    },
+    {
+      "key": "trust_to_action",
+      "label": "Confidence to act",
+      "domains": [
+        "self_trust",
+        "task_confidence"
+      ],
+      "interpretation": "Compare trusting personal judgment with starting tasks under uncertainty."
+    },
+    {
+      "key": "social_and_assertive",
+      "label": "Social expression versus assertiveness",
+      "domains": [
+        "social_confidence",
+        "assertiveness"
+      ],
+      "interpretation": "Discuss comfort participating in groups separately from expressing boundaries."
+    },
+    {
+      "key": "confidence_context",
+      "label": "Task versus social confidence",
+      "domains": [
+        "task_confidence",
+        "social_confidence"
+      ],
+      "interpretation": "Compare reported confidence across task and social contexts without a universal confidence ranking."
+    }
+  ]
+}

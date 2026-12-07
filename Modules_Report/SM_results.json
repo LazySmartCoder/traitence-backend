@@ -1,0 +1,72 @@
+{
+  "module": "SM",
+  "name": "Stress Management",
+  "parameters": [
+    {
+      "domain": "stress_recognition",
+      "label": "Early stress recognition",
+      "low": "Less frequent noticing of early pressure signals",
+      "high": "More frequent noticing of early pressure signals",
+      "action": "Identify personal early signs of accumulating pressure."
+    },
+    {
+      "domain": "practical_coping",
+      "label": "Practical stress coping",
+      "low": "Less frequent prioritization and problem breakdown",
+      "high": "More frequent prioritization and problem breakdown",
+      "action": "Break a manageable source of pressure into smaller actions."
+    },
+    {
+      "domain": "boundary_management",
+      "label": "Workload boundaries",
+      "low": "Less frequent communication and protection of capacity",
+      "high": "More frequent communication and protection of capacity",
+      "action": "Communicate a realistic deadline or decline an extra commitment."
+    },
+    {
+      "domain": "rest_and_recovery",
+      "label": "Rest and recovery routines",
+      "low": "Less frequent protected restorative time",
+      "high": "More frequent protected restorative time",
+      "action": "Schedule a short restorative activity that fits your day."
+    }
+  ],
+  "insights": [
+    {
+      "key": "recognition_to_response",
+      "label": "Recognizing versus responding to stress",
+      "domains": [
+        "stress_recognition",
+        "practical_coping"
+      ],
+      "interpretation": "Compare noticing pressure with taking practical action."
+    },
+    {
+      "key": "capacity_and_rest",
+      "label": "Capacity protection",
+      "domains": [
+        "boundary_management",
+        "rest_and_recovery"
+      ],
+      "interpretation": "Explore limiting demands and protecting recovery time together."
+    },
+    {
+      "key": "coping_and_rest",
+      "label": "Action and restoration",
+      "domains": [
+        "practical_coping",
+        "rest_and_recovery"
+      ],
+      "interpretation": "Describe problem-focused responses and restorative habits as complementary."
+    },
+    {
+      "key": "early_boundary_response",
+      "label": "Early workload adjustment",
+      "domains": [
+        "stress_recognition",
+        "boundary_management"
+      ],
+      "interpretation": "Reflect on recognizing pressure early and communicating limits before it accumulates."
+    }
+  ]
+}

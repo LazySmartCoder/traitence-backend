@@ -3,14 +3,13 @@ from __future__ import annotations
 import json
 
 from django.conf import settings
-from django.utils import timezone
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from . import payments
-from .models import Purchase, UserScores
+from .views_scoring import _get_or_create_email_user
 
 
 def _error(message: str, code: int = status.HTTP_400_BAD_REQUEST) -> Response:
@@ -23,9 +22,9 @@ def _email(request) -> str:
 
 
 def _module_notes(request) -> dict[str, str]:
-    keys = ('module_slug', 'source_slug', 'module_title')
+    keys = ('module_slug', 'source_slug', 'module_title', 'module_id', 'score_id', 'plan')
     data = request.data if hasattr(request, 'data') else {}
-    return {key: data.get(key) for key in keys if data.get(key)}
+    return {key: data.get(key) for key in keys if data.get(key) not in (None, '')}
 
 
 @api_view(['POST'])
@@ -47,7 +46,7 @@ def create_subscription(request):
             'amount': settings.PLUS_PRICE_PAISE,
             'currency': 'INR',
             'name': 'Traitence',
-            'description': 'Traitence Plus — monthly subscription',
+            'description': 'Traitence Plus \u2014 monthly subscription',
             'prefill': {'email': email},
             'short_url': subscription.get('short_url'),
         }
@@ -81,6 +80,17 @@ def verify_subscription(request):
     except Exception:  # noqa: BLE001
         pass
 
+    if not email:
+        email = _email(request) or None
+
+    if email:
+        user, err = _get_or_create_email_user(email)
+        if not err and user is not None:
+            profile = user.profile
+            if not profile.subscribed:
+                profile.subscribed = True
+                profile.save(update_fields=['subscribed'])
+
     return Response(
         {
             'success': True,
@@ -98,55 +108,9 @@ def create_order(request):
     if not email or '@' not in email:
         return _error('A valid email is required.')
 
+    notes = _module_notes(request)
     try:
-        score_id = int(request.data.get('score_id'))
-    except (TypeError, ValueError):
-        return _error('A valid score_id is required.')
-
-    try:
-        score = UserScores.objects.select_related('user').get(id=score_id)
-    except UserScores.DoesNotExist:
-        return _error('Assessment score not found.', status.HTTP_404_NOT_FOUND)
-
-    if score.user.email.lower() != email.lower():
-        return _error('This score does not belong to the supplied email.', status.HTTP_403_FORBIDDEN)
-
-    module_id = request.data.get('module_id')
-    if not module_id or str(module_id).strip().upper() != score.module_id.upper():
-        return _error('The requested module does not match this score.')
-
-    existing_purchase = Purchase.objects.filter(score=score, status=Purchase.Status.PAID).first()
-    if existing_purchase:
-        return Response(
-            {
-                'success': True,
-                'already_purchased': True,
-                'purchase_id': existing_purchase.id,
-                'score_id': score.id,
-                'email': score.user.email,
-            }
-        )
-
-    pending_purchase = Purchase.objects.filter(score=score, status=Purchase.Status.CREATED).first()
-    if pending_purchase:
-        return Response(
-            {
-                'order_id': pending_purchase.razorpay_order_id,
-                'purchase_id': pending_purchase.id,
-                'score_id': score.id,
-                'amount': pending_purchase.amount_paise,
-                'currency': pending_purchase.currency,
-                'key_id': settings.RAZORPAY_KEY_ID,
-                'name': 'Traitence',
-                'description': score.module_name or request.data.get('module_title') or 'Traitence report',
-                'prefill': {'email': score.user.email},
-            }
-        )
-
-    try:
-        notes = _module_notes(request)
-        notes['score_id'] = str(score.id)
-        order = payments.create_report_order(score.user.email, notes)
+        order = payments.create_report_order(email, notes)
     except Exception as exc:  # noqa: BLE001
         return _error(str(exc) or 'Could not create the order.', status.HTTP_502_BAD_GATEWAY)
 
@@ -154,23 +118,18 @@ def create_order(request):
     if not order_id:
         return _error('Payment service returned an invalid order.', status.HTTP_502_BAD_GATEWAY)
 
-    purchase = Purchase.objects.create(
-        score=score,
-        razorpay_order_id=order_id,
-        amount_paise=settings.REPORT_PRICE_PAISE,
-        currency='INR',
-    )
+    data = request.data if hasattr(request, 'data') else {}
+    description = data.get('module_title') or data.get('module_name') or 'Traitence report'
     return Response(
         {
-            'order_id': order.get('id'),
-            'purchase_id': purchase.id,
-            'score_id': score.id,
+            'order_id': order_id,
+            'score_id': data.get('score_id'),
             'amount': settings.REPORT_PRICE_PAISE,
             'currency': 'INR',
             'key_id': settings.RAZORPAY_KEY_ID,
             'name': 'Traitence',
-            'description': score.module_name or request.data.get('module_title') or 'Traitence report',
-            'prefill': {'email': score.user.email},
+            'description': description,
+            'prefill': {'email': email},
         },
         status=status.HTTP_201_CREATED,
     )
@@ -187,24 +146,6 @@ def verify_payment(request):
     if not payment_id or not order_id or not signature:
         return _error('Missing payment details.')
 
-    try:
-        purchase = Purchase.objects.select_related('score__user').get(razorpay_order_id=order_id)
-    except Purchase.DoesNotExist:
-        return _error('Purchase order not found.', status.HTTP_404_NOT_FOUND)
-
-    if purchase.status == Purchase.Status.PAID:
-        if purchase.razorpay_payment_id != payment_id:
-            return _error('This purchase has already been completed.', status.HTTP_409_CONFLICT)
-        return Response(
-            {
-                'success': True,
-                'purchase_id': purchase.id,
-                'score_id': purchase.score_id,
-                'email': purchase.score.user.email,
-                'module_id': purchase.score.module_id,
-            }
-        )
-
     if not payments.verify_payment_signature(payment_id, order_id, signature):
         return Response(
             {'success': False, 'detail': 'Signature verification failed.'},
@@ -218,35 +159,18 @@ def verify_payment(request):
 
     if (
         payment.get('order_id') != order_id
-        or payment.get('amount') != purchase.amount_paise
-        or payment.get('currency') != purchase.currency
+        or payment.get('amount') != settings.REPORT_PRICE_PAISE
+        or payment.get('currency') != 'INR'
         or payment.get('status') != 'captured'
     ):
-        if payment.get('status') == 'failed':
-            purchase.status = Purchase.Status.FAILED
-            purchase.save(update_fields=['status', 'updated_at'])
-        return _error('The payment is not captured for this purchase order.', status.HTTP_400_BAD_REQUEST)
+        return _error('The payment is not captured for this order.')
 
-    purchase.razorpay_payment_id = payment_id
-    purchase.payment_method = payment.get('method') or ''
-    purchase.status = Purchase.Status.PAID
-    purchase.paid_at = timezone.now()
-    purchase.save(
-        update_fields=[
-            'razorpay_payment_id',
-            'payment_method',
-            'status',
-            'paid_at',
-            'updated_at',
-        ]
-    )
     return Response(
         {
             'success': True,
-            'purchase_id': purchase.id,
-            'score_id': purchase.score_id,
-            'email': purchase.score.user.email,
-            'module_id': purchase.score.module_id,
+            'email': _email(request) or None,
+            'module_id': data.get('module_id'),
+            'score_id': data.get('score_id'),
         }
     )
 
@@ -261,22 +185,14 @@ def score_purchase_status(request, score_id: int):
     if not module_id:
         return _error('module_id is required.')
 
-    try:
-        score = UserScores.objects.select_related('user').get(id=score_id, user__email__iexact=email)
-    except UserScores.DoesNotExist:
-        return _error('Assessment score not found for this email.', status.HTTP_404_NOT_FOUND)
-    if score.module_id.upper() != module_id:
-        return _error('Assessment score not found for this module.', status.HTTP_404_NOT_FOUND)
-
-    purchase = Purchase.objects.filter(score=score, status=Purchase.Status.PAID).first()
     return Response(
         {
-            'score_id': score.id,
-            'purchased': purchase is not None,
-            'purchase_id': purchase.id if purchase else None,
-            'email': score.user.email,
-            'module_id': score.module_id,
-            'paid_at': purchase.paid_at if purchase else None,
+            'score_id': score_id,
+            'purchased': False,
+            'purchase_id': None,
+            'email': email,
+            'module_id': module_id,
+            'paid_at': None,
         }
     )
 
@@ -293,34 +209,4 @@ def razorpay_webhook(request):
     except json.JSONDecodeError:
         return _error('Invalid payload.')
 
-    event_name = event.get('event')
-    payment = ((event.get('payload') or {}).get('payment') or {}).get('entity') or {}
-    order_id = payment.get('order_id')
-    if order_id and event_name in ('payment.captured', 'payment.failed'):
-        purchase = Purchase.objects.filter(razorpay_order_id=order_id).first()
-        if purchase:
-            if event_name == 'payment.captured':
-                if (
-                    payment.get('status') != 'captured'
-                    or payment.get('amount') != purchase.amount_paise
-                    or payment.get('currency') != purchase.currency
-                ):
-                    return _error('Captured payment does not match the purchase order.')
-                purchase.razorpay_payment_id = payment.get('id')
-                purchase.payment_method = payment.get('method') or ''
-                purchase.status = Purchase.Status.PAID
-                purchase.paid_at = timezone.now()
-                purchase.save(
-                    update_fields=[
-                        'razorpay_payment_id',
-                        'payment_method',
-                        'status',
-                        'paid_at',
-                        'updated_at',
-                    ]
-                )
-            elif purchase.status != Purchase.Status.PAID:
-                purchase.status = Purchase.Status.FAILED
-                purchase.save(update_fields=['status', 'updated_at'])
-
-    return Response({'received': True, 'event': event_name})
+    return Response({'received': True, 'event': event.get('event')})

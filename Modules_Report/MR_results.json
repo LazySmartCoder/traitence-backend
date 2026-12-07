@@ -1,0 +1,86 @@
+{
+  "module": "MR",
+  "name": "Mental Resilience",
+  "parameters": [
+    {
+      "domain": "recovery",
+      "label": "Perceived recovery after setbacks",
+      "low": "Less reported ease of regaining momentum",
+      "high": "More reported ease of regaining momentum",
+      "action": "Plan a manageable return to a valued activity after a setback."
+    },
+    {
+      "domain": "persistence",
+      "label": "Persistence during setbacks",
+      "low": "Less reported sustained effort when progress slows",
+      "high": "More reported sustained effort when progress slows",
+      "action": "Choose a small next step when a goal remains worthwhile."
+    },
+    {
+      "domain": "adaptive_coping",
+      "label": "Adaptive coping practices",
+      "low": "Less frequent change of coping methods",
+      "high": "More frequent change of coping methods when needed",
+      "action": "Identify a different coping approach when the current one is unhelpful."
+    },
+    {
+      "domain": "flexible_goals",
+      "label": "Goal adjustment",
+      "low": "Less willingness to revise goals when constraints change",
+      "high": "More willingness to revise goals when constraints change",
+      "action": "Adjust a target to match current resources."
+    },
+    {
+      "domain": "constructive_appraisal",
+      "label": "Constructive setback appraisal",
+      "low": "More focus on uncontrollable aspects of setbacks",
+      "high": "More attention to controllable aspects and alternative explanations",
+      "action": "Separate what happened from what you can reasonably influence."
+    },
+    {
+      "domain": "support_utilization",
+      "label": "Use of support",
+      "low": "Less reported willingness to request useful assistance",
+      "high": "More reported willingness to request useful assistance",
+      "action": "Identify a person and a specific form of assistance that might help."
+    }
+  ],
+  "insights": [
+    {
+      "key": "recovery_and_persistence",
+      "label": "Recovery versus continued effort",
+      "domains": [
+        "recovery",
+        "persistence"
+      ],
+      "interpretation": "Consider regaining momentum alongside persistence; rest and effort are not opposites."
+    },
+    {
+      "key": "flexible_persistence",
+      "label": "Flexible perseverance",
+      "domains": [
+        "persistence",
+        "flexible_goals"
+      ],
+      "interpretation": "Explore maintaining purpose while changing unrealistic routes or targets."
+    },
+    {
+      "key": "appraisal_to_coping",
+      "label": "Setback interpretation and response",
+      "domains": [
+        "constructive_appraisal",
+        "adaptive_coping"
+      ],
+      "interpretation": "Discuss how reframing setbacks and changing coping approaches relate in the user's reports."
+    },
+    {
+      "key": "support_and_recovery",
+      "label": "Recovery resources",
+      "domains": [
+        "support_utilization",
+        "recovery"
+      ],
+      "interpretation": "Explore willingness to seek help alongside perceived recovery, without claiming causal effects."
+    }
+  ]
+}

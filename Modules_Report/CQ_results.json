@@ -1,0 +1,86 @@
+{
+  "module": "CQ",
+  "name": "Creative Intelligence",
+  "parameters": [
+    {
+      "domain": "creative_curiosity",
+      "label": "Creative curiosity",
+      "low": "Less attraction to exploring unfamiliar ideas",
+      "high": "More attraction to exploring unfamiliar ideas",
+      "action": "Explore one topic outside your usual interests."
+    },
+    {
+      "domain": "idea_fluency",
+      "label": "Reported idea generation",
+      "low": "Less preference for generating multiple options",
+      "high": "More preference for generating multiple options",
+      "action": "List several possible approaches before selecting one."
+    },
+    {
+      "domain": "originality_orientation",
+      "label": "Originality orientation",
+      "low": "Greater preference for established approaches",
+      "high": "Greater preference for novel connections and approaches",
+      "action": "Combine two familiar concepts in an unfamiliar way."
+    },
+    {
+      "domain": "flexibility",
+      "label": "Creative flexibility",
+      "low": "Less reported willingness to change conceptual approach",
+      "high": "More willingness to shift assumptions and approaches",
+      "action": "Try reframing a problem from a different perspective."
+    },
+    {
+      "domain": "elaboration",
+      "label": "Idea elaboration",
+      "low": "Less frequent development of rough ideas",
+      "high": "More frequent development of rough ideas into detail",
+      "action": "Expand one rough concept into a concrete sketch or outline."
+    },
+    {
+      "domain": "experimentation",
+      "label": "Creative experimentation",
+      "low": "Less frequent testing and revision",
+      "high": "More frequent testing and revision of concepts",
+      "action": "Run a small test and revise the idea using feedback."
+    }
+  ],
+  "insights": [
+    {
+      "key": "ideation_to_development",
+      "label": "Ideas versus development",
+      "domains": [
+        "idea_fluency",
+        "elaboration"
+      ],
+      "interpretation": "Compare preference for generating options with reported follow-through in developing ideas."
+    },
+    {
+      "key": "novelty_to_testing",
+      "label": "Originality versus experimentation",
+      "domains": [
+        "originality_orientation",
+        "experimentation"
+      ],
+      "interpretation": "Explore interest in novel ideas alongside willingness to test them."
+    },
+    {
+      "key": "exploration_style",
+      "label": "Creative exploration style",
+      "domains": [
+        "creative_curiosity",
+        "flexibility"
+      ],
+      "interpretation": "Describe attraction to unfamiliar material and willingness to change perspective separately."
+    },
+    {
+      "key": "creative_workflow",
+      "label": "Creative workflow reflection",
+      "domains": [
+        "elaboration",
+        "experimentation"
+      ],
+      "interpretation": "Consider developing concepts and learning through tests as distinct creative habits."
+    }
+  ]
+}

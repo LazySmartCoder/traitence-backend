@@ -1,0 +1,100 @@
+{
+  "module": "BA",
+  "name": "Behavioural Assessment",
+  "parameters": [
+    {
+      "domain": "habit_formation",
+      "label": "Habit-building practices",
+      "low": "Less frequent use of cues and repeatable routines",
+      "high": "More frequent use of cues and repeatable routines",
+      "action": "Attach a desired habit to a regular activity."
+    },
+    {
+      "domain": "initiative",
+      "label": "Everyday initiative",
+      "low": "Less frequent self-started practical action",
+      "high": "More frequent self-started practical action",
+      "action": "Choose a manageable next step without waiting for a reminder."
+    },
+    {
+      "domain": "follow_through",
+      "label": "Commitment follow-through",
+      "low": "Less frequent completion or communication about commitments",
+      "high": "More frequent completion or communication about commitments",
+      "action": "Review unfinished commitments and update affected people."
+    },
+    {
+      "domain": "feedback_response",
+      "label": "Behavioural response to feedback",
+      "low": "Less frequent application of feedback",
+      "high": "More frequent application and checking of feedback",
+      "action": "Apply one specific correction and review the outcome."
+    },
+    {
+      "domain": "interpersonal_conduct",
+      "label": "Everyday interpersonal conduct",
+      "low": "Less frequent consideration of others in daily actions",
+      "high": "More frequent consideration of others in daily actions",
+      "action": "Check capacity before making promises to others."
+    },
+    {
+      "domain": "routine_monitoring",
+      "label": "Routine review habits",
+      "low": "Less frequent review of repeated routine difficulties",
+      "high": "More frequent review and adjustment of routines",
+      "action": "Review a week of recurring delays and choose one change."
+    },
+    {
+      "domain": "adaptability",
+      "label": "Everyday behavioural adaptability",
+      "low": "Less frequent adjustment of routine methods",
+      "high": "More frequent adjustment when conditions change",
+      "action": "Identify an alternative method for a recurring obstacle."
+    },
+    {
+      "domain": "resource_use",
+      "label": "Practical resource use",
+      "low": "Less frequent preparation and efficient use of resources",
+      "high": "More frequent preparation and reuse of practical resources",
+      "action": "Prepare essential materials before beginning a task."
+    }
+  ],
+  "insights": [
+    {
+      "key": "start_to_finish",
+      "label": "Initiation versus completion",
+      "domains": [
+        "initiative",
+        "follow_through"
+      ],
+      "interpretation": "Compare starting tasks independently with seeing commitments through."
+    },
+    {
+      "key": "habit_and_review",
+      "label": "Routine maintenance",
+      "domains": [
+        "habit_formation",
+        "routine_monitoring"
+      ],
+      "interpretation": "Explore repeatable routines alongside monitoring what works."
+    },
+    {
+      "key": "feedback_to_adaptation",
+      "label": "Behavioural adjustment loop",
+      "domains": [
+        "feedback_response",
+        "adaptability"
+      ],
+      "interpretation": "Discuss responding to correction and adjusting routines under changing conditions."
+    },
+    {
+      "key": "capacity_and_commitments",
+      "label": "Daily capacity reflection",
+      "domains": [
+        "resource_use",
+        "interpersonal_conduct"
+      ],
+      "interpretation": "Consider practical preparation alongside making manageable commitments to others."
+    }
+  ]
+}

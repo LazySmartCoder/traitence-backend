@@ -1,10 +1,10 @@
 from unittest.mock import patch
 
-from django.contrib.auth import get_user_model
 from django.test import override_settings
+from django.utils import timezone
 from rest_framework.test import APITestCase
 
-from .models import Purchase, UserScores
+from .models import EQReport, UserProfile
 
 
 class ModuleAssessmentSubmissionTests(APITestCase):
@@ -16,9 +16,10 @@ class ModuleAssessmentSubmissionTests(APITestCase):
         )
 
         self.assertEqual(response.status_code, 400)
-        self.assertEqual(UserScores.objects.count(), 0)
 
-    def test_module_submission_persists_answers_and_scores(self):
+    @patch("TraitenceApp.views_scoring.generate_module_report")
+    def test_module_submission_returns_result_without_storing_scores(self, generate_module_report):
+        generate_module_report.return_value = {}
         response = self.client.post(
             "/api/assessments/submit/EQ/",
             {
@@ -32,85 +33,35 @@ class ModuleAssessmentSubmissionTests(APITestCase):
         )
 
         self.assertEqual(response.status_code, 201)
-        score = UserScores.objects.get(id=response.data["score_id"])
-        self.assertEqual(score.user.email, "assessment@example.com")
-        self.assertEqual(score.module_id, "EQ")
-        self.assertEqual(score.answers, {"1": "Never"})
-        self.assertEqual(score.response_times, {"1": 4.2})
-        self.assertEqual(score.scores, response.data["result"])
+        self.assertIsNone(response.data["score_id"])
+        self.assertIn("result", response.data)
+        self.assertIn("report_id", response.data)
 
 
 @override_settings(REPORT_PRICE_PAISE=2500, RAZORPAY_KEY_ID="test_key")
-class ScorePurchaseTests(APITestCase):
-    def setUp(self):
-        user_model = get_user_model()
-        self.user = user_model.objects.create_user(
-            username="buyer@example.com",
-            email="buyer@example.com",
-            password="not-used",
-        )
-        self.score = UserScores.objects.create(
-            user=self.user,
-            module_id="EQ",
-            module_name="Emotional Intelligence",
-            scores={"overall": {"score": 75}},
-            overall_score=75,
-        )
-        self.url = "/api/create-order/"
-        self.payload = {
-            "email": "buyer@example.com",
-            "score_id": self.score.id,
-            "module_id": "EQ",
-            "module_title": "Emotional Intelligence",
-        }
-
+class PaymentFlowTests(APITestCase):
     @patch("TraitenceApp.views_payments.payments.create_report_order")
-    def test_create_order_records_score_and_server_price(self, create_report_order):
+    def test_create_order_returns_razorpay_order_without_persisting(self, create_report_order):
         create_report_order.return_value = {"id": "order_eq_1"}
 
-        response = self.client.post(self.url, self.payload, format="json")
-
-        self.assertEqual(response.status_code, 201)
-        purchase = Purchase.objects.get(razorpay_order_id="order_eq_1")
-        self.assertEqual(purchase.score, self.score)
-        self.assertEqual(purchase.amount_paise, 2500)
-        self.assertEqual(purchase.status, Purchase.Status.CREATED)
-
-    @patch("TraitenceApp.views_payments.payments.create_report_order")
-    def test_paid_score_reuses_access_without_creating_an_order(self, create_report_order):
-        Purchase.objects.create(
-            score=self.score,
-            razorpay_order_id="order_eq_paid",
-            razorpay_payment_id="pay_eq_paid",
-            amount_paise=2500,
-            status=Purchase.Status.PAID,
-        )
-
-        response = self.client.post(self.url, self.payload, format="json")
-
-        self.assertEqual(response.status_code, 200)
-        self.assertTrue(response.data["already_purchased"])
-        create_report_order.assert_not_called()
-
-    @patch("TraitenceApp.views_payments.payments.create_report_order")
-    def test_create_order_rejects_a_different_email(self, create_report_order):
         response = self.client.post(
-            self.url,
-            {**self.payload, "email": "someone-else@example.com"},
+            "/api/create-order/",
+            {
+                "email": "buyer@example.com",
+                "module_id": "EQ",
+                "module_title": "Emotional Intelligence",
+            },
             format="json",
         )
 
-        self.assertEqual(response.status_code, 403)
-        create_report_order.assert_not_called()
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data["order_id"], "order_eq_1")
+        self.assertEqual(response.data["amount"], 2500)
+        create_report_order.assert_called_once()
 
     @patch("TraitenceApp.views_payments.payments.fetch_payment")
     @patch("TraitenceApp.views_payments.payments.verify_payment_signature", return_value=True)
-    def test_payment_verification_marks_matching_purchase_as_paid(self, verify_signature, fetch_payment):
-        purchase = Purchase.objects.create(
-            score=self.score,
-            razorpay_order_id="order_eq_verify",
-            amount_paise=2500,
-        )
+    def test_payment_verification_accepts_captured_payment(self, verify_signature, fetch_payment):
         fetch_payment.return_value = {
             "id": "pay_eq_verify",
             "order_id": "order_eq_verify",
@@ -123,7 +74,7 @@ class ScorePurchaseTests(APITestCase):
         response = self.client.post(
             "/api/verify-payment/",
             {
-                "razorpay_order_id": purchase.razorpay_order_id,
+                "razorpay_order_id": "order_eq_verify",
                 "razorpay_payment_id": "pay_eq_verify",
                 "razorpay_signature": "verified-signature",
             },
@@ -131,23 +82,15 @@ class ScorePurchaseTests(APITestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        purchase.refresh_from_db()
-        self.assertEqual(purchase.status, Purchase.Status.PAID)
-        self.assertEqual(purchase.razorpay_payment_id, "pay_eq_verify")
-        self.assertEqual(purchase.payment_method, "card")
+        self.assertTrue(response.data["success"])
         verify_signature.assert_called_once()
 
     @patch("TraitenceApp.views_payments.payments.fetch_payment")
     @patch("TraitenceApp.views_payments.payments.verify_payment_signature", return_value=True)
-    def test_uncaptured_or_mismatched_payment_does_not_unlock_score(self, verify_signature, fetch_payment):
-        purchase = Purchase.objects.create(
-            score=self.score,
-            razorpay_order_id="order_eq_wrong_amount",
-            amount_paise=2500,
-        )
+    def test_payment_verification_rejects_mismatched_amount(self, verify_signature, fetch_payment):
         fetch_payment.return_value = {
             "id": "pay_eq_wrong_amount",
-            "order_id": purchase.razorpay_order_id,
+            "order_id": "order_eq_wrong_amount",
             "amount": 1,
             "currency": "INR",
             "status": "captured",
@@ -156,7 +99,7 @@ class ScorePurchaseTests(APITestCase):
         response = self.client.post(
             "/api/verify-payment/",
             {
-                "razorpay_order_id": purchase.razorpay_order_id,
+                "razorpay_order_id": "order_eq_wrong_amount",
                 "razorpay_payment_id": "pay_eq_wrong_amount",
                 "razorpay_signature": "verified-signature",
             },
@@ -164,13 +107,68 @@ class ScorePurchaseTests(APITestCase):
         )
 
         self.assertEqual(response.status_code, 400)
-        purchase.refresh_from_db()
-        self.assertEqual(purchase.status, Purchase.Status.CREATED)
 
-    def test_purchase_status_is_checked_for_the_score_owner(self):
+    def test_purchase_status_reports_not_purchased(self):
         response = self.client.get(
-            f"/api/assessments/scores/{self.score.id}/purchase/?email=buyer%40example.com&module_id=EQ"
+            "/api/assessments/scores/1/purchase/?email=buyer%40example.com&module_id=EQ"
         )
 
         self.assertEqual(response.status_code, 200)
         self.assertFalse(response.data["purchased"])
+
+
+class PublicProfileTests(APITestCase):
+    def test_profile_username_update_and_public_view(self):
+        response = self.client.post(
+            "/api/profile/",
+            {"email": "alice@example.com", "username": "alice", "name": "Alice"},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["username"], "alice")
+
+        profile = UserProfile.objects.get(username="alice")
+        EQReport.objects.create(
+            user_profile=profile,
+            report={"module_name": "Emotional Intelligence"},
+            summary="A short summary.",
+            overall_score=72,
+            completed_at=timezone.now(),
+        )
+
+        public = self.client.get("/api/u/alice/")
+
+        self.assertEqual(public.status_code, 200)
+        self.assertEqual(public.data["name"], "Alice")
+        self.assertEqual(len(public.data["completed"]), 1)
+        self.assertEqual(public.data["completed"][0]["module_id"], "EQ")
+
+    def test_username_must_be_unique(self):
+        self.client.post(
+            "/api/profile/",
+            {"email": "one@example.com", "username": "taken"},
+            format="json",
+        )
+
+        response = self.client.post(
+            "/api/profile/",
+            {"email": "two@example.com", "username": "taken"},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+    def test_invalid_username_is_rejected(self):
+        response = self.client.post(
+            "/api/profile/",
+            {"email": "bob@example.com", "username": "no spaces"},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+    def test_unknown_public_profile_returns_404(self):
+        response = self.client.get("/api/u/missing/")
+
+        self.assertEqual(response.status_code, 404)

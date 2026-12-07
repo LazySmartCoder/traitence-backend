@@ -1,0 +1,79 @@
+{
+  "module": "PA",
+  "name": "Core Personality Assessment",
+  "parameters": [
+    {
+      "domain": "openness",
+      "label": "Openness to experience",
+      "low": "Preference for familiar and practical experiences",
+      "high": "Preference for novelty and exploration",
+      "action": "Choose either a familiar or novel activity according to your preferences."
+    },
+    {
+      "domain": "conscientiousness",
+      "label": "Conscientiousness",
+      "low": "Preference for flexible or less structured approaches",
+      "high": "Preference for planning and organization",
+      "action": "Experiment with a level of structure that suits your responsibilities."
+    },
+    {
+      "domain": "extraversion",
+      "label": "Extraversion",
+      "low": "Preference for quieter or less socially stimulating settings",
+      "high": "Preference for social engagement and expression",
+      "action": "Choose social and quiet time in a balance that suits you."
+    },
+    {
+      "domain": "agreeableness",
+      "label": "Agreeableness",
+      "low": "More emphasis on independent or direct responses",
+      "high": "More emphasis on cooperation and accommodation",
+      "action": "Consider where directness or cooperation is useful in a specific interaction."
+    },
+    {
+      "domain": "neuroticism",
+      "label": "Emotional reactivity (neuroticism)",
+      "low": "Less reported tendency toward emotional unease",
+      "high": "More reported tendency toward worry and emotional reactivity",
+      "action": "Notice which contexts increase emotional demands without judging yourself."
+    }
+  ],
+  "insights": [
+    {
+      "key": "novelty_and_structure",
+      "label": "Novelty and structure preferences",
+      "domains": [
+        "openness",
+        "conscientiousness"
+      ],
+      "interpretation": "Describe preference for new experiences and for organization independently; both can coexist."
+    },
+    {
+      "key": "social_and_cooperation",
+      "label": "Social expression and cooperation",
+      "domains": [
+        "extraversion",
+        "agreeableness"
+      ],
+      "interpretation": "Describe social stimulation preferences separately from interpersonal accommodation."
+    },
+    {
+      "key": "structure_and_reactivity",
+      "label": "Structure and emotional reactivity",
+      "domains": [
+        "conscientiousness",
+        "neuroticism"
+      ],
+      "interpretation": "Explore whether predictable arrangements are personally useful; no causal inference."
+    },
+    {
+      "key": "novelty_and_social_energy",
+      "label": "Exploration and social stimulation",
+      "domains": [
+        "openness",
+        "extraversion"
+      ],
+      "interpretation": "Discuss preferred ways of exploring ideas, individually or with others, as reflection not a type assignment."
+    }
+  ]
+}

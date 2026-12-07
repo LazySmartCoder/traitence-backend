@@ -7,12 +7,15 @@ import secrets
 import time
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.core import signing
 from django.core.mail import EmailMultiAlternatives
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+
+from .models import UserProfile
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +29,14 @@ def _email(value: object) -> str:
     return value.strip().lower() if isinstance(value, str) else ""
 
 
+def _registered(email: str) -> bool:
+    if not email:
+        return False
+    if UserProfile.objects.filter(email__iexact=email).exists():
+        return True
+    return get_user_model().objects.filter(email__iexact=email).exists()
+
+
 def _code_hash(code: str) -> str:
     return hmac.new(settings.SECRET_KEY.encode("utf-8"), code.encode("utf-8"), hashlib.sha256).hexdigest()
 
@@ -34,7 +45,7 @@ def _send_otp_email(email: str, code: str) -> None:
     subject = f"Your Traitence code: {code}"
     text = (
         f"Your Traitence verification code is {code}.\n\n"
-        "Enter it on the payment page to continue. It expires in 5 minutes.\n\n"
+        "Enter it to continue. It expires in 5 minutes.\n\n"
         "If you didn't request this, you can safely ignore this email.\n"
     )
     html = f"""\
@@ -52,7 +63,7 @@ def _send_otp_email(email: str, code: str) -> None:
               <td style="padding-top:12px;font-size:24px;font-weight:600;color:#16241c;">Your verification code</td>
             </tr>
             <tr>
-              <td style="padding-top:8px;font-size:15px;line-height:1.6;color:#5c6b61;">Enter this code on the payment page to continue. It expires in 5 minutes.</td>
+              <td style="padding-top:8px;font-size:15px;line-height:1.6;color:#5c6b61;">Enter this code to continue. It expires in 5 minutes.</td>
             </tr>
             <tr>
               <td style="padding-top:24px;">
@@ -102,6 +113,7 @@ def request_otp(request):
             "email": email,
             "challenge": challenge,
             "expires_in": OTP_TTL_SECONDS,
+            "registered": _registered(email),
         }
     )
 
@@ -145,5 +157,23 @@ def verify_otp(request):
             "token": token,
             "expires_in": SESSION_TTL_SECONDS,
             "issued_at": int(time.time()),
+            "registered": _registered(email),
         }
     )
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def logout(request):
+    token = request.data.get("token")
+    email = _email(request.data.get("email"))
+    if isinstance(token, str) and token:
+        try:
+            payload = signing.loads(token, salt=SESSION_SALT, max_age=SESSION_TTL_SECONDS)
+        except (signing.SignatureExpired, signing.BadSignature):
+            payload = None
+        if isinstance(payload, dict):
+            email = _email(payload.get("email")) or email
+    if email:
+        logger.info("Logout requested for %s", email)
+    return Response({"success": True})

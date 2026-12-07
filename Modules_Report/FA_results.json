@@ -1,0 +1,72 @@
+{
+  "module": "FA",
+  "name": "Focus & Attention",
+  "parameters": [
+    {
+      "domain": "sustained_attention",
+      "label": "Reported sustained focus",
+      "low": "Less frequent completion of focused intervals",
+      "high": "More frequent completion of focused intervals",
+      "action": "Try one short uninterrupted work interval."
+    },
+    {
+      "domain": "distraction_management",
+      "label": "Distraction management habits",
+      "low": "Less frequent redirection from distractions",
+      "high": "More frequent redirection from distractions",
+      "action": "Close unrelated tabs and return attention to the chosen task."
+    },
+    {
+      "domain": "task_switching",
+      "label": "Deliberate task switching",
+      "low": "Less frequent intentional transitions between tasks",
+      "high": "More frequent intentional transitions between tasks",
+      "action": "Finish a manageable unit before switching tasks when possible."
+    },
+    {
+      "domain": "attention_monitoring",
+      "label": "Awareness of attention quality",
+      "low": "Less frequent recognition of concentration changes",
+      "high": "More frequent recognition of concentration changes",
+      "action": "Note when concentration declines and adjust the work interval."
+    }
+  ],
+  "insights": [
+    {
+      "key": "focus_and_distraction",
+      "label": "Focus maintenance approach",
+      "domains": [
+        "sustained_attention",
+        "distraction_management"
+      ],
+      "interpretation": "Compare reported sustained focus with managing interruptions."
+    },
+    {
+      "key": "monitoring_and_redirecting",
+      "label": "Attention recovery habits",
+      "domains": [
+        "attention_monitoring",
+        "distraction_management"
+      ],
+      "interpretation": "Explore noticing loss of focus alongside returning to a task."
+    },
+    {
+      "key": "focus_and_switching",
+      "label": "Single-task versus switching habits",
+      "domains": [
+        "sustained_attention",
+        "task_switching"
+      ],
+      "interpretation": "Discuss maintaining attention and making intentional transitions without claiming measured speed."
+    },
+    {
+      "key": "monitoring_and_transitions",
+      "label": "Intentional transitions",
+      "domains": [
+        "attention_monitoring",
+        "task_switching"
+      ],
+      "interpretation": "Consider awareness of concentration when deciding to switch tasks."
+    }
+  ]
+}

@@ -32,6 +32,7 @@ def compute_generic_scores(questions: list[dict[str, Any]], answers: dict[str, A
             "number": q.get("number"),
             "question": q.get("question"),
             "options": q.get("options") or [],
+            "option_scores": q.get("option_scores"),
             "domain": domain,
             "difficulty": q.get("difficulty"),
             "user_answer": ua if is_answered else None,
@@ -72,6 +73,7 @@ def compute_generic_scores(questions: list[dict[str, Any]], answers: dict[str, A
             max_s = max(valid) if valid else 1
             min_s = min(valid) if valid else 0
             item["selected_score"] = selected_score
+            item["min_score"] = min_s
             item["max_score"] = max_s
             ds = domain_stats.setdefault(domain, {"earned": 0.0, "max": 0.0, "count": 0, "answered": 0})
             ds["count"] += 1

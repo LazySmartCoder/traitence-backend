@@ -1,0 +1,104 @@
+{
+  "module": "EQ",
+  "name": "Emotional Intelligence",
+  "parameters": [
+    {
+      "domain": "self_awareness",
+      "label": "Emotional self-awareness",
+      "low": "Less clarity about personal feelings",
+      "high": "Greater clarity about feelings and triggers",
+      "action": "Name the emotion and its trigger before responding."
+    },
+    {
+      "domain": "emotion_regulation",
+      "label": "Emotional regulation",
+      "low": "Reactions more often carry into later activities",
+      "high": "More deliberate regulation of emotional reactions",
+      "action": "Try a short pause before responding to irritation."
+    },
+    {
+      "domain": "emotion_understanding",
+      "label": "Understanding emotional context",
+      "low": "Less consideration of context behind emotions",
+      "high": "More attention to context and emotional causes",
+      "action": "Ask what expectations or events shaped the feeling."
+    },
+    {
+      "domain": "emotional_boundaries",
+      "label": "Emotional boundaries",
+      "low": "Less frequent protection of emotional limits",
+      "high": "More frequent communication of limits and recovery needs",
+      "action": "State a manageable limit before an interaction becomes overwhelming."
+    },
+    {
+      "domain": "emotional_expression",
+      "label": "Emotional expression",
+      "low": "Needs and feelings less explicitly communicated",
+      "high": "Feelings and support needs more explicitly communicated",
+      "action": "Use a specific statement of feeling and need."
+    },
+    {
+      "domain": "empathy",
+      "label": "Perspective-taking and empathy",
+      "low": "Less endorsement of perspective-taking habits",
+      "high": "More endorsement of perspective-taking and listening",
+      "action": "Ask whether the person wants listening or advice."
+    }
+  ],
+  "insights": [
+    {
+      "key": "awareness_to_expression",
+      "label": "Awareness versus expression",
+      "domains": [
+        "self_awareness",
+        "emotional_expression"
+      ],
+      "interpretation": "Compare recognizing feelings with communicating them; awareness need not translate into disclosure."
+    },
+    {
+      "key": "understanding_to_empathy",
+      "label": "Understanding others versus responding to them",
+      "domains": [
+        "emotion_understanding",
+        "empathy"
+      ],
+      "interpretation": "Explore whether contextual understanding is accompanied by listening and perspective-taking."
+    },
+    {
+      "key": "regulation_and_limits",
+      "label": "Emotional recovery approach",
+      "domains": [
+        "emotion_regulation",
+        "emotional_boundaries"
+      ],
+      "interpretation": "Discuss regulation alongside protecting emotional limits; neither establishes actual recovery speed."
+    },
+    {
+      "key": "empathic_boundaries",
+      "label": "Empathy and personal limits",
+      "domains": [
+        "empathy",
+        "emotional_boundaries"
+      ],
+      "interpretation": "Consider whether support for others is accompanied by protection of personal needs."
+    }
+  ],
+  "pending_domains": [
+    {
+      "domain": "emotion_judgment",
+      "question_numbers": [
+        6,
+        13,
+        16,
+        28,
+        34,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "reason": "Answer-keyed items conflict with subjective-only scoring; exclude until replaced with reviewed self-report items."
+    }
+  ]
+}

@@ -114,6 +114,10 @@ ASSESSMENT_DEFAULT_VERSION = '1.0'
 
 # Payments (Razorpay). Keep the key secret in the environment only - never in
 # source control or the frontend bundle.
+OLLAMA_BASE_URL = os.environ.get('OLLAMA_BASE_URL', 'http://127.0.0.1:11434')
+OLLAMA_MODEL = os.environ.get('OLLAMA_MODEL', 'gemma3:4b')
+OLLAMA_FALLBACK_MODEL = os.environ.get('OLLAMA_FALLBACK_MODEL', 'gemma3:1b')
+
 REPORT_PRICE_PAISE = int(os.environ.get('REPORT_PRICE_PAISE', '2500'))
 PLUS_PRICE_PAISE = int(os.environ.get('PLUS_PRICE_PAISE', '9900'))
 PLUS_PLAN_TOTAL_COUNT = int(os.environ.get('PLUS_PLAN_TOTAL_COUNT', '240'))

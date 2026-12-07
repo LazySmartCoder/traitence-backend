@@ -1,0 +1,86 @@
+{
+  "module": "PSY",
+  "name": "Psychological Profile",
+  "parameters": [
+    {
+      "domain": "agency",
+      "label": "Personal agency",
+      "low": "Less reported sense of influence over controllable actions",
+      "high": "More reported ownership of controllable actions",
+      "action": "Identify one aspect of a current problem that you can influence."
+    },
+    {
+      "domain": "cognitive_flexibility",
+      "label": "Perspective flexibility",
+      "low": "More reliance on fixed explanations",
+      "high": "More willingness to revise explanations and consider nuance",
+      "action": "Write two plausible interpretations of a mixed outcome."
+    },
+    {
+      "domain": "emotional_awareness",
+      "label": "Awareness of emotional patterns",
+      "low": "Less reported recognition of personal emotional patterns",
+      "high": "More reported recognition of emotional patterns and meaning",
+      "action": "Note a recurring situation and the feeling it brings up."
+    },
+    {
+      "domain": "self_reflection",
+      "label": "Reflective self-understanding",
+      "low": "Less reported examination of assumptions and values",
+      "high": "More reported examination of assumptions and values",
+      "action": "Write one assumption about yourself and examine its evidence."
+    },
+    {
+      "domain": "uncertainty_comfort",
+      "label": "Comfort with uncertainty",
+      "low": "Greater preference for definite conclusions",
+      "high": "Greater comfort leaving questions unresolved",
+      "action": "Separate what is known from what remains uncertain."
+    },
+    {
+      "domain": "self_acceptance",
+      "label": "Self-acceptance",
+      "low": "Less endorsement of accepting personal limitations",
+      "high": "More endorsement of accepting limitations without self-rejection",
+      "action": "Describe a limitation in neutral, nonjudgmental terms."
+    }
+  ],
+  "insights": [
+    {
+      "key": "reflection_and_acceptance",
+      "label": "Reflective self-relationship",
+      "domains": [
+        "self_reflection",
+        "self_acceptance"
+      ],
+      "interpretation": "Explore self-examination alongside acceptance rather than treating self-criticism as insight."
+    },
+    {
+      "key": "agency_and_uncertainty",
+      "label": "Control and uncertainty",
+      "domains": [
+        "agency",
+        "uncertainty_comfort"
+      ],
+      "interpretation": "Consider acting on controllable matters while tolerating unresolved questions."
+    },
+    {
+      "key": "perspective_and_emotion",
+      "label": "Interpreting emotional experiences",
+      "domains": [
+        "cognitive_flexibility",
+        "emotional_awareness"
+      ],
+      "interpretation": "Explore emotional awareness alongside openness to alternative explanations."
+    },
+    {
+      "key": "personal_growth_reflection",
+      "label": "Self-directed reflection",
+      "domains": [
+        "agency",
+        "self_reflection"
+      ],
+      "interpretation": "Discuss how reflection and perceived agency may inform personal goals."
+    }
+  ]
+}

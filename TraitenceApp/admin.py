@@ -1,24 +1,61 @@
 ﻿from django.contrib import admin
 
-from .models import Purchase, UserProfile, UserScores
-
-
-@admin.register(UserScores)
-class UserScoresAdmin(admin.ModelAdmin):
-    list_display = ("id", "user", "module_id", "overall_score", "completed_at", "created_at")
-    list_filter = ("module_id",)
-    search_fields = ("user__email", "user__username", "module_id", "module_name")
-
-
-@admin.register(Purchase)
-class PurchaseAdmin(admin.ModelAdmin):
-    list_display = ("id", "score", "razorpay_order_id", "amount_paise", "currency", "status", "paid_at")
-    list_filter = ("status", "currency")
-    search_fields = ("score__user__email", "score__module_id", "razorpay_order_id", "razorpay_payment_id")
+from .models import (
+    AMReport,
+    BAReport,
+    CAReport,
+    CLOReport,
+    CQReport,
+    CSEReport,
+    DMAReport,
+    DPTReport,
+    DSCReport,
+    EMReport,
+    EQReport,
+    FAReport,
+    LPReport,
+    MRReport,
+    PAReport,
+    PSYReport,
+    RIReport,
+    SMReport,
+    SQReport,
+    UserProfile,
+)
 
 
 @admin.register(UserProfile)
 class UserProfileAdmin(admin.ModelAdmin):
-    list_display = ("id", "user", "name", "email", "mobile", "subscribed", "updated_at")
+    list_display = ("id", "user", "username", "name", "email", "mobile", "subscribed", "updated_at")
     list_filter = ("subscribed",)
-    search_fields = ("user__username", "name", "email", "mobile")
+    search_fields = ("username", "user__username", "name", "email", "mobile")
+
+
+class ModuleReportAdmin(admin.ModelAdmin):
+    list_display = ("id", "user_profile", "overall_score", "model_used", "completed_at", "created_at")
+    list_filter = ("completed_at",)
+    search_fields = ("user_profile__email", "user_profile__name", "user_profile__user__username")
+
+
+for _report_model in (
+    AMReport,
+    BAReport,
+    CAReport,
+    CLOReport,
+    CQReport,
+    CSEReport,
+    DMAReport,
+    DPTReport,
+    DSCReport,
+    EMReport,
+    EQReport,
+    FAReport,
+    LPReport,
+    MRReport,
+    PAReport,
+    PSYReport,
+    RIReport,
+    SMReport,
+    SQReport,
+):
+    admin.site.register(_report_model, ModuleReportAdmin)

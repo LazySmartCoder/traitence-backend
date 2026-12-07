@@ -1,0 +1,100 @@
+{
+  "module": "RI",
+  "name": "Relationship Intelligence",
+  "parameters": [
+    {
+      "domain": "trust_building",
+      "label": "Trust-building practices",
+      "low": "Less frequent explicit agreements and disclosure",
+      "high": "More frequent explicit agreements and disclosure",
+      "action": "Clarify a shared expectation before making a promise."
+    },
+    {
+      "domain": "emotional_responsiveness",
+      "label": "Emotional responsiveness",
+      "low": "Less frequent acknowledgment of a close person's emotions",
+      "high": "More frequent acknowledgment of a close person's emotions",
+      "action": "Ask whether a close person wants reassurance or practical help."
+    },
+    {
+      "domain": "communication",
+      "label": "Close-relationship communication",
+      "low": "Less frequent explicit discussion of concerns",
+      "high": "More frequent explicit discussion of concerns",
+      "action": "Raise one concern at a mutually suitable time."
+    },
+    {
+      "domain": "conflict_repair",
+      "label": "Conflict repair practices",
+      "low": "Less frequent acknowledgment and follow-up after conflict",
+      "high": "More frequent acknowledgment and follow-up after conflict",
+      "action": "Offer a specific repair step and agree on a suitable time to revisit an issue."
+    },
+    {
+      "domain": "relationship_reflection",
+      "label": "Relationship reflection",
+      "low": "Less endorsement of examining expectations and own contributions",
+      "high": "More endorsement of examining expectations and own contributions",
+      "action": "Reflect on your own part in one recurring misunderstanding."
+    },
+    {
+      "domain": "boundaries",
+      "label": "Respect for personal boundaries",
+      "low": "Less endorsement of independent interests and privacy",
+      "high": "More endorsement of independent interests and privacy",
+      "action": "Discuss personal limits without demanding proof of affection."
+    },
+    {
+      "domain": "appreciation",
+      "label": "Expressed appreciation",
+      "low": "Less frequent acknowledgment of others' contributions",
+      "high": "More frequent acknowledgment of others' contributions",
+      "action": "Express appreciation for a quality or contribution without expecting a return."
+    },
+    {
+      "domain": "mutuality",
+      "label": "Mutual decision-making",
+      "low": "Less endorsement of equal voice and autonomy",
+      "high": "More endorsement of equal voice and autonomy",
+      "action": "Invite both people to express their preferences for a shared decision."
+    }
+  ],
+  "insights": [
+    {
+      "key": "connection_and_autonomy",
+      "label": "Closeness and autonomy",
+      "domains": [
+        "emotional_responsiveness",
+        "boundaries"
+      ],
+      "interpretation": "Explore responsiveness to others while respecting privacy and independent interests."
+    },
+    {
+      "key": "communication_and_repair",
+      "label": "Disagreement and repair approach",
+      "domains": [
+        "communication",
+        "conflict_repair"
+      ],
+      "interpretation": "Compare raising concerns with reported actions after disagreements."
+    },
+    {
+      "key": "trust_and_mutuality",
+      "label": "Shared commitments",
+      "domains": [
+        "trust_building",
+        "mutuality"
+      ],
+      "interpretation": "Discuss keeping agreements alongside giving each person an equal voice."
+    },
+    {
+      "key": "appreciation_and_reflection",
+      "label": "Relationship maintenance reflection",
+      "domains": [
+        "appreciation",
+        "relationship_reflection"
+      ],
+      "interpretation": "Explore appreciation and examining recurring patterns; no prediction of relationship success."
+    }
+  ]
+}

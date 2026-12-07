@@ -1,0 +1,90 @@
+{
+  "module": "CLO",
+  "name": "Career & Life Orientation",
+  "parameters": [
+    {
+      "domain": "work_life_integration",
+      "label": "Work-life integration preference",
+      "low": "Greater priority for work over outside commitments",
+      "high": "Greater priority for maintaining meaningful non-work commitments",
+      "action": "Identify a non-work commitment you want a role to accommodate."
+    },
+    {
+      "domain": "autonomy_orientation",
+      "label": "Autonomy preference",
+      "low": "Greater preference for prescribed methods",
+      "high": "Greater preference for freedom in methods",
+      "action": "Identify the amount of discretion you prefer in your work."
+    },
+    {
+      "domain": "learning_and_mastery",
+      "label": "Learning and mastery preference",
+      "low": "Less priority placed on developing deeper expertise",
+      "high": "More priority placed on developing deeper expertise",
+      "action": "Compare available learning opportunities in two roles."
+    },
+    {
+      "domain": "stability_orientation",
+      "label": "Stability preference",
+      "low": "Less priority placed on predictable income and responsibilities",
+      "high": "More priority placed on predictable income and responsibilities",
+      "action": "Identify the level of income and schedule predictability you need."
+    },
+    {
+      "domain": "contribution_orientation",
+      "label": "Social contribution preference",
+      "low": "Less priority placed on work's wider social contribution",
+      "high": "More priority placed on work's wider social contribution",
+      "action": "Identify a kind of contribution that matters to you, if any."
+    },
+    {
+      "domain": "career_exploration",
+      "label": "Career exploration practices",
+      "low": "Less frequent comparison of roles with interests and skills",
+      "high": "More frequent comparison of roles with interests and skills",
+      "action": "Compare two roles using their actual tasks rather than titles."
+    }
+  ],
+  "insights": [
+    {
+      "key": "autonomy_and_stability",
+      "label": "Autonomy and stability preferences",
+      "domains": [
+        "autonomy_orientation",
+        "stability_orientation"
+      ],
+      "interpretation": "Show both preferences independently; a role may accommodate both."
+    },
+    {
+      "key": "mastery_and_contribution",
+      "label": "Learning and contribution priorities",
+      "domains": [
+        "learning_and_mastery",
+        "contribution_orientation"
+      ],
+      "interpretation": "Compare preferred learning opportunities and wider contribution without ranking their value."
+    },
+    {
+      "key": "work_and_security",
+      "label": "Work-life and predictability",
+      "domains": [
+        "work_life_integration",
+        "stability_orientation"
+      ],
+      "interpretation": "Reflect on desired non-work time and predictable conditions as distinct priorities."
+    },
+    {
+      "key": "preferences_to_exploration",
+      "label": "Career exploration reflection",
+      "domains": [
+        "career_exploration",
+        "autonomy_orientation",
+        "learning_and_mastery",
+        "stability_orientation",
+        "contribution_orientation",
+        "work_life_integration"
+      ],
+      "interpretation": "Use reported exploration habits and preferences to compare role conditions; do not predict fit or prescribe a profession."
+    }
+  ]
+}

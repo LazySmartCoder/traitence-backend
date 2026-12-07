@@ -1,0 +1,104 @@
+{
+  "module": "DMA",
+  "name": "Decision-Making Ability",
+  "parameters": [
+    {
+      "domain": "problem_definition",
+      "label": "Problem framing",
+      "low": "Less frequent clarification before choosing",
+      "high": "More frequent clarification of problems and missing information",
+      "action": "Write the actual decision and its constraints before comparing options."
+    },
+    {
+      "domain": "evidence_evaluation",
+      "label": "Evidence evaluation habits",
+      "low": "Less frequent verification of claims",
+      "high": "More frequent verification and separation of evidence from speculation",
+      "action": "Identify the source and strongest supporting evidence for a claim."
+    },
+    {
+      "domain": "bias_awareness",
+      "label": "Bias awareness",
+      "low": "Less reported recognition of influences on judgment",
+      "high": "More reported recognition of anchoring and persuasive framing",
+      "action": "List one reason your initial preference might be mistaken."
+    },
+    {
+      "domain": "tradeoff_awareness",
+      "label": "Trade-off awareness",
+      "low": "Less consideration of opportunity costs",
+      "high": "More consideration of costs and competing outcomes",
+      "action": "Write what you gain and give up with each option."
+    },
+    {
+      "domain": "uncertainty_management",
+      "label": "Uncertainty management",
+      "low": "Less consideration of alternative outcomes",
+      "high": "More consideration of uncertainty and critical assumptions",
+      "action": "Identify which assumption would most change your choice."
+    },
+    {
+      "domain": "implementation_review",
+      "label": "Decision implementation and review",
+      "low": "Less frequent review of chosen actions",
+      "high": "More frequent concrete follow-up and revision",
+      "action": "Set a review date and a criterion for revisiting the choice."
+    }
+  ],
+  "insights": [
+    {
+      "key": "framing_and_evidence",
+      "label": "Decision preparation",
+      "domains": [
+        "problem_definition",
+        "evidence_evaluation"
+      ],
+      "interpretation": "Explore whether problem clarification and evidence checking are both reported consistently."
+    },
+    {
+      "key": "bias_and_tradeoffs",
+      "label": "Deliberation approach",
+      "domains": [
+        "bias_awareness",
+        "tradeoff_awareness"
+      ],
+      "interpretation": "Consider checking personal assumptions alongside weighing competing outcomes."
+    },
+    {
+      "key": "uncertainty_and_review",
+      "label": "Decision revision approach",
+      "domains": [
+        "uncertainty_management",
+        "implementation_review"
+      ],
+      "interpretation": "Compare planning for uncertain outcomes with revisiting choices after implementation."
+    },
+    {
+      "key": "evidence_to_action",
+      "label": "Evidence-to-action reflection",
+      "domains": [
+        "evidence_evaluation",
+        "implementation_review"
+      ],
+      "interpretation": "Discuss translating information gathering into a concrete next step and review."
+    }
+  ],
+  "pending_domains": [
+    {
+      "domain": "decision_judgment",
+      "question_numbers": [
+        5,
+        9,
+        20,
+        28,
+        32,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "reason": "Answer-keyed items conflict with subjective-only scoring; exclude until replaced with reviewed self-report items."
+    }
+  ]
+}

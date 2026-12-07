@@ -1,0 +1,100 @@
+{
+  "module": "LP",
+  "name": "Leadership Potential",
+  "parameters": [
+    {
+      "domain": "direction_setting",
+      "label": "Direction-setting orientation",
+      "low": "Less reported clarity in communicating goals",
+      "high": "More reported clarity in communicating goals",
+      "action": "Describe a specific shared outcome before starting work."
+    },
+    {
+      "domain": "delegation",
+      "label": "Delegation orientation",
+      "low": "Less reported clarity about delegated authority",
+      "high": "More reported clarity about delegated authority",
+      "action": "Specify a task's outcome, resources and decision boundaries."
+    },
+    {
+      "domain": "coaching",
+      "label": "Coaching orientation",
+      "low": "Less endorsement of supporting others' learning",
+      "high": "More endorsement of supporting others' learning",
+      "action": "Give one actionable example of desired improvement."
+    },
+    {
+      "domain": "inclusive_communication",
+      "label": "Inclusive communication orientation",
+      "low": "Less reported inclusion of differing input",
+      "high": "More reported inclusion of differing input",
+      "action": "Invite input from a quieter contributor without pressuring them."
+    },
+    {
+      "domain": "team_conflict",
+      "label": "Team conflict orientation",
+      "low": "Less reported consideration of differing accounts",
+      "high": "More reported consideration of differing accounts",
+      "action": "Clarify concerns from all affected perspectives before responding."
+    },
+    {
+      "domain": "decision_ownership",
+      "label": "Leadership decision ownership",
+      "low": "Less endorsement of transparent decision responsibility",
+      "high": "More endorsement of transparent decision responsibility",
+      "action": "Communicate a choice, its uncertainty and who owns the next step."
+    },
+    {
+      "domain": "ethical_leadership",
+      "label": "Ethical leadership orientation",
+      "low": "Less endorsement of transparency and avoiding shortcuts",
+      "high": "More endorsement of transparency and avoiding shortcuts",
+      "action": "Consider what incentives a team target might create."
+    },
+    {
+      "domain": "adaptation",
+      "label": "Adaptive leadership orientation",
+      "low": "Less endorsement of revising arrangements",
+      "high": "More endorsement of revising arrangements",
+      "action": "Identify one backup arrangement for a foreseeable disruption."
+    }
+  ],
+  "insights": [
+    {
+      "key": "direction_to_delegation",
+      "label": "Direction versus distributed responsibility",
+      "domains": [
+        "direction_setting",
+        "delegation"
+      ],
+      "interpretation": "Compare communicating goals with sharing authority and resources."
+    },
+    {
+      "key": "coaching_and_inclusion",
+      "label": "People development approach",
+      "domains": [
+        "coaching",
+        "inclusive_communication"
+      ],
+      "interpretation": "Explore supporting learning alongside inviting diverse input."
+    },
+    {
+      "key": "ownership_and_ethics",
+      "label": "Decision responsibility reflection",
+      "domains": [
+        "decision_ownership",
+        "ethical_leadership"
+      ],
+      "interpretation": "Discuss ownership and transparent standards without certifying leadership suitability."
+    },
+    {
+      "key": "conflict_and_adaptation",
+      "label": "Team change approach",
+      "domains": [
+        "team_conflict",
+        "adaptation"
+      ],
+      "interpretation": "Explore handling differences alongside revising arrangements under change."
+    }
+  ]
+}

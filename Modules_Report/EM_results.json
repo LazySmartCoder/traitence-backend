@@ -1,0 +1,100 @@
+{
+  "module": "EM",
+  "name": "Entrepreneurial Mindset",
+  "parameters": [
+    {
+      "domain": "opportunity_recognition",
+      "label": "Opportunity recognition orientation",
+      "low": "Less reported attention to unmet needs",
+      "high": "More reported attention to unmet needs",
+      "action": "List recurring customer frustrations worth exploring."
+    },
+    {
+      "domain": "customer_discovery",
+      "label": "Customer discovery orientation",
+      "low": "Less endorsement of investigating actual customer behaviour",
+      "high": "More endorsement of investigating actual customer behaviour",
+      "action": "Ask a prospective customer about a recent real experience."
+    },
+    {
+      "domain": "experimentation",
+      "label": "Experimentation orientation",
+      "low": "Less preference for small assumption tests",
+      "high": "More preference for small assumption tests",
+      "action": "Identify the smallest useful test of a business assumption."
+    },
+    {
+      "domain": "commercial_awareness",
+      "label": "Commercial awareness orientation",
+      "low": "Less consideration of delivery and commercial constraints",
+      "high": "More consideration of delivery and commercial constraints",
+      "action": "List costs and resources needed to deliver an offer repeatedly."
+    },
+    {
+      "domain": "risk_judgment",
+      "label": "Risk consideration orientation",
+      "low": "Less reported consideration of downside and uncertainty",
+      "high": "More reported consideration of downside and uncertainty",
+      "action": "Write a plausible downside scenario before committing resources."
+    },
+    {
+      "domain": "resourcefulness",
+      "label": "Resourcefulness orientation",
+      "low": "Less reported willingness to work with available resources",
+      "high": "More reported willingness to work with available resources",
+      "action": "Identify a low-cost path to learning something useful."
+    },
+    {
+      "domain": "execution",
+      "label": "Reported execution habits",
+      "low": "Less frequent completion of essential initiative work",
+      "high": "More frequent completion of essential initiative work",
+      "action": "Finish one essential initiative task before adding a new one."
+    },
+    {
+      "domain": "learning_orientation",
+      "label": "Learning from business feedback",
+      "low": "Less willingness to revise business assumptions",
+      "high": "More willingness to revise business assumptions",
+      "action": "Record one lesson from a result that contradicted expectations."
+    }
+  ],
+  "insights": [
+    {
+      "key": "opportunity_to_discovery",
+      "label": "Opportunity versus customer discovery",
+      "domains": [
+        "opportunity_recognition",
+        "customer_discovery"
+      ],
+      "interpretation": "Compare spotting possibilities with reported interest in investigating customer needs."
+    },
+    {
+      "key": "testing_and_learning",
+      "label": "Experimentation learning loop",
+      "domains": [
+        "experimentation",
+        "learning_orientation"
+      ],
+      "interpretation": "Explore testing assumptions and revising beliefs after feedback."
+    },
+    {
+      "key": "risk_and_commercial",
+      "label": "Commercial decision approach",
+      "domains": [
+        "risk_judgment",
+        "commercial_awareness"
+      ],
+      "interpretation": "Discuss downside consideration and recurring delivery constraints; no success forecast."
+    },
+    {
+      "key": "resources_and_execution",
+      "label": "Resourcefulness versus execution",
+      "domains": [
+        "resourcefulness",
+        "execution"
+      ],
+      "interpretation": "Explore using available resources alongside completing essential work."
+    }
+  ]
+}
