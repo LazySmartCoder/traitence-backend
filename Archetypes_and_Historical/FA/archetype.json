@@ -1,0 +1,92 @@
+{
+  "module": "FA",
+  "theme": "Optical instruments",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_telescope",
+      "name": "The Telescope",
+      "tagline": "Stay with the distant target.",
+      "description": "Your responses emphasize perceived ability to remain focused on a task over time.",
+      "profile": {
+        "sustained_attention": 75,
+        "distraction_management": 50,
+        "task_switching": 50,
+        "attention_monitoring": 50
+      },
+      "image_path": "/images/traitence/archetypes/FA/the_telescope.webp",
+      "image_prompt": "Premium editorial illustration of the telescope, in the visual universe of optical instruments; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_microscope",
+      "name": "The Microscope",
+      "tagline": "Notice where attention goes.",
+      "description": "Your profile emphasizes noticing changes in attention and checking your focus.",
+      "profile": {
+        "sustained_attention": 50,
+        "distraction_management": 50,
+        "task_switching": 50,
+        "attention_monitoring": 75
+      },
+      "image_path": "/images/traitence/archetypes/FA/the_microscope.webp",
+      "image_prompt": "Premium editorial illustration of the microscope, in the visual universe of optical instruments; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_aperture",
+      "name": "The Aperture",
+      "tagline": "Limit what enters the frame.",
+      "description": "Your responses emphasize managing interruptions and competing stimuli.",
+      "profile": {
+        "sustained_attention": 50,
+        "distraction_management": 75,
+        "task_switching": 50,
+        "attention_monitoring": 50
+      },
+      "image_path": "/images/traitence/archetypes/FA/the_aperture.webp",
+      "image_prompt": "Premium editorial illustration of the aperture, in the visual universe of optical instruments; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_prism",
+      "name": "The Prism",
+      "tagline": "Move between tasks deliberately.",
+      "description": "Your profile emphasizes intentional transitions between activities.",
+      "profile": {
+        "sustained_attention": 50,
+        "distraction_management": 50,
+        "task_switching": 75,
+        "attention_monitoring": 50
+      },
+      "image_path": "/images/traitence/archetypes/FA/the_prism.webp",
+      "image_prompt": "Premium editorial illustration of the prism, in the visual universe of optical instruments; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_observatory",
+      "name": "The Observatory",
+      "tagline": "Build focus through awareness.",
+      "description": "Your responses emphasize both staying with a task and monitoring your attention.",
+      "profile": {
+        "sustained_attention": 75,
+        "distraction_management": 50,
+        "task_switching": 50,
+        "attention_monitoring": 75
+      },
+      "image_path": "/images/traitence/archetypes/FA/the_observatory.webp",
+      "image_prompt": "Premium editorial illustration of the observatory, in the visual universe of optical instruments; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_kaleidoscope",
+      "name": "The Kaleidoscope",
+      "tagline": "Attention shifts with the setting.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "sustained_attention": 50,
+        "distraction_management": 50,
+        "task_switching": 50,
+        "attention_monitoring": 50
+      },
+      "image_path": "/images/traitence/archetypes/FA/the_kaleidoscope.webp",
+      "image_prompt": "Premium editorial illustration of the kaleidoscope, in the visual universe of optical instruments; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "module": "CLO",
+  "theme": "Voyagers and navigation",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_navigator",
+      "name": "The Navigator",
+      "tagline": "Choose your own route.",
+      "description": "Your responses emphasize independence and discretion in your working life.",
+      "profile": {
+        "work_life_integration": 50,
+        "autonomy_orientation": 75,
+        "learning_and_mastery": 50,
+        "stability_orientation": 50,
+        "contribution_orientation": 50,
+        "career_exploration": 50
+      },
+      "image_path": "/images/traitence/archetypes/CLO/the_navigator.webp",
+      "image_prompt": "Premium editorial illustration of the navigator, in the visual universe of voyagers and navigation; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_cartographer",
+      "name": "The Cartographer",
+      "tagline": "Expand the territory you know.",
+      "description": "Your profile emphasizes building expertise and exploring possible career paths.",
+      "profile": {
+        "work_life_integration": 50,
+        "autonomy_orientation": 50,
+        "learning_and_mastery": 75,
+        "stability_orientation": 50,
+        "contribution_orientation": 50,
+        "career_exploration": 75
+      },
+      "image_path": "/images/traitence/archetypes/CLO/the_cartographer.webp",
+      "image_prompt": "Premium editorial illustration of the cartographer, in the visual universe of voyagers and navigation; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_anchor",
+      "name": "The Anchor",
+      "tagline": "Give your plans a reliable base.",
+      "description": "Your responses emphasize security and predictability in career choices.",
+      "profile": {
+        "work_life_integration": 50,
+        "autonomy_orientation": 50,
+        "learning_and_mastery": 50,
+        "stability_orientation": 75,
+        "contribution_orientation": 50,
+        "career_exploration": 50
+      },
+      "image_path": "/images/traitence/archetypes/CLO/the_anchor.webp",
+      "image_prompt": "Premium editorial illustration of the anchor, in the visual universe of voyagers and navigation; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_pilgrim",
+      "name": "The Pilgrim",
+      "tagline": "Let contribution guide the journey.",
+      "description": "Your profile emphasizes making a contribution to others or a wider purpose.",
+      "profile": {
+        "work_life_integration": 50,
+        "autonomy_orientation": 50,
+        "learning_and_mastery": 50,
+        "stability_orientation": 50,
+        "contribution_orientation": 75,
+        "career_exploration": 50
+      },
+      "image_path": "/images/traitence/archetypes/CLO/the_pilgrim.webp",
+      "image_prompt": "Premium editorial illustration of the pilgrim, in the visual universe of voyagers and navigation; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_wayfarer",
+      "name": "The Wayfarer",
+      "tagline": "Keep work within a wider life.",
+      "description": "Your responses emphasize how work fits alongside other life priorities.",
+      "profile": {
+        "work_life_integration": 75,
+        "autonomy_orientation": 50,
+        "learning_and_mastery": 50,
+        "stability_orientation": 50,
+        "contribution_orientation": 50,
+        "career_exploration": 50
+      },
+      "image_path": "/images/traitence/archetypes/CLO/the_wayfarer.webp",
+      "image_prompt": "Premium editorial illustration of the wayfarer, in the visual universe of voyagers and navigation; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_voyager",
+      "name": "The Voyager",
+      "tagline": "The route is still unfolding.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "work_life_integration": 50,
+        "autonomy_orientation": 50,
+        "learning_and_mastery": 50,
+        "stability_orientation": 50,
+        "contribution_orientation": 50,
+        "career_exploration": 50
+      },
+      "image_path": "/images/traitence/archetypes/CLO/the_voyager.webp",
+      "image_prompt": "Premium editorial illustration of the voyager, in the visual universe of voyagers and navigation; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

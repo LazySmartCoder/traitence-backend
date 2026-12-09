@@ -1,0 +1,86 @@
+{
+  "module": "DPT",
+  "theme": "Symbolic masks",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_open_mask",
+      "name": "The Open Mask",
+      "tagline": "Bring intentions into the light.",
+      "description": "Your responses show lower endorsement of the assessed antagonistic themes relative to other archetype prototypes. This is not a certification of character.",
+      "profile": {
+        "strategic_manipulation": 25,
+        "entitlement_and_admiration": 25,
+        "callousness_and_disregard": 25
+      },
+      "image_path": "/images/traitence/archetypes/DPT/the_open_mask.webp",
+      "image_prompt": "Premium editorial illustration of the open mask, in the visual universe of symbolic masks; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_veiled_mask",
+      "name": "The Veiled Mask",
+      "tagline": "Reflect on what stays hidden.",
+      "description": "Your responses put relatively more emphasis on items concerning concealed influence. Consider how transparency affects others' ability to make informed choices.",
+      "profile": {
+        "strategic_manipulation": 75,
+        "entitlement_and_admiration": 50,
+        "callousness_and_disregard": 50
+      },
+      "image_path": "/images/traitence/archetypes/DPT/the_veiled_mask.webp",
+      "image_prompt": "Premium editorial illustration of the veiled mask, in the visual universe of symbolic masks; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_gilded_mask",
+      "name": "The Gilded Mask",
+      "tagline": "Recognition deserves reflection.",
+      "description": "Your responses put relatively more emphasis on recognition and entitlement themes. Consider whether expectations of acknowledgment leave room for others.",
+      "profile": {
+        "strategic_manipulation": 50,
+        "entitlement_and_admiration": 75,
+        "callousness_and_disregard": 50
+      },
+      "image_path": "/images/traitence/archetypes/DPT/the_gilded_mask.webp",
+      "image_prompt": "Premium editorial illustration of the gilded mask, in the visual universe of symbolic masks; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_distant_mask",
+      "name": "The Distant Mask",
+      "tagline": "Look beyond the immediate outcome.",
+      "description": "Your responses put relatively more emphasis on items concerning disregard of interpersonal impact. Consider whose experiences might be missing from a decision.",
+      "profile": {
+        "strategic_manipulation": 50,
+        "entitlement_and_admiration": 50,
+        "callousness_and_disregard": 75
+      },
+      "image_path": "/images/traitence/archetypes/DPT/the_distant_mask.webp",
+      "image_prompt": "Premium editorial illustration of the distant mask, in the visual universe of symbolic masks; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_layered_mask",
+      "name": "The Layered Mask",
+      "tagline": "Examine the impact of each layer.",
+      "description": "Your responses align more closely with a prototype of higher endorsement across the assessed themes. Reflect separately on honesty, expectations and consideration for others.",
+      "profile": {
+        "strategic_manipulation": 75,
+        "entitlement_and_admiration": 75,
+        "callousness_and_disregard": 75
+      },
+      "image_path": "/images/traitence/archetypes/DPT/the_layered_mask.webp",
+      "image_prompt": "Premium editorial illustration of the layered mask, in the visual universe of symbolic masks; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_mosaic_mask",
+      "name": "The Mosaic Mask",
+      "tagline": "More than one pattern is present.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "strategic_manipulation": 50,
+        "entitlement_and_admiration": 50,
+        "callousness_and_disregard": 50
+      },
+      "image_path": "/images/traitence/archetypes/DPT/the_mosaic_mask.webp",
+      "image_prompt": "Premium editorial illustration of the mosaic mask, in the visual universe of symbolic masks; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

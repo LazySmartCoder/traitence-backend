@@ -1,0 +1,104 @@
+{
+  "module": "PSY",
+  "theme": "Celestial bodies",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_sun",
+      "name": "The Sun",
+      "tagline": "Choose the next step.",
+      "description": "Your responses emphasize personal choice and perceived influence over your actions.",
+      "profile": {
+        "agency": 75,
+        "cognitive_flexibility": 50,
+        "emotional_awareness": 50,
+        "self_reflection": 50,
+        "uncertainty_comfort": 50,
+        "self_acceptance": 50
+      },
+      "image_path": "/images/traitence/archetypes/PSY/the_sun.webp",
+      "image_prompt": "Premium editorial illustration of the sun, in the visual universe of celestial bodies; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_moon",
+      "name": "The Moon",
+      "tagline": "Make space for inner experience.",
+      "description": "Your profile emphasizes reflecting on inner experiences and noticing emotions.",
+      "profile": {
+        "agency": 50,
+        "cognitive_flexibility": 50,
+        "emotional_awareness": 75,
+        "self_reflection": 75,
+        "uncertainty_comfort": 50,
+        "self_acceptance": 50
+      },
+      "image_path": "/images/traitence/archetypes/PSY/the_moon.webp",
+      "image_prompt": "Premium editorial illustration of the moon, in the visual universe of celestial bodies; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_comet",
+      "name": "The Comet",
+      "tagline": "Change your trajectory.",
+      "description": "Your responses emphasize revising perspectives when new information appears.",
+      "profile": {
+        "agency": 50,
+        "cognitive_flexibility": 75,
+        "emotional_awareness": 50,
+        "self_reflection": 50,
+        "uncertainty_comfort": 50,
+        "self_acceptance": 50
+      },
+      "image_path": "/images/traitence/archetypes/PSY/the_comet.webp",
+      "image_prompt": "Premium editorial illustration of the comet, in the visual universe of celestial bodies; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_nebula",
+      "name": "The Nebula",
+      "tagline": "Leave room for the unknown.",
+      "description": "Your profile emphasizes tolerating unanswered questions and incomplete certainty.",
+      "profile": {
+        "agency": 50,
+        "cognitive_flexibility": 50,
+        "emotional_awareness": 50,
+        "self_reflection": 50,
+        "uncertainty_comfort": 75,
+        "self_acceptance": 50
+      },
+      "image_path": "/images/traitence/archetypes/PSY/the_nebula.webp",
+      "image_prompt": "Premium editorial illustration of the nebula, in the visual universe of celestial bodies; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_earthstar",
+      "name": "The Earthstar",
+      "tagline": "You are more than a moment.",
+      "description": "Your responses emphasize accepting aspects of yourself without requiring perfection.",
+      "profile": {
+        "agency": 50,
+        "cognitive_flexibility": 50,
+        "emotional_awareness": 50,
+        "self_reflection": 50,
+        "uncertainty_comfort": 50,
+        "self_acceptance": 75
+      },
+      "image_path": "/images/traitence/archetypes/PSY/the_earthstar.webp",
+      "image_prompt": "Premium editorial illustration of the earthstar, in the visual universe of celestial bodies; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_constellation",
+      "name": "The Constellation",
+      "tagline": "Many points form one picture.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "agency": 50,
+        "cognitive_flexibility": 50,
+        "emotional_awareness": 50,
+        "self_reflection": 50,
+        "uncertainty_comfort": 50,
+        "self_acceptance": 50
+      },
+      "image_path": "/images/traitence/archetypes/PSY/the_constellation.webp",
+      "image_prompt": "Premium editorial illustration of the constellation, in the visual universe of celestial bodies; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

@@ -39,6 +39,7 @@ from .scoring.iq import compute_iq_scores
 from .scoring.generic import compute_generic_scores
 from .scoring.explanations import generate_question_explanations
 from .scoring.reports import generate_module_report
+from .scoring.archetypes import select_archetype_and_figure
 
 User = get_user_model()
 
@@ -163,6 +164,7 @@ def submit_module_assessment(request, module_name: str):
 
     report_payload = None
     report_record = None
+    archetype_payload = {}
     report_model = MODULE_REPORT_MODELS.get(module_id.upper())
     if report_model is not None:
         profile, _ = UserProfile.objects.get_or_create(
@@ -184,6 +186,16 @@ def submit_module_assessment(request, module_name: str):
                 "insights_definition": [],
                 "model": "template-fallback",
             }
+        try:
+            archetype_payload = select_archetype_and_figure(
+                module_id.upper(), module_title, questions, clean_answers, result
+            )
+        except Exception:
+            archetype_payload = {}
+        if archetype_payload:
+            report_payload["archetype"] = archetype_payload.get("archetype")
+            report_payload["historical_figure"] = archetype_payload.get("historical_figure")
+            report_payload["media_urls"] = archetype_payload.get("media_urls") or {}
         field_names = {field.name for field in report_model._meta.concrete_fields}
         domain_kwargs = {}
         for domain, domain_data in (result.get("domains") or {}).items():
@@ -201,6 +213,9 @@ def submit_module_assessment(request, module_name: str):
             report=report_payload,
             timing=report_payload.get("timing") or {},
             model_used=report_payload.get("model") or "",
+            archetype=archetype_payload.get("archetype") or {},
+            historical_figure=archetype_payload.get("historical_figure") or {},
+            media_urls=archetype_payload.get("media_urls") or {},
             overall_score=(result.get("overall") or {}).get("score"),
             completed_at=completed_at,
             **domain_kwargs,

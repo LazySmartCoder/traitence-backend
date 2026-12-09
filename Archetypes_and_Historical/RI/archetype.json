@@ -1,0 +1,116 @@
+{
+  "module": "RI",
+  "theme": "Flowers",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_rose",
+      "name": "The Rose",
+      "tagline": "Let trust grow through consistency.",
+      "description": "Your responses emphasize trust-building and showing appreciation in relationships.",
+      "profile": {
+        "trust_building": 75,
+        "emotional_responsiveness": 50,
+        "communication": 50,
+        "conflict_repair": 50,
+        "relationship_reflection": 50,
+        "boundaries": 50,
+        "appreciation": 75,
+        "mutuality": 50
+      },
+      "image_path": "/images/traitence/archetypes/RI/the_rose.webp",
+      "image_prompt": "Premium editorial illustration of the rose, in the visual universe of flowers; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_lotus",
+      "name": "The Lotus",
+      "tagline": "Make space for feelings.",
+      "description": "Your profile emphasizes responding to emotions and reflecting on relationships.",
+      "profile": {
+        "trust_building": 50,
+        "emotional_responsiveness": 75,
+        "communication": 50,
+        "conflict_repair": 50,
+        "relationship_reflection": 75,
+        "boundaries": 50,
+        "appreciation": 50,
+        "mutuality": 50
+      },
+      "image_path": "/images/traitence/archetypes/RI/the_lotus.webp",
+      "image_prompt": "Premium editorial illustration of the lotus, in the visual universe of flowers; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_orchid",
+      "name": "The Orchid",
+      "tagline": "Protect the space you need.",
+      "description": "Your responses emphasize communicating personal limits and respecting space.",
+      "profile": {
+        "trust_building": 50,
+        "emotional_responsiveness": 50,
+        "communication": 50,
+        "conflict_repair": 50,
+        "relationship_reflection": 50,
+        "boundaries": 75,
+        "appreciation": 50,
+        "mutuality": 50
+      },
+      "image_path": "/images/traitence/archetypes/RI/the_orchid.webp",
+      "image_prompt": "Premium editorial illustration of the orchid, in the visual universe of flowers; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_sunflower",
+      "name": "The Sunflower",
+      "tagline": "Bring conversations into the open.",
+      "description": "Your profile emphasizes direct communication of thoughts and needs.",
+      "profile": {
+        "trust_building": 50,
+        "emotional_responsiveness": 50,
+        "communication": 75,
+        "conflict_repair": 50,
+        "relationship_reflection": 50,
+        "boundaries": 50,
+        "appreciation": 50,
+        "mutuality": 50
+      },
+      "image_path": "/images/traitence/archetypes/RI/the_sunflower.webp",
+      "image_prompt": "Premium editorial illustration of the sunflower, in the visual universe of flowers; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_jasmine",
+      "name": "The Jasmine",
+      "tagline": "Repair and share responsibility.",
+      "description": "Your responses emphasize repairing disagreement and sharing decisions.",
+      "profile": {
+        "trust_building": 50,
+        "emotional_responsiveness": 50,
+        "communication": 50,
+        "conflict_repair": 75,
+        "relationship_reflection": 50,
+        "boundaries": 50,
+        "appreciation": 50,
+        "mutuality": 75
+      },
+      "image_path": "/images/traitence/archetypes/RI/the_jasmine.webp",
+      "image_prompt": "Premium editorial illustration of the jasmine, in the visual universe of flowers; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_wildflower",
+      "name": "The Wildflower",
+      "tagline": "Connection grows in many ways.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "trust_building": 50,
+        "emotional_responsiveness": 50,
+        "communication": 50,
+        "conflict_repair": 50,
+        "relationship_reflection": 50,
+        "boundaries": 50,
+        "appreciation": 50,
+        "mutuality": 50
+      },
+      "image_path": "/images/traitence/archetypes/RI/the_wildflower.webp",
+      "image_prompt": "Premium editorial illustration of the wildflower, in the visual universe of flowers; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

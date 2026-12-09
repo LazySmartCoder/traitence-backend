@@ -16,7 +16,7 @@ def _base_url() -> str:
 
 
 def _primary_model() -> str:
-    return getattr(settings, "OLLAMA_MODEL", "gemma3:4b")
+    return getattr(settings, "OLLAMA_MODEL", "gemma3:1b")
 
 
 def _fallback_model() -> str:

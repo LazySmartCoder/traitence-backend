@@ -1,0 +1,104 @@
+{
+  "module": "CSE",
+  "theme": "Wild cats",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_lion",
+      "name": "The Lion",
+      "tagline": "Speak up for your needs.",
+      "description": "Your responses emphasize speaking up and participating in social situations.",
+      "profile": {
+        "self_worth": 50,
+        "self_trust": 50,
+        "task_confidence": 50,
+        "social_confidence": 75,
+        "assertiveness": 75,
+        "feedback_security": 50
+      },
+      "image_path": "/images/traitence/archetypes/CSE/the_lion.webp",
+      "image_prompt": "Premium editorial illustration of the lion, in the visual universe of wild cats; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_tiger",
+      "name": "The Tiger",
+      "tagline": "Trust yourself to take on a task.",
+      "description": "Your profile emphasizes confidence in handling tasks and trusting your judgments.",
+      "profile": {
+        "self_worth": 50,
+        "self_trust": 75,
+        "task_confidence": 75,
+        "social_confidence": 50,
+        "assertiveness": 50,
+        "feedback_security": 50
+      },
+      "image_path": "/images/traitence/archetypes/CSE/the_tiger.webp",
+      "image_prompt": "Premium editorial illustration of the tiger, in the visual universe of wild cats; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_leopard",
+      "name": "The Leopard",
+      "tagline": "Let feedback inform, not define, you.",
+      "description": "Your responses emphasize feeling secure when receiving feedback.",
+      "profile": {
+        "self_worth": 50,
+        "self_trust": 50,
+        "task_confidence": 50,
+        "social_confidence": 50,
+        "assertiveness": 50,
+        "feedback_security": 75
+      },
+      "image_path": "/images/traitence/archetypes/CSE/the_leopard.webp",
+      "image_prompt": "Premium editorial illustration of the leopard, in the visual universe of wild cats; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_snow_leopard",
+      "name": "The Snow Leopard",
+      "tagline": "Your worth need not be performed.",
+      "description": "Your profile emphasizes self-worth without requiring social visibility or achievement.",
+      "profile": {
+        "self_worth": 75,
+        "self_trust": 50,
+        "task_confidence": 50,
+        "social_confidence": 50,
+        "assertiveness": 50,
+        "feedback_security": 50
+      },
+      "image_path": "/images/traitence/archetypes/CSE/the_snow_leopard.webp",
+      "image_prompt": "Premium editorial illustration of the snow leopard, in the visual universe of wild cats; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_lynx",
+      "name": "The Lynx",
+      "tagline": "Confidence can be quiet.",
+      "description": "Your responses emphasize self-trust more than social confidence; neither implies greater personal worth.",
+      "profile": {
+        "self_worth": 50,
+        "self_trust": 75,
+        "task_confidence": 50,
+        "social_confidence": 25,
+        "assertiveness": 50,
+        "feedback_security": 50
+      },
+      "image_path": "/images/traitence/archetypes/CSE/the_lynx.webp",
+      "image_prompt": "Premium editorial illustration of the lynx, in the visual universe of wild cats; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_puma",
+      "name": "The Puma",
+      "tagline": "Confidence takes different forms.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "self_worth": 50,
+        "self_trust": 50,
+        "task_confidence": 50,
+        "social_confidence": 50,
+        "assertiveness": 50,
+        "feedback_security": 50
+      },
+      "image_path": "/images/traitence/archetypes/CSE/the_puma.webp",
+      "image_prompt": "Premium editorial illustration of the puma, in the visual universe of wild cats; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

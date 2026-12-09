@@ -1,0 +1,104 @@
+{
+  "module": "EQ",
+  "theme": "Natural elements",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_ocean",
+      "name": "The Ocean",
+      "tagline": "A deep current of understanding.",
+      "description": "Your responses emphasize noticing and considering other people's emotions.",
+      "profile": {
+        "self_awareness": 50,
+        "emotion_regulation": 50,
+        "emotion_understanding": 75,
+        "emotional_boundaries": 50,
+        "emotional_expression": 50,
+        "empathy": 75
+      },
+      "image_path": "/images/traitence/archetypes/EQ/the_ocean.webp",
+      "image_prompt": "Premium editorial illustration of the ocean, in the visual universe of natural elements; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_flame",
+      "name": "The Flame",
+      "tagline": "Feelings find a voice.",
+      "description": "Your profile emphasizes expressing feelings openly; consider how expression is received in different contexts.",
+      "profile": {
+        "self_awareness": 50,
+        "emotion_regulation": 50,
+        "emotion_understanding": 50,
+        "emotional_boundaries": 50,
+        "emotional_expression": 75,
+        "empathy": 50
+      },
+      "image_path": "/images/traitence/archetypes/EQ/the_flame.webp",
+      "image_prompt": "Premium editorial illustration of the flame, in the visual universe of natural elements; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_breeze",
+      "name": "The Breeze",
+      "tagline": "Room to move before reacting.",
+      "description": "Your responses emphasize regulating emotional reactions and choosing how to respond.",
+      "profile": {
+        "self_awareness": 50,
+        "emotion_regulation": 75,
+        "emotion_understanding": 50,
+        "emotional_boundaries": 50,
+        "emotional_expression": 50,
+        "empathy": 50
+      },
+      "image_path": "/images/traitence/archetypes/EQ/the_breeze.webp",
+      "image_prompt": "Premium editorial illustration of the breeze, in the visual universe of natural elements; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_earth",
+      "name": "The Earth",
+      "tagline": "Rooted in your own needs.",
+      "description": "Your profile emphasizes distinguishing your needs from the expectations of others.",
+      "profile": {
+        "self_awareness": 50,
+        "emotion_regulation": 50,
+        "emotion_understanding": 50,
+        "emotional_boundaries": 75,
+        "emotional_expression": 50,
+        "empathy": 50
+      },
+      "image_path": "/images/traitence/archetypes/EQ/the_earth.webp",
+      "image_prompt": "Premium editorial illustration of the earth, in the visual universe of natural elements; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_spring",
+      "name": "The Spring",
+      "tagline": "Clarity begins within.",
+      "description": "Your responses emphasize recognizing your own emotions and their triggers.",
+      "profile": {
+        "self_awareness": 75,
+        "emotion_regulation": 50,
+        "emotion_understanding": 50,
+        "emotional_boundaries": 50,
+        "emotional_expression": 50,
+        "empathy": 50
+      },
+      "image_path": "/images/traitence/archetypes/EQ/the_spring.webp",
+      "image_prompt": "Premium editorial illustration of the spring, in the visual universe of natural elements; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_rain",
+      "name": "The Rain",
+      "tagline": "Many feelings, many rhythms.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "self_awareness": 50,
+        "emotion_regulation": 50,
+        "emotion_understanding": 50,
+        "emotional_boundaries": 50,
+        "emotional_expression": 50,
+        "empathy": 50
+      },
+      "image_path": "/images/traitence/archetypes/EQ/the_rain.webp",
+      "image_prompt": "Premium editorial illustration of the rain, in the visual universe of natural elements; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

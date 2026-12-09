@@ -1,0 +1,116 @@
+{
+  "module": "LP",
+  "theme": "Royal and civic roles",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_sovereign",
+      "name": "The Sovereign",
+      "tagline": "Set a direction others can understand.",
+      "description": "Your responses emphasize articulating direction and taking ownership of decisions.",
+      "profile": {
+        "direction_setting": 75,
+        "delegation": 50,
+        "coaching": 50,
+        "inclusive_communication": 50,
+        "team_conflict": 50,
+        "decision_ownership": 75,
+        "ethical_leadership": 50,
+        "adaptation": 50
+      },
+      "image_path": "/images/traitence/archetypes/LP/the_sovereign.webp",
+      "image_prompt": "Premium editorial illustration of the sovereign, in the visual universe of royal and civic roles; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_commander",
+      "name": "The Commander",
+      "tagline": "Coordinate responsibility.",
+      "description": "Your profile emphasizes distributing responsibilities and organizing contributions.",
+      "profile": {
+        "direction_setting": 50,
+        "delegation": 75,
+        "coaching": 50,
+        "inclusive_communication": 50,
+        "team_conflict": 50,
+        "decision_ownership": 50,
+        "ethical_leadership": 50,
+        "adaptation": 50
+      },
+      "image_path": "/images/traitence/archetypes/LP/the_commander.webp",
+      "image_prompt": "Premium editorial illustration of the commander, in the visual universe of royal and civic roles; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_chancellor",
+      "name": "The Chancellor",
+      "tagline": "Make disagreement workable.",
+      "description": "Your responses emphasize hearing different views and navigating team conflict.",
+      "profile": {
+        "direction_setting": 50,
+        "delegation": 50,
+        "coaching": 50,
+        "inclusive_communication": 75,
+        "team_conflict": 75,
+        "decision_ownership": 50,
+        "ethical_leadership": 50,
+        "adaptation": 50
+      },
+      "image_path": "/images/traitence/archetypes/LP/the_chancellor.webp",
+      "image_prompt": "Premium editorial illustration of the chancellor, in the visual universe of royal and civic roles; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_regent",
+      "name": "The Regent",
+      "tagline": "Develop the people around you.",
+      "description": "Your profile emphasizes supporting others' development and learning.",
+      "profile": {
+        "direction_setting": 50,
+        "delegation": 50,
+        "coaching": 75,
+        "inclusive_communication": 50,
+        "team_conflict": 50,
+        "decision_ownership": 50,
+        "ethical_leadership": 50,
+        "adaptation": 50
+      },
+      "image_path": "/images/traitence/archetypes/LP/the_regent.webp",
+      "image_prompt": "Premium editorial illustration of the regent, in the visual universe of royal and civic roles; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_steward",
+      "name": "The Steward",
+      "tagline": "Adapt without leaving principles behind.",
+      "description": "Your responses emphasize ethical considerations and adjusting leadership methods.",
+      "profile": {
+        "direction_setting": 50,
+        "delegation": 50,
+        "coaching": 50,
+        "inclusive_communication": 50,
+        "team_conflict": 50,
+        "decision_ownership": 50,
+        "ethical_leadership": 75,
+        "adaptation": 75
+      },
+      "image_path": "/images/traitence/archetypes/LP/the_steward.webp",
+      "image_prompt": "Premium editorial illustration of the steward, in the visual universe of royal and civic roles; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_envoy",
+      "name": "The Envoy",
+      "tagline": "Leadership has many roles.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "direction_setting": 50,
+        "delegation": 50,
+        "coaching": 50,
+        "inclusive_communication": 50,
+        "team_conflict": 50,
+        "decision_ownership": 50,
+        "ethical_leadership": 50,
+        "adaptation": 50
+      },
+      "image_path": "/images/traitence/archetypes/LP/the_envoy.webp",
+      "image_prompt": "Premium editorial illustration of the envoy, in the visual universe of royal and civic roles; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

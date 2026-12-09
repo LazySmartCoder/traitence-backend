@@ -1,0 +1,116 @@
+{
+  "module": "EM",
+  "theme": "Enterprise pioneers",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_trailblazer",
+      "name": "The Trailblazer",
+      "tagline": "See an opening others may miss.",
+      "description": "Your responses emphasize looking for new opportunities and unmet needs.",
+      "profile": {
+        "opportunity_recognition": 75,
+        "customer_discovery": 50,
+        "experimentation": 50,
+        "commercial_awareness": 50,
+        "risk_judgment": 50,
+        "resourcefulness": 50,
+        "execution": 50,
+        "learning_orientation": 50
+      },
+      "image_path": "/images/traitence/archetypes/EM/the_trailblazer.webp",
+      "image_prompt": "Premium editorial illustration of the trailblazer, in the visual universe of enterprise pioneers; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_architect",
+      "name": "The Architect",
+      "tagline": "Turn plans into something usable.",
+      "description": "Your profile emphasizes organizing available resources and putting plans into action.",
+      "profile": {
+        "opportunity_recognition": 50,
+        "customer_discovery": 50,
+        "experimentation": 50,
+        "commercial_awareness": 50,
+        "risk_judgment": 50,
+        "resourcefulness": 75,
+        "execution": 75,
+        "learning_orientation": 50
+      },
+      "image_path": "/images/traitence/archetypes/EM/the_architect.webp",
+      "image_prompt": "Premium editorial illustration of the architect, in the visual universe of enterprise pioneers; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_merchant",
+      "name": "The Merchant",
+      "tagline": "Understand the market and its people.",
+      "description": "Your responses emphasize understanding customer needs and commercial considerations.",
+      "profile": {
+        "opportunity_recognition": 50,
+        "customer_discovery": 75,
+        "experimentation": 50,
+        "commercial_awareness": 75,
+        "risk_judgment": 50,
+        "resourcefulness": 50,
+        "execution": 50,
+        "learning_orientation": 50
+      },
+      "image_path": "/images/traitence/archetypes/EM/the_merchant.webp",
+      "image_prompt": "Premium editorial illustration of the merchant, in the visual universe of enterprise pioneers; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_pathfinder",
+      "name": "The Pathfinder",
+      "tagline": "Test, learn and revise.",
+      "description": "Your profile emphasizes running experiments and adapting to business feedback.",
+      "profile": {
+        "opportunity_recognition": 50,
+        "customer_discovery": 50,
+        "experimentation": 75,
+        "commercial_awareness": 50,
+        "risk_judgment": 50,
+        "resourcefulness": 50,
+        "execution": 50,
+        "learning_orientation": 75
+      },
+      "image_path": "/images/traitence/archetypes/EM/the_pathfinder.webp",
+      "image_prompt": "Premium editorial illustration of the pathfinder, in the visual universe of enterprise pioneers; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_venturewright",
+      "name": "The Venturewright",
+      "tagline": "Consider uncertainty before committing.",
+      "description": "Your responses emphasize evaluating uncertain outcomes and potential costs.",
+      "profile": {
+        "opportunity_recognition": 50,
+        "customer_discovery": 50,
+        "experimentation": 50,
+        "commercial_awareness": 50,
+        "risk_judgment": 75,
+        "resourcefulness": 50,
+        "execution": 50,
+        "learning_orientation": 50
+      },
+      "image_path": "/images/traitence/archetypes/EM/the_venturewright.webp",
+      "image_prompt": "Premium editorial illustration of the venturewright, in the visual universe of enterprise pioneers; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_foundry_keeper",
+      "name": "The Foundry Keeper",
+      "tagline": "A venture has many moving parts.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "opportunity_recognition": 50,
+        "customer_discovery": 50,
+        "experimentation": 50,
+        "commercial_awareness": 50,
+        "risk_judgment": 50,
+        "resourcefulness": 50,
+        "execution": 50,
+        "learning_orientation": 50
+      },
+      "image_path": "/images/traitence/archetypes/EM/the_foundry_keeper.webp",
+      "image_prompt": "Premium editorial illustration of the foundry keeper, in the visual universe of enterprise pioneers; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

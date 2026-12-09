@@ -1,0 +1,98 @@
+{
+  "module": "PA",
+  "theme": "Mythic roles",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_explorer",
+      "name": "The Explorer",
+      "tagline": "New horizons invite curiosity.",
+      "description": "Your responses emphasize interest in novelty, ideas and unfamiliar experiences.",
+      "profile": {
+        "openness": 75,
+        "conscientiousness": 50,
+        "extraversion": 50,
+        "agreeableness": 50,
+        "neuroticism": 50
+      },
+      "image_path": "/images/traitence/archetypes/PA/the_explorer.webp",
+      "image_prompt": "Premium editorial illustration of the explorer, in the visual universe of mythic roles; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_guardian",
+      "name": "The Guardian",
+      "tagline": "Give commitments a structure.",
+      "description": "Your responses emphasize planning, organization and follow-through.",
+      "profile": {
+        "openness": 50,
+        "conscientiousness": 75,
+        "extraversion": 50,
+        "agreeableness": 50,
+        "neuroticism": 50
+      },
+      "image_path": "/images/traitence/archetypes/PA/the_guardian.webp",
+      "image_prompt": "Premium editorial illustration of the guardian, in the visual universe of mythic roles; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_herald",
+      "name": "The Herald",
+      "tagline": "Energy in the company of others.",
+      "description": "Your responses emphasize social engagement and outward expression.",
+      "profile": {
+        "openness": 50,
+        "conscientiousness": 50,
+        "extraversion": 75,
+        "agreeableness": 50,
+        "neuroticism": 50
+      },
+      "image_path": "/images/traitence/archetypes/PA/the_herald.webp",
+      "image_prompt": "Premium editorial illustration of the herald, in the visual universe of mythic roles; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_peacemaker",
+      "name": "The Peacemaker",
+      "tagline": "Make room for another view.",
+      "description": "Your responses emphasize cooperation and accommodation in interpersonal settings.",
+      "profile": {
+        "openness": 50,
+        "conscientiousness": 50,
+        "extraversion": 50,
+        "agreeableness": 75,
+        "neuroticism": 50
+      },
+      "image_path": "/images/traitence/archetypes/PA/the_peacemaker.webp",
+      "image_prompt": "Premium editorial illustration of the peacemaker, in the visual universe of mythic roles; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_sentinel",
+      "name": "The Sentinel",
+      "tagline": "Notice your emotional weather.",
+      "description": "Your responses indicate more endorsement of emotional reactivity; this does not establish alertness, diagnosis or a lack of resilience.",
+      "profile": {
+        "openness": 50,
+        "conscientiousness": 50,
+        "extraversion": 50,
+        "agreeableness": 50,
+        "neuroticism": 75
+      },
+      "image_path": "/images/traitence/archetypes/PA/the_sentinel.webp",
+      "image_prompt": "Premium editorial illustration of the sentinel, in the visual universe of mythic roles; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_alchemist",
+      "name": "The Alchemist",
+      "tagline": "No single element defines you.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "openness": 50,
+        "conscientiousness": 50,
+        "extraversion": 50,
+        "agreeableness": 50,
+        "neuroticism": 50
+      },
+      "image_path": "/images/traitence/archetypes/PA/the_alchemist.webp",
+      "image_prompt": "Premium editorial illustration of the alchemist, in the visual universe of mythic roles; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

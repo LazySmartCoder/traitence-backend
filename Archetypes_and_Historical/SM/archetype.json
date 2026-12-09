@@ -1,0 +1,92 @@
+{
+  "module": "SM",
+  "theme": "Landscapes",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_still_lake",
+      "name": "The Still Lake",
+      "tagline": "Notice what disturbs the surface.",
+      "description": "Your responses emphasize noticing early signs of stress.",
+      "profile": {
+        "stress_recognition": 75,
+        "practical_coping": 50,
+        "boundary_management": 50,
+        "rest_and_recovery": 50
+      },
+      "image_path": "/images/traitence/archetypes/SM/the_still_lake.webp",
+      "image_prompt": "Premium editorial illustration of the still lake, in the visual universe of landscapes; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_river",
+      "name": "The River",
+      "tagline": "Work with what can be changed.",
+      "description": "Your profile emphasizes practical coping responses to demanding situations.",
+      "profile": {
+        "stress_recognition": 50,
+        "practical_coping": 75,
+        "boundary_management": 50,
+        "rest_and_recovery": 50
+      },
+      "image_path": "/images/traitence/archetypes/SM/the_river.webp",
+      "image_prompt": "Premium editorial illustration of the river, in the visual universe of landscapes; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_mountain",
+      "name": "The Mountain",
+      "tagline": "Protect the limits that matter.",
+      "description": "Your responses emphasize setting limits around demands and commitments.",
+      "profile": {
+        "stress_recognition": 50,
+        "practical_coping": 50,
+        "boundary_management": 75,
+        "rest_and_recovery": 50
+      },
+      "image_path": "/images/traitence/archetypes/SM/the_mountain.webp",
+      "image_prompt": "Premium editorial illustration of the mountain, in the visual universe of landscapes; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_meadow",
+      "name": "The Meadow",
+      "tagline": "Make room to recover.",
+      "description": "Your profile emphasizes restorative habits and time for recovery.",
+      "profile": {
+        "stress_recognition": 50,
+        "practical_coping": 50,
+        "boundary_management": 50,
+        "rest_and_recovery": 75
+      },
+      "image_path": "/images/traitence/archetypes/SM/the_meadow.webp",
+      "image_prompt": "Premium editorial illustration of the meadow, in the visual universe of landscapes; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_harbor",
+      "name": "The Harbor",
+      "tagline": "Pair action with restoration.",
+      "description": "Your responses emphasize combining action on demands with opportunities for rest.",
+      "profile": {
+        "stress_recognition": 50,
+        "practical_coping": 75,
+        "boundary_management": 50,
+        "rest_and_recovery": 75
+      },
+      "image_path": "/images/traitence/archetypes/SM/the_harbor.webp",
+      "image_prompt": "Premium editorial illustration of the harbor, in the visual universe of landscapes; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_valley",
+      "name": "The Valley",
+      "tagline": "Different terrain, different needs.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "stress_recognition": 50,
+        "practical_coping": 50,
+        "boundary_management": 50,
+        "rest_and_recovery": 50
+      },
+      "image_path": "/images/traitence/archetypes/SM/the_valley.webp",
+      "image_prompt": "Premium editorial illustration of the valley, in the visual universe of landscapes; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

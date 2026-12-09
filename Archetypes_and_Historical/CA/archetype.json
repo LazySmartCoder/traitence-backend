@@ -1,0 +1,116 @@
+{
+  "module": "CA",
+  "theme": "Precious stones",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_diamond",
+      "name": "The Diamond",
+      "tagline": "Keep words and actions aligned.",
+      "description": "Your responses emphasize endorsement of honesty and consistency with stated principles.",
+      "profile": {
+        "honesty": 75,
+        "integrity": 75,
+        "fairness": 50,
+        "compassion": 50,
+        "humility": 50,
+        "respect": 50,
+        "accountability": 50,
+        "moral_courage": 50
+      },
+      "image_path": "/images/traitence/archetypes/CA/the_diamond.webp",
+      "image_prompt": "Premium editorial illustration of the diamond, in the visual universe of precious stones; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_sapphire",
+      "name": "The Sapphire",
+      "tagline": "Consider the same standard for everyone.",
+      "description": "Your profile emphasizes fair treatment and consideration for others.",
+      "profile": {
+        "honesty": 50,
+        "integrity": 50,
+        "fairness": 75,
+        "compassion": 50,
+        "humility": 50,
+        "respect": 75,
+        "accountability": 50,
+        "moral_courage": 50
+      },
+      "image_path": "/images/traitence/archetypes/CA/the_sapphire.webp",
+      "image_prompt": "Premium editorial illustration of the sapphire, in the visual universe of precious stones; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_emerald",
+      "name": "The Emerald",
+      "tagline": "Notice who needs care.",
+      "description": "Your responses emphasize endorsement of care and concern for other people.",
+      "profile": {
+        "honesty": 50,
+        "integrity": 50,
+        "fairness": 50,
+        "compassion": 75,
+        "humility": 50,
+        "respect": 50,
+        "accountability": 50,
+        "moral_courage": 50
+      },
+      "image_path": "/images/traitence/archetypes/CA/the_emerald.webp",
+      "image_prompt": "Premium editorial illustration of the emerald, in the visual universe of precious stones; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_onyx",
+      "name": "The Onyx",
+      "tagline": "Own the consequences of your choices.",
+      "description": "Your profile emphasizes responsibility and willingness to uphold principles under pressure.",
+      "profile": {
+        "honesty": 50,
+        "integrity": 50,
+        "fairness": 50,
+        "compassion": 50,
+        "humility": 50,
+        "respect": 50,
+        "accountability": 75,
+        "moral_courage": 75
+      },
+      "image_path": "/images/traitence/archetypes/CA/the_onyx.webp",
+      "image_prompt": "Premium editorial illustration of the onyx, in the visual universe of precious stones; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_pearl",
+      "name": "The Pearl",
+      "tagline": "Let others have their place.",
+      "description": "Your responses emphasize humility and recognition of others' contributions.",
+      "profile": {
+        "honesty": 50,
+        "integrity": 50,
+        "fairness": 50,
+        "compassion": 50,
+        "humility": 75,
+        "respect": 50,
+        "accountability": 50,
+        "moral_courage": 50
+      },
+      "image_path": "/images/traitence/archetypes/CA/the_pearl.webp",
+      "image_prompt": "Premium editorial illustration of the pearl, in the visual universe of precious stones; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_opal",
+      "name": "The Opal",
+      "tagline": "Values have more than one facet.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "honesty": 50,
+        "integrity": 50,
+        "fairness": 50,
+        "compassion": 50,
+        "humility": 50,
+        "respect": 50,
+        "accountability": 50,
+        "moral_courage": 50
+      },
+      "image_path": "/images/traitence/archetypes/CA/the_opal.webp",
+      "image_prompt": "Premium editorial illustration of the opal, in the visual universe of precious stones; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

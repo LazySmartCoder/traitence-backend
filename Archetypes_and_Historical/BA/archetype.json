@@ -1,0 +1,116 @@
+{
+  "module": "BA",
+  "theme": "Forest animals",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_beaver",
+      "name": "The Beaver",
+      "tagline": "Build a repeatable system.",
+      "description": "Your responses emphasize creating and tracking repeatable routines.",
+      "profile": {
+        "habit_formation": 75,
+        "initiative": 50,
+        "follow_through": 50,
+        "feedback_response": 50,
+        "interpersonal_conduct": 50,
+        "routine_monitoring": 75,
+        "adaptability": 50,
+        "resource_use": 50
+      },
+      "image_path": "/images/traitence/archetypes/BA/the_beaver.webp",
+      "image_prompt": "Premium editorial illustration of the beaver, in the visual universe of forest animals; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_fox",
+      "name": "The Fox",
+      "tagline": "Find another way to work.",
+      "description": "Your responses emphasize adjusting methods and making use of available resources.",
+      "profile": {
+        "habit_formation": 50,
+        "initiative": 50,
+        "follow_through": 50,
+        "feedback_response": 50,
+        "interpersonal_conduct": 50,
+        "routine_monitoring": 50,
+        "adaptability": 75,
+        "resource_use": 75
+      },
+      "image_path": "/images/traitence/archetypes/BA/the_fox.webp",
+      "image_prompt": "Premium editorial illustration of the fox, in the visual universe of forest animals; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_squirrel",
+      "name": "The Squirrel",
+      "tagline": "Start before opportunity passes.",
+      "description": "Your profile emphasizes starting tasks or taking action without waiting for external prompting.",
+      "profile": {
+        "habit_formation": 50,
+        "initiative": 75,
+        "follow_through": 50,
+        "feedback_response": 50,
+        "interpersonal_conduct": 50,
+        "routine_monitoring": 50,
+        "adaptability": 50,
+        "resource_use": 50
+      },
+      "image_path": "/images/traitence/archetypes/BA/the_squirrel.webp",
+      "image_prompt": "Premium editorial illustration of the squirrel, in the visual universe of forest animals; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_deer",
+      "name": "The Deer",
+      "tagline": "Attend to the way you interact.",
+      "description": "Your responses emphasize considering feedback and everyday conduct with others.",
+      "profile": {
+        "habit_formation": 50,
+        "initiative": 50,
+        "follow_through": 50,
+        "feedback_response": 75,
+        "interpersonal_conduct": 75,
+        "routine_monitoring": 50,
+        "adaptability": 50,
+        "resource_use": 50
+      },
+      "image_path": "/images/traitence/archetypes/BA/the_deer.webp",
+      "image_prompt": "Premium editorial illustration of the deer, in the visual universe of forest animals; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_badger",
+      "name": "The Badger",
+      "tagline": "Complete what you begin.",
+      "description": "Your responses emphasize carrying tasks and commitments through to completion.",
+      "profile": {
+        "habit_formation": 50,
+        "initiative": 50,
+        "follow_through": 75,
+        "feedback_response": 50,
+        "interpersonal_conduct": 50,
+        "routine_monitoring": 50,
+        "adaptability": 50,
+        "resource_use": 50
+      },
+      "image_path": "/images/traitence/archetypes/BA/the_badger.webp",
+      "image_prompt": "Premium editorial illustration of the badger, in the visual universe of forest animals; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_hedgehog",
+      "name": "The Hedgehog",
+      "tagline": "Different habits for different days.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "habit_formation": 50,
+        "initiative": 50,
+        "follow_through": 50,
+        "feedback_response": 50,
+        "interpersonal_conduct": 50,
+        "routine_monitoring": 50,
+        "adaptability": 50,
+        "resource_use": 50
+      },
+      "image_path": "/images/traitence/archetypes/BA/the_hedgehog.webp",
+      "image_prompt": "Premium editorial illustration of the hedgehog, in the visual universe of forest animals; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

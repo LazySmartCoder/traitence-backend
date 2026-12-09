@@ -1,0 +1,120 @@
+{
+  "module": "AM",
+  "theme": "Cosmic phenomena",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_supernova",
+      "name": "The Supernova",
+      "tagline": "Aim for a meaningful achievement.",
+      "description": "Your responses emphasize the pursuit of challenging achievements.",
+      "profile": {
+        "achievement_drive": 75,
+        "intrinsic_motivation": 50,
+        "external_recognition_orientation": 50,
+        "goal_clarity": 50,
+        "growth_orientation": 50,
+        "persistence_of_motivation": 50
+      },
+      "image_path": "/images/traitence/archetypes/AM/the_supernova.webp",
+      "image_prompt": "Premium editorial illustration of the supernova, in the visual universe of cosmic phenomena; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_pulsar",
+      "name": "The Pulsar",
+      "tagline": "Return to the goal again and again.",
+      "description": "Your profile emphasizes maintaining motivation over time.",
+      "profile": {
+        "achievement_drive": 50,
+        "intrinsic_motivation": 50,
+        "external_recognition_orientation": 50,
+        "goal_clarity": 50,
+        "growth_orientation": 50,
+        "persistence_of_motivation": 75
+      },
+      "image_path": "/images/traitence/archetypes/AM/the_pulsar.webp",
+      "image_prompt": "Premium editorial illustration of the pulsar, in the visual universe of cosmic phenomena; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_meteor",
+      "name": "The Meteor",
+      "tagline": "Give your ambition a clear direction.",
+      "description": "Your responses emphasize identifying and clarifying goals.",
+      "profile": {
+        "achievement_drive": 50,
+        "intrinsic_motivation": 50,
+        "external_recognition_orientation": 50,
+        "goal_clarity": 75,
+        "growth_orientation": 50,
+        "persistence_of_motivation": 50
+      },
+      "image_path": "/images/traitence/archetypes/AM/the_meteor.webp",
+      "image_prompt": "Premium editorial illustration of the meteor, in the visual universe of cosmic phenomena; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_aurora",
+      "name": "The Aurora",
+      "tagline": "Find motivation in the activity itself.",
+      "description": "Your profile emphasizes enjoyment, interest or personally meaningful reasons for action.",
+      "profile": {
+        "achievement_drive": 50,
+        "intrinsic_motivation": 75,
+        "external_recognition_orientation": 50,
+        "goal_clarity": 50,
+        "growth_orientation": 50,
+        "persistence_of_motivation": 50
+      },
+      "image_path": "/images/traitence/archetypes/AM/the_aurora.webp",
+      "image_prompt": "Premium editorial illustration of the aurora, in the visual universe of cosmic phenomena; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_quasar",
+      "name": "The Quasar",
+      "tagline": "Recognition is part of the picture.",
+      "description": "Your responses emphasize external acknowledgment or reward as a motivating factor; this is not inherently better or worse.",
+      "profile": {
+        "achievement_drive": 50,
+        "intrinsic_motivation": 50,
+        "external_recognition_orientation": 75,
+        "goal_clarity": 50,
+        "growth_orientation": 50,
+        "persistence_of_motivation": 50
+      },
+      "image_path": "/images/traitence/archetypes/AM/the_quasar.webp",
+      "image_prompt": "Premium editorial illustration of the quasar, in the visual universe of cosmic phenomena; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_protostar",
+      "name": "The Protostar",
+      "tagline": "Keep developing what you can become.",
+      "description": "Your profile emphasizes learning and personal development as motivating themes.",
+      "profile": {
+        "achievement_drive": 50,
+        "intrinsic_motivation": 50,
+        "external_recognition_orientation": 50,
+        "goal_clarity": 50,
+        "growth_orientation": 75,
+        "persistence_of_motivation": 50
+      },
+      "image_path": "/images/traitence/archetypes/AM/the_protostar.webp",
+      "image_prompt": "Premium editorial illustration of the protostar, in the visual universe of cosmic phenomena; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_eclipse",
+      "name": "The Eclipse",
+      "tagline": "Motivation has changing phases.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "achievement_drive": 50,
+        "intrinsic_motivation": 50,
+        "external_recognition_orientation": 50,
+        "goal_clarity": 50,
+        "growth_orientation": 50,
+        "persistence_of_motivation": 50
+      },
+      "image_path": "/images/traitence/archetypes/AM/the_eclipse.webp",
+      "image_prompt": "Premium editorial illustration of the eclipse, in the visual universe of cosmic phenomena; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

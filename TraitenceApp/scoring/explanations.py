@@ -11,11 +11,11 @@ def _ollama_url() -> str:
 
 
 def _model() -> str:
-    return getattr(settings, "OLLAMA_MODEL", "gemma3:4b")
+    return getattr(settings, "OLLAMA_MODEL", "gemma3:1b")
 
 
-def generate_question_explanations(questions: list[dict]) -> dict[str, str]:
-    """Return {question_number(str): explanation} using local Ollama gemma3:4b.
+def generate_question_explanations(per_question: list[dict[str, Any]]) -> dict[str, str]:
+    """Return {question_number(str): explanation} using local Ollama gemma3:1b.
     Falls back to deterministic explanation on any failure."""
     results: dict[str, str] = {}
     pending: list[dict] = []

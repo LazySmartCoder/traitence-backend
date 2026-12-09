@@ -1,0 +1,98 @@
+{
+  "module": "SQ",
+  "theme": "Birds",
+  "disclaimer": "A symbolic narrative based on self-reported answers; not a validated personality type.",
+  "archetypes": [
+    {
+      "id": "the_peacock",
+      "name": "The Peacock",
+      "tagline": "Make your presence known.",
+      "description": "Your responses emphasize navigating social settings and adapting communication to the audience.",
+      "profile": {
+        "social_awareness": 50,
+        "social_navigation": 75,
+        "communication_adaptability": 75,
+        "conflict_navigation": 50,
+        "reciprocity": 50
+      },
+      "image_path": "/images/traitence/archetypes/SQ/the_peacock.webp",
+      "image_prompt": "Premium editorial illustration of the peacock, in the visual universe of birds; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_raven",
+      "name": "The Raven",
+      "tagline": "Notice what goes unsaid.",
+      "description": "Your profile emphasizes noticing social cues and changes in group dynamics.",
+      "profile": {
+        "social_awareness": 75,
+        "social_navigation": 50,
+        "communication_adaptability": 50,
+        "conflict_navigation": 50,
+        "reciprocity": 50
+      },
+      "image_path": "/images/traitence/archetypes/SQ/the_raven.webp",
+      "image_prompt": "Premium editorial illustration of the raven, in the visual universe of birds; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_swan",
+      "name": "The Swan",
+      "tagline": "Find a way through tension.",
+      "description": "Your responses emphasize navigating disagreement and finding workable ways to communicate.",
+      "profile": {
+        "social_awareness": 50,
+        "social_navigation": 50,
+        "communication_adaptability": 50,
+        "conflict_navigation": 75,
+        "reciprocity": 50
+      },
+      "image_path": "/images/traitence/archetypes/SQ/the_swan.webp",
+      "image_prompt": "Premium editorial illustration of the swan, in the visual universe of birds; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_sparrow",
+      "name": "The Sparrow",
+      "tagline": "Connection grows through exchange.",
+      "description": "Your profile emphasizes mutual participation and reciprocal social connections.",
+      "profile": {
+        "social_awareness": 50,
+        "social_navigation": 50,
+        "communication_adaptability": 50,
+        "conflict_navigation": 50,
+        "reciprocity": 75
+      },
+      "image_path": "/images/traitence/archetypes/SQ/the_sparrow.webp",
+      "image_prompt": "Premium editorial illustration of the sparrow, in the visual universe of birds; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_heron",
+      "name": "The Heron",
+      "tagline": "Take your time entering the circle.",
+      "description": "Your responses emphasize observing social situations more than actively entering them.",
+      "profile": {
+        "social_awareness": 75,
+        "social_navigation": 25,
+        "communication_adaptability": 50,
+        "conflict_navigation": 50,
+        "reciprocity": 50
+      },
+      "image_path": "/images/traitence/archetypes/SQ/the_heron.webp",
+      "image_prompt": "Premium editorial illustration of the heron, in the visual universe of birds; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_starling",
+      "name": "The Starling",
+      "tagline": "A pattern of many voices.",
+      "description": "No single theme is selected by this narrative prototype. Read your individual dimension scores and responses for a more specific interpretation.",
+      "profile": {
+        "social_awareness": 50,
+        "social_navigation": 50,
+        "communication_adaptability": 50,
+        "conflict_navigation": 50,
+        "reciprocity": 50
+      },
+      "image_path": "/images/traitence/archetypes/SQ/the_starling.webp",
+      "image_prompt": "Premium editorial illustration of the starling, in the visual universe of birds; distinctive central subject, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}
