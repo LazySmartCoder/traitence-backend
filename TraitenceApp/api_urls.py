@@ -11,6 +11,7 @@ from .views_payments import (
 )
 from .views_question_bank import module_questions
 from .views_scoring import (
+    me_view,
     module_report_history,
     profile_view,
     public_profile,
@@ -22,6 +23,7 @@ urlpatterns = [
     path("auth/request-otp/", request_otp, name="request-otp"),
     path("auth/verify-otp/", verify_otp, name="verify-otp"),
     path("auth/logout/", logout, name="logout"),
+    path("auth/me/", me_view, name="auth-me"),
     path("create-order/", create_order, name="create-order"),
     path("verify-payment/", verify_payment, name="verify-payment"),
     path("assessments/scores/<int:score_id>/purchase/", score_purchase_status, name="score-purchase-status"),

@@ -1,13 +1,14 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import hashlib
 import hmac
 import logging
 import secrets
-import time
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.contrib.auth import login as auth_login
+from django.contrib.auth import logout as auth_logout
 from django.core import signing
 from django.core.mail import EmailMultiAlternatives
 from rest_framework import status
@@ -20,25 +21,51 @@ from .models import UserProfile
 logger = logging.getLogger(__name__)
 
 OTP_TTL_SECONDS = 5 * 60
-SESSION_TTL_SECONDS = 30 * 24 * 60 * 60
 OTP_SALT = "traitence.otp"
-SESSION_SALT = "traitence.session"
 
 
 def _email(value: object) -> str:
     return value.strip().lower() if isinstance(value, str) else ""
 
 
+def _get_or_create_user(email: str):
+    User = get_user_model()
+    user = User.objects.filter(email__iexact=email).first()
+    if user is None:
+        user = User.objects.filter(username__iexact=email).first()
+    if user is None:
+        user = User(username=email, email=email)
+        user.set_unusable_password()
+        user.save()
+    else:
+        updates = []
+        if (user.email or "").lower() != email:
+            user.email = email
+            updates.append("email")
+        if updates:
+            user.save(update_fields=updates)
+    profile, _ = UserProfile.objects.get_or_create(user=user, defaults={"email": email, "name": email.split("@")[0]})
+    if (profile.email or "").lower() != email:
+        profile.email = email
+        profile.save(update_fields=["email"])
+    return user, profile
+
+
 def _registered(email: str) -> bool:
     if not email:
         return False
-    if UserProfile.objects.filter(email__iexact=email).exists():
-        return True
-    return get_user_model().objects.filter(email__iexact=email).exists()
+    return UserProfile.objects.filter(email__iexact=email).exists() or get_user_model().objects.filter(email__iexact=email).exists()
 
 
 def _code_hash(code: str) -> str:
     return hmac.new(settings.SECRET_KEY.encode("utf-8"), code.encode("utf-8"), hashlib.sha256).hexdigest()
+
+
+def get_authenticated_user(request):
+    user = getattr(request, "user", None)
+    if user is not None and user.is_authenticated:
+        return user
+    return None
 
 
 def _send_otp_email(email: str, code: str) -> None:
@@ -147,17 +174,19 @@ def verify_otp(request):
     if not hmac.compare_digest(str(payload.get("code_hash", "")), _code_hash(code)):
         return Response({"detail": "That code is incorrect. Try again."}, status=status.HTTP_400_BAD_REQUEST)
 
-    token = signing.dumps({"email": email, "sid": secrets.token_urlsafe(16)}, salt=SESSION_SALT)
+    user, profile = _get_or_create_user(email)
+    auth_login(request._request, user, backend="django.contrib.auth.backends.ModelBackend")
     logger.info("Login session created for %s", email)
 
     return Response(
         {
             "success": True,
-            "email": email,
-            "token": token,
-            "expires_in": SESSION_TTL_SECONDS,
-            "issued_at": int(time.time()),
+            "authenticated": True,
+            "email": user.email or email,
+            "expires_in": int(getattr(settings, "SESSION_COOKIE_AGE", 60 * 60 * 24 * 30)),
             "registered": _registered(email),
+            "name": profile.name,
+            "username": profile.username,
         }
     )
 
@@ -165,15 +194,8 @@ def verify_otp(request):
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def logout(request):
-    token = request.data.get("token")
-    email = _email(request.data.get("email"))
-    if isinstance(token, str) and token:
-        try:
-            payload = signing.loads(token, salt=SESSION_SALT, max_age=SESSION_TTL_SECONDS)
-        except (signing.SignatureExpired, signing.BadSignature):
-            payload = None
-        if isinstance(payload, dict):
-            email = _email(payload.get("email")) or email
-    if email:
-        logger.info("Logout requested for %s", email)
+    user = get_authenticated_user(request)
+    if user and user.email:
+        logger.info("Logout requested for %s", user.email)
+    auth_logout(request._request)
     return Response({"success": True})

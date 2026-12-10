@@ -38,8 +38,10 @@ from .models import (
 from .scoring.iq import compute_iq_scores
 from .scoring.generic import compute_generic_scores
 from .scoring.explanations import generate_question_explanations
-from .scoring.reports import generate_module_report
+from .scoring.reports import generate_module_report, generate_short_description
 from .scoring.archetypes import select_archetype_and_figure
+
+from .auth_views import get_authenticated_user
 
 User = get_user_model()
 
@@ -64,6 +66,41 @@ MODULE_REPORT_MODELS = {
     "SM": SMReport,
     "SQ": SQReport,
 }
+
+
+def _highest_scoring_figure_image(profile: UserProfile) -> str | None:
+    best_score: float | None = None
+    best_completed = None
+    best_url: str | None = None
+    for model in set(MODULE_REPORT_MODELS.values()):
+        records = (
+            model.objects.filter(user_profile=profile, overall_score__isnull=False)
+            .order_by("-overall_score", "completed_at")
+            .values("overall_score", "completed_at", "historical_figure", "media_urls")[:5]
+        )
+        for record in records:
+            figure = record.get("historical_figure") or {}
+            url = figure.get("image_url")
+            if not url:
+                media = record.get("media_urls") or {}
+                url = (media.get("historical_figure") or {}).get("image_url")
+            if not url:
+                continue
+            try:
+                score = float(record.get("overall_score"))
+            except (TypeError, ValueError):
+                continue
+            completed = record.get("completed_at")
+            if (
+                best_score is None
+                or score > best_score
+                or (score == best_score and completed and best_completed and completed < best_completed)
+            ):
+                best_score = score
+                best_completed = completed
+                best_url = url
+            break
+    return best_url
 
 
 def _load_bank(module: str) -> list[dict]:
@@ -105,13 +142,26 @@ def _get_or_create_email_user(email: str):
     return user, None
 
 
+def _profile_payload(profile: UserProfile) -> dict:
+    return {
+        "username": profile.username,
+        "name": profile.name,
+        "email": profile.email or profile.user.email,
+        "mobile": profile.mobile,
+        "avatar": profile.avatar,
+        "subscribed": profile.subscribed,
+    }
+
+
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def submit_iq_assessment(request):
     data = request.data if hasattr(request, "data") else {}
     email = (data.get("email") or "").strip().lower()
-    user = None
-    if email:
+    user = get_authenticated_user(request)
+    if user is not None:
+        email = ((user.email or email) or "").strip().lower()
+    elif email:
         user, err = _get_or_create_email_user(email)
         if err:
             return Response({"detail": err}, status=status.HTTP_400_BAD_REQUEST)
@@ -142,9 +192,23 @@ def submit_iq_assessment(request):
 def submit_module_assessment(request, module_name: str):
     data = request.data if hasattr(request, "data") else {}
     email = (data.get("email") or "").strip().lower()
-    user, err = _get_or_create_email_user(email)
-    if err:
-        return Response({"detail": err}, status=status.HTTP_400_BAD_REQUEST)
+    session_user = get_authenticated_user(request)
+    if session_user is not None:
+        user = session_user
+        email = ((session_user.email or email) or "").strip().lower()
+        profile, _ = UserProfile.objects.get_or_create(
+            user=user, defaults={"email": email, "name": (email or "").split("@")[0]}
+        )
+        if email and (profile.email or "").lower() != email:
+            profile.email = email
+            profile.save(update_fields=["email"])
+    else:
+        user, err = _get_or_create_email_user(email)
+        if err:
+            return Response({"detail": err}, status=status.HTTP_400_BAD_REQUEST)
+        profile, _ = UserProfile.objects.get_or_create(
+            user=user, defaults={"email": email, "name": email.split("@")[0]}
+        )
 
     answers = data.get("answers") or {}
     response_times = data.get("response_times") or {}
@@ -167,9 +231,6 @@ def submit_module_assessment(request, module_name: str):
     archetype_payload = {}
     report_model = MODULE_REPORT_MODELS.get(module_id.upper())
     if report_model is not None:
-        profile, _ = UserProfile.objects.get_or_create(
-            user=user, defaults={"email": email, "name": email.split("@")[0]}
-        )
         try:
             report_payload = generate_module_report(
                 module_id.upper(), module_title, questions, clean_answers, clean_times, result
@@ -196,6 +257,10 @@ def submit_module_assessment(request, module_name: str):
             report_payload["archetype"] = archetype_payload.get("archetype")
             report_payload["historical_figure"] = archetype_payload.get("historical_figure")
             report_payload["media_urls"] = archetype_payload.get("media_urls") or {}
+        try:
+            report_payload["short_description"] = generate_short_description(module_title, result, report_payload)
+        except Exception:
+            report_payload["short_description"] = ""
         field_names = {field.name for field in report_model._meta.concrete_fields}
         domain_kwargs = {}
         for domain, domain_data in (result.get("domains") or {}).items():
@@ -220,6 +285,10 @@ def submit_module_assessment(request, module_name: str):
             completed_at=completed_at,
             **domain_kwargs,
         )
+        figure_image_url = _highest_scoring_figure_image(profile)
+        if figure_image_url and profile.avatar != figure_image_url:
+            profile.avatar = figure_image_url
+            profile.save(update_fields=["avatar"])
 
     return Response({
         "success": True,
@@ -236,9 +305,9 @@ def submit_module_assessment(request, module_name: str):
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def module_report_history(request, module_name: str):
-    email = (request.query_params.get("email") or "").strip().lower()
-    if not email:
-        return Response({"detail": "email is required."}, status=status.HTTP_400_BAD_REQUEST)
+    user = get_authenticated_user(request)
+    if user is None:
+        return Response({"detail": "Authentication required."}, status=status.HTTP_401_UNAUTHORIZED)
     code = (module_name or "").strip().upper()
     model = MODULE_REPORT_MODELS.get(code)
     if model is None:
@@ -264,7 +333,7 @@ def module_report_history(request, module_name: str):
         if field.name not in base_fields and isinstance(field, models.FloatField)
     ]
     records = list(
-        model.objects.filter(user_profile__email__iexact=email)
+        model.objects.filter(user_profile__user=user)
         .order_by("-completed_at", "-created_at")[:20]
     )
     records.reverse()
@@ -317,13 +386,14 @@ def _clean_username(value: object) -> tuple[str | None, str | None]:
 @api_view(["GET", "POST"])
 @permission_classes([AllowAny])
 def profile_view(request):
-    email = (request.query_params.get("email") or (request.data.get("email") if hasattr(request, "data") else "") or "").strip().lower()
-    if not email or "@" not in email:
-        return Response({"detail": "A valid email is required."}, status=status.HTTP_400_BAD_REQUEST)
-    user, err = _get_or_create_email_user(email)
-    if err:
-        return Response({"detail": err}, status=status.HTTP_400_BAD_REQUEST)
-    profile = user.profile
+    user = get_authenticated_user(request)
+    if user is None:
+        return Response({"detail": "Authentication required."}, status=status.HTTP_401_UNAUTHORIZED)
+
+    profile, _ = UserProfile.objects.get_or_create(
+        user=user,
+        defaults={"email": (user.email or "").lower(), "name": (user.email or "").split("@")[0]},
+    )
     if request.method == "POST":
         data = request.data
         if "username" in data:
@@ -341,20 +411,68 @@ def profile_view(request):
         for field in ("name", "mobile", "avatar"):
             if field in data:
                 setattr(profile, field, str(data.get(field) or ""))
-        if "subscribed" in data:
-            profile.subscribed = bool(data.get("subscribed"))
-        profile.email = email
+        # subscription status is server-controlled
+        if not profile.email:
+            profile.email = (user.email or "").lower()
         profile.save()
-    return Response(
-        {
-            "username": profile.username,
-            "name": profile.name,
-            "email": profile.email or user.email,
-            "mobile": profile.mobile,
-            "avatar": profile.avatar,
-            "subscribed": profile.subscribed,
-        }
+    return Response(_profile_payload(profile))
+
+
+def _completed_reports(user) -> list[dict]:
+    items = []
+    for code, model in MODULE_REPORT_MODELS.items():
+        record = (
+            model.objects.filter(user_profile__user=user)
+            .order_by("-completed_at", "-created_at")
+            .first()
+        )
+        if record is None:
+            continue
+        report = record.report or {}
+        top_dimension = None
+        dimensions = report.get("dimensions")
+        if isinstance(dimensions, list):
+            ranked = [
+                (float(dim.get("score") or 0), dim.get("label"))
+                for dim in dimensions
+                if isinstance(dim, dict) and dim.get("label")
+            ]
+            if ranked:
+                top_dimension = max(ranked, key=lambda item: item[0])[1]
+        items.append(
+            {
+                "module_id": code,
+                "module_name": report.get("module_name") or code,
+                "overall_score": record.overall_score,
+                "completed_at": record.completed_at,
+                "report_id": record.id,
+                "top_dimension": top_dimension,
+                "short_description": report.get("short_description") or record.summary or report.get("summary") or "",
+            }
+        )
+    items.sort(
+        key=lambda item: item["completed_at"].timestamp() if item["completed_at"] else 0.0,
+        reverse=True,
     )
+    return items
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def me_view(request):
+    user = get_authenticated_user(request)
+    if user is None:
+        return Response({"detail": "Authentication required."}, status=status.HTTP_401_UNAUTHORIZED)
+    profile, _ = UserProfile.objects.get_or_create(
+        user=user,
+        defaults={"email": (user.email or "").lower(), "name": (user.email or "").split("@")[0]},
+    )
+    if not profile.email:
+        profile.email = (user.email or "").lower()
+        profile.save(update_fields=["email"])
+    payload = _profile_payload(profile)
+    payload["completed"] = _completed_reports(user)
+    return Response(payload)
 
 
 @api_view(["GET"])
@@ -386,6 +504,7 @@ def public_profile(request, username: str):
                 "completed_at": record.completed_at,
                 "report_id": record.id,
                 "summary": record.summary or report.get("summary") or "",
+                "short_description": report.get("short_description") or record.summary or report.get("summary") or "",
             }
         )
 

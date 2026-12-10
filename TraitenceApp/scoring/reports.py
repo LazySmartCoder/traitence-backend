@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import zlib
 from pathlib import Path
 from typing import Any
@@ -670,14 +671,14 @@ def _build_prompt(
     return "\n".join(lines)
 
 
-def _call_ollama(prompt: str, model: str, timeout: int) -> str:
+def _call_ollama(prompt: str, model: str, timeout: int, num_predict: int = 900) -> str:
     payload = json.dumps(
         {
             "model": model,
             "prompt": prompt,
             "stream": False,
             "format": "json",
-            "options": {"temperature": 0.35, "num_predict": 900},
+            "options": {"temperature": 0.35, "num_predict": num_predict},
         }
     ).encode("utf-8")
     req = request.Request(
@@ -789,6 +790,125 @@ def _generate_with_ollama(prompt: str) -> tuple[dict[str, Any] | None, str]:
         if parsed:
             return parsed, model
     return None, ""
+
+
+def _generate_short_with_ollama(prompt: str) -> dict[str, Any] | None:
+    for model, timeout in ((_primary_model(), 60), (_fallback_model(), 45)):
+        text = _call_ollama(prompt, model, timeout, num_predict=360)
+        parsed = _parse_json_object(text)
+        if parsed:
+            return parsed
+    return None
+
+
+def _short_description_lines(module_name: str, result: dict[str, Any], report: dict[str, Any]) -> list[str]:
+    dimensions = [item for item in (report.get("dimensions") or []) if isinstance(item, dict)]
+    dimensions.sort(key=lambda item: float(item.get("score") or 0), reverse=True)
+    overall = round(float(((result.get("overall") or {}).get("score") or 0)), 1)
+    name = module_name or report.get("module_name") or "this assessment"
+    lines = [f"{name}: overall {overall}/100 based on the answers you gave."]
+    if dimensions:
+        top = dimensions[0]
+        lines.append(f"Strongest theme: {top.get('label') or top.get('domain')} at {round(float(top.get('score') or 0), 1)}/100.")
+        if len(dimensions) > 1:
+            bottom = dimensions[-1]
+            lines.append(f"Quietest theme: {bottom.get('label') or bottom.get('domain')} at {round(float(bottom.get('score') or 0), 1)}/100.")
+        else:
+            lines.append("The report maps the dimension scores from the answers you submitted.")
+    else:
+        lines.append("The report maps the dimension scores from the answers you submitted.")
+        lines.append("Compare this snapshot with later attempts to see how your pattern shifts.")
+    insights = [item for item in (report.get("insights") or []) if isinstance(item, dict)]
+    lead = insights[0].get("title") or insights[0].get("label") if insights else None
+    lines.append(f"Cross-cutting pattern: {lead}." if lead else "Use this as a conversation starter, not a fixed conclusion.")
+    lines.append("A reflective snapshot of self-reported answers, not a diagnosis or fixed label.")
+    unique: list[str] = []
+    for line in lines:
+        if line and line not in unique:
+            unique.append(line)
+    return unique[:5]
+
+
+def _normalize_short_description(text: str, fallback: list[str]) -> str:
+    lines: list[str] = []
+    for raw in str(text or "").splitlines():
+        line = re.sub(r"^\s*(?:[-*\u2022]|\d+[.)])\s*", "", raw).strip().strip("\"'")
+        if line:
+            lines.append(line)
+    lines = lines[:5]
+    for line in fallback:
+        if len(lines) >= 5:
+            break
+        if line and line not in lines:
+            lines.append(line)
+    return "\n".join(lines[:5])
+
+
+def _raw_answer_digest(result: dict[str, Any], limit: int = 45) -> str:
+    rows: list[str] = []
+    for item in (result.get("per_question") or [])[:limit]:
+        if not isinstance(item, dict):
+            continue
+        question = str(item.get("question") or "").strip()
+        answer = item.get("user_answer")
+        if not question or answer in (None, ""):
+            continue
+        rows.append(f"- {question[:160]} -> {str(answer)[:120]}")
+    return "\n".join(rows)
+
+
+def generate_short_description(module_name: str, result: dict[str, Any], report: dict[str, Any]) -> str:
+    fallback = _short_description_lines(module_name, result, report)
+    dimensions = [item for item in (report.get("dimensions") or []) if isinstance(item, dict)]
+    dimension_text = "\n".join(
+        f"- {item.get('label') or item.get('domain')}: {round(float(item.get('score') or 0), 1)}/100 ({'strong' if float(item.get('score') or 0) >= 70 else ('quiet' if float(item.get('score') or 0) < 45 else 'balanced')})"
+        for item in dimensions
+    )
+    insights_text = "\n".join(
+        f"- {item.get('title') or item.get('label')}: {item.get('insight') or item.get('interpretation') or ''}"
+        for item in (report.get("insights") or [])
+        if isinstance(item, dict)
+    )
+    answers_text = _raw_answer_digest(result)
+    code = report.get("module") or ""
+    prompt = "\n".join(
+        [
+            "You write short, public-safe profile summaries for Traitence assessment reports.",
+            "Use the full report below: overall scores, dimension scores, insight summaries and the raw answers.",
+            "Hard rules:",
+            "- Write exactly five short lines, each a complete sentence under 20 words.",
+            "- Be specific to this person's score pattern and answer themes, not generic filler.",
+            "- Describe dimensions marked strong as strengths and dimensions marked quiet as growing edges; never call a quiet dimension a strength.",
+            "- Reflect the mix: when there is at least one strong and one quiet dimension, name both.",
+            "- This is published on a public profile, so keep it respectful and non-sensitive; do not quote raw answers verbatim.",
+            "- Do not diagnose, do not claim clinical conditions, do not claim IQ/percentiles/rankings, do not assign a fixed personality type.",
+            "- Do not use markdown bullets or numbering.",
+            'Return ONLY JSON with a list of exactly five strings: {"lines": ["line 1", "line 2", "line 3", "line 4", "line 5"]}',
+            "",
+            f"Assessment: {module_name} ({code})",
+            f"Overall score: {round(float(((result.get('overall') or {}).get('score') or 0)), 1)}/100",
+            "",
+            "Dimension scores (strong >= 70, quiet < 45, balanced in between):",
+            dimension_text or "- none",
+            "",
+            "Report summary:",
+            str(report.get("summary") or "")[:1200],
+            "",
+            "Key insights:",
+            insights_text[:1200] or "- none",
+            "",
+            "Raw answers (question -> selected option):",
+            answers_text or "- none",
+        ]
+    )
+    parsed = _generate_short_with_ollama(prompt)
+    data = parsed or {}
+    lines = data.get("lines")
+    if isinstance(lines, list):
+        text = "\n".join(str(item) for item in lines if str(item or "").strip())
+    else:
+        text = str(data.get("short_description") or "")
+    return _normalize_short_description(text, fallback)
 
 
 def generate_module_report(
