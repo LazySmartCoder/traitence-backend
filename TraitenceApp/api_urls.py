@@ -1,6 +1,7 @@
 ﻿from django.urls import path
 
 from .auth_views import logout, request_otp, verify_otp
+from .views_chat import chat_send, chat_send_stream, chat_session_detail, chat_sessions
 from .views_payments import (
     create_order,
     create_subscription,
@@ -35,5 +36,9 @@ urlpatterns = [
     path("assessments/reports/<str:module_name>/history/", module_report_history, name="module-report-history"),
     path("profile/", profile_view, name="profile"),
     path("u/<str:username>/", public_profile, name="public-profile"),
+    path("chat/sessions/", chat_sessions, name="chat-sessions"),
+    path("chat/sessions/<int:session_id>/", chat_session_detail, name="chat-session-detail"),
+    path("chat/sessions/<int:session_id>/messages/", chat_send, name="chat-send"),
+    path("chat/sessions/<int:session_id>/messages/stream/", chat_send_stream, name="chat-send-stream"),
     path("<str:module_name>", module_questions, name="module-questions"),
 ]

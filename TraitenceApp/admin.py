@@ -7,6 +7,8 @@ from .models import (
     CLOReport,
     CQReport,
     CSEReport,
+    ChatMessage,
+    ChatSession,
     DMAReport,
     DPTReport,
     DSCReport,
@@ -29,6 +31,39 @@ class UserProfileAdmin(admin.ModelAdmin):
     list_display = ("id", "user", "username", "name", "email", "mobile", "subscribed", "updated_at")
     list_filter = ("subscribed",)
     search_fields = ("username", "user__username", "name", "email", "mobile")
+
+
+class ChatMessageInline(admin.TabularInline):
+    model = ChatMessage
+    extra = 0
+    fields = ("role", "content", "created_at")
+    readonly_fields = ("created_at",)
+    ordering = ("created_at",)
+
+
+@admin.register(ChatSession)
+class ChatSessionAdmin(admin.ModelAdmin):
+    list_display = ("id", "user", "title", "message_count", "created_at", "updated_at")
+    list_filter = ("created_at", "updated_at")
+    search_fields = ("title", "user__username", "user__email")
+    readonly_fields = ("created_at", "updated_at")
+    inlines = (ChatMessageInline,)
+
+    @admin.display(description="Messages")
+    def message_count(self, obj):
+        return obj.messages.count()
+
+
+@admin.register(ChatMessage)
+class ChatMessageAdmin(admin.ModelAdmin):
+    list_display = ("id", "session", "role", "short_content", "created_at")
+    list_filter = ("role", "created_at")
+    search_fields = ("content", "session__title", "session__user__username", "session__user__email")
+    readonly_fields = ("created_at",)
+
+    @admin.display(description="Content")
+    def short_content(self, obj):
+        return obj.content[:60]
 
 
 class ModuleReportAdmin(admin.ModelAdmin):

@@ -421,35 +421,30 @@ def profile_view(request):
 def _completed_reports(user) -> list[dict]:
     items = []
     for code, model in MODULE_REPORT_MODELS.items():
-        record = (
-            model.objects.filter(user_profile__user=user)
-            .order_by("-completed_at", "-created_at")
-            .first()
-        )
-        if record is None:
-            continue
-        report = record.report or {}
-        top_dimension = None
-        dimensions = report.get("dimensions")
-        if isinstance(dimensions, list):
-            ranked = [
-                (float(dim.get("score") or 0), dim.get("label"))
-                for dim in dimensions
-                if isinstance(dim, dict) and dim.get("label")
-            ]
-            if ranked:
-                top_dimension = max(ranked, key=lambda item: item[0])[1]
-        items.append(
-            {
-                "module_id": code,
-                "module_name": report.get("module_name") or code,
-                "overall_score": record.overall_score,
-                "completed_at": record.completed_at,
-                "report_id": record.id,
-                "top_dimension": top_dimension,
-                "short_description": report.get("short_description") or record.summary or report.get("summary") or "",
-            }
-        )
+        records = model.objects.filter(user_profile__user=user).order_by("-completed_at", "-created_at")
+        for record in records:
+            report = record.report or {}
+            top_dimension = None
+            dimensions = report.get("dimensions")
+            if isinstance(dimensions, list):
+                ranked = [
+                    (float(dim.get("score") or 0), dim.get("label"))
+                    for dim in dimensions
+                    if isinstance(dim, dict) and dim.get("label")
+                ]
+                if ranked:
+                    top_dimension = max(ranked, key=lambda item: item[0])[1]
+            items.append(
+                {
+                    "module_id": code,
+                    "module_name": report.get("module_name") or code,
+                    "overall_score": record.overall_score,
+                    "completed_at": record.completed_at,
+                    "report_id": record.id,
+                    "top_dimension": top_dimension,
+                    "short_description": report.get("short_description") or record.summary or report.get("summary") or "",
+                }
+            )
     items.sort(
         key=lambda item: item["completed_at"].timestamp() if item["completed_at"] else 0.0,
         reverse=True,
