@@ -214,10 +214,23 @@ def chat_send(request, session_id: int):
 
     try:
         reply = _ollama_reply(messages)
-    except Exception:
-        logger.exception("TraitenceAI (Ollama) request failed")
+    except requests.HTTPError as exc:
+        status_code = exc.response.status_code if exc.response is not None else None
+        if status_code == 429:
+            logger.warning("TraitenceAI rate limited (429)")
+            return Response(
+                {"detail": "TraitenceAI is busy right now (rate limit reached). Please wait a moment and try again."},
+                status=status.HTTP_429_TOO_MANY_REQUESTS,
+            )
+        logger.exception("TraitenceAI request failed")
         return Response(
-            {"detail": "TraitenceAI is unavailable right now. Make sure Ollama is running and try again."},
+            {"detail": "TraitenceAI is unavailable right now. Please try again."},
+            status=status.HTTP_502_BAD_GATEWAY,
+        )
+    except Exception:
+        logger.exception("TraitenceAI request failed")
+        return Response(
+            {"detail": "TraitenceAI is unavailable right now. Please try again."},
             status=status.HTTP_502_BAD_GATEWAY,
         )
 
@@ -249,6 +262,21 @@ def _stream_reply(messages: list[dict], session_id: int, user_id: int, content: 
             if chunk:
                 reply_parts.append(chunk)
                 yield json.dumps({"type": "chunk", "content": chunk}, ensure_ascii=False) + "\n"
+    except requests.HTTPError as exc:
+        status_code = exc.response.status_code if exc.response is not None else None
+        if status_code == 429:
+            logger.warning("TraitenceAI stream rate limited (429)")
+            yield json.dumps(
+                {"type": "error", "detail": "TraitenceAI is busy right now (rate limit reached). Please wait a moment and try again."},
+                ensure_ascii=False,
+            ) + "\n"
+            return
+        logger.exception("TraitenceAI stream failed")
+        yield json.dumps(
+            {"type": "error", "detail": "TraitenceAI is unavailable right now. Please try again."},
+            ensure_ascii=False,
+        ) + "\n"
+        return
     except Exception:
         logger.exception("TraitenceAI stream failed")
         yield json.dumps(
