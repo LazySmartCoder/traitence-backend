@@ -1,6 +1,6 @@
 [
   {
-    "question": "I clarify which decisions a person can make independently when delegating.",
+    "question": "When you delegate a task to a teammate, you make sure they know what they can decide on their own. I clarify which decisions a person can make independently when delegating.",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -25,7 +25,7 @@
     ]
   },
   {
-    "question": "I prepare alternative arrangements for foreseeable disruptions.",
+    "question": "You're leading a project and hear that a key supplier might miss a deadline. I prepare alternative arrangements for foreseeable disruptions.",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -50,7 +50,7 @@
     ]
   },
   {
-    "question": "I can separate a legitimate concern from the tone in which it was expressed.",
+    "question": "A teammate's approach to a task is different from yours but could work. I allow people to use different valid methods to complete a task.",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -75,7 +75,7 @@
     ]
   },
   {
-    "question": "I can describe what success would look like before work begins.",
+    "question": "A project misses its target and people look to you for an explanation. I explain the reasons for an outcome without shifting blame.",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -100,7 +100,7 @@
     ]
   },
   {
-    "question": "I expect people to improve without clarifying what improved performance would look like.",
+    "question": "During a planning meeting, you notice a quiet member hasn't spoken. I invite quieter group members to share their views.",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -125,7 +125,7 @@
     ]
   },
   {
-    "question": "I make it clear when a decision is open for input and when it has been made.",
+    "question": "Two teammates disagree about the direction of a project in a meeting. I address disagreements by focusing the group on the shared objective.",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -150,7 +150,7 @@
     ]
   },
   {
-    "question": "I prefer withholding relevant information from my team to protect my reputation.",
+    "question": "Your team needs to make a decision but doesn't have all the information yet. I can make a workable decision when information is incomplete.",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -175,7 +175,7 @@
     ]
   },
   {
-    "question": "I distinguish a decision that needs consultation from one requiring immediate action.",
+    "question": "When presenting a plan to your team, you give the big picture but skip the details. I explain the reasoning behind a decision as well as the decision itself.",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -200,7 +200,7 @@
     ]
   },
   {
-    "question": "I create manageable opportunities for someone to practise a new responsibility.",
+    "question": "When someone on your team is struggling, you expect them to handle it alone. I show little interest in the obstacles affecting the people I work with.",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -225,7 +225,7 @@
     ]
   },
   {
-    "question": "I communicate uncertainty honestly when announcing a decision based on incomplete information.",
+    "question": "A friend asks for your honest opinion on an idea they're excited about. I avoid giving honest feedback when it may disappoint someone.",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -250,7 +250,7 @@
     ]
   },
   {
-    "question": "I consider the accounts of all affected people before drawing a conclusion.",
+    "question": "When giving someone a responsibility, you keep checking in on every small step. I monitor delegated work so closely that others have little room to act.",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -275,7 +275,7 @@
     ]
   },
   {
-    "question": "I consider whether a team goal could encourage undesirable shortcuts.",
+    "question": "When unexpected bad news hits a project, the team looks to you. I remain steady when others around me are unsettled.",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -300,7 +300,7 @@
     ]
   },
   {
-    "question": "I assign responsibility without providing the information needed to carry it out.",
+    "question": "When two team members have a conflict, you pick a side quickly. I take one side in a disagreement before understanding both perspectives.",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -325,7 +325,7 @@
     ]
   },
   {
-    "question": "I interpret requests to change an inefficient process as resistance to my authority.",
+    "question": "After a team failure, you focus on protecting your own reputation. I focus on protecting my image when a team effort goes badly.",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -350,7 +350,7 @@
     ]
   },
   {
-    "question": "I change priorities without communicating why they changed.",
+    "question": "When setting goals for a group, you make sure everyone knows what success looks like. I define what a successful outcome would look like before work begins.",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -375,7 +375,7 @@
     ]
   },
   {
-    "question": "I allow the most confident speaker to determine a discussion's direction regardless of their evidence.",
+    "question": "You notice a teammate is taking on too much and seems stressed. I notice when a colleague's workload is becoming unsustainable.",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -400,7 +400,7 @@
     ]
   },
   {
-    "question": "I continue defending a procedure when credible evidence shows it is ineffective.",
+    "question": "You make a decision that turns out to be wrong. I acknowledge when a decision I made was wrong.",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -425,7 +425,7 @@
     ]
   },
   {
-    "question": "I postpone a necessary choice mainly to avoid being associated with its consequences.",
+    "question": "When your team achieves something, you make sure the right people are credited. I give specific credit to people for their contributions.",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -450,7 +450,7 @@
     ]
   },
   {
-    "question": "I avoid addressing recurring team disagreements until they interfere with a deadline.",
+    "question": "When starting a new project, you jump in without clarifying who does what. I begin work before confirming who is responsible for each part.",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -475,7 +475,7 @@
     ]
   },
   {
-    "question": "I match responsibilities to people's current abilities and opportunities to learn.",
+    "question": "When circumstances change mid-project, you stick to the original plan no matter what. I continue with a plan after clear evidence shows it is no longer working.",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -500,7 +500,7 @@
     ]
   },
   {
-    "question": "I apply standards to myself that I expect others to follow.",
+    "question": "After a meeting, people leave unsure about what was decided. I leave people uncertain about what is expected of them.",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -525,7 +525,7 @@
     ]
   },
   {
-    "question": "I try to communicate important changes through channels everyone involved can access.",
+    "question": "You'd rather do a task yourself than trust someone else to handle it. I prefer to handle important tasks myself rather than rely on others.",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -550,7 +550,7 @@
     ]
   },
   {
-    "question": "I distinguish a team's essential priorities from desirable extras.",
+    "question": "You commit your team to a deadline before checking if it's realistic. I make commitments for others without checking whether they are realistic.",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -575,7 +575,7 @@
     ]
   },
   {
-    "question": "I focus on correcting errors without recognizing what a learner is doing effectively.",
+    "question": "When a teammate makes a mistake, you point it out harshly in front of others. I respond to mistakes with blame rather than problem-solving.",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -600,7 +600,7 @@
     ]
   },
   {
-    "question": "I use feedback from the people doing the work to improve the process.",
+    "question": "When plans change, you help the team understand what the change means for them. I help others adjust when plans change.",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -625,7 +625,7 @@
     ]
   },
   {
-    "question": "I excuse an unfair practice when it produces favourable results for my group.",
+    "question": "In a team discussion, you make sure people feel safe to voice concerns. I create situations where people feel comfortable raising concerns.",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -650,7 +650,7 @@
     ]
   },
   {
-    "question": "I give feedback that identifies a specific behaviour and a possible improvement.",
+    "question": "When explaining a task, you check that people actually understood, not just nodded. I make sure instructions are understood before expecting action.",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -675,7 +675,7 @@
     ]
   },
   {
-    "question": "I actively seek input from people who have not yet contributed to a discussion.",
+    "question": "When delegating, you match tasks to people's strengths and development needs. I match tasks to people's strengths and development needs.",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -700,7 +700,7 @@
     ]
   },
   {
-    "question": "I encourage people in a disagreement to identify the issue rather than attack each other.",
+    "question": "When there's conflict in the team, you avoid dealing with it. I avoid addressing issues that could cause tension.",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -725,7 +725,7 @@
     ]
   },
   {
-    "question": "I can explain a shared goal in a way that connects individual tasks to its purpose.",
+    "question": "You treat different team members by different standards depending on how close you are to them. I apply different standards to people based on personal preference.",
     "number": 30,
     "type": "mcq",
     "options": [
@@ -750,7 +750,7 @@
     ]
   },
   {
-    "question": "I can explain the reasons for a difficult team decision to those affected.",
+    "question": "When under pressure, you make sure your team has what they need to do their work. I make sure people have the resources they need to do their work.",
     "number": 31,
     "type": "mcq",
     "options": [
@@ -775,7 +775,7 @@
     ]
   },
   {
-    "question": "I can agree on a review point without monitoring every small action.",
+    "question": "When someone gives you feedback, you listen and consider it. I consider feedback even when it challenges my preferred approach.",
     "number": 32,
     "type": "mcq",
     "options": [
@@ -800,7 +800,7 @@
     ]
   },
   {
-    "question": "I assign tasks without explaining the outcome they are intended to support.",
+    "question": "After a project, you reflect on what went well and what could improve. I review outcomes to learn what should be done differently next time.",
     "number": 33,
     "type": "mcq",
     "options": [
@@ -825,7 +825,7 @@
     ]
   },
   {
-    "question": "I treat criticism of a team procedure as disloyalty to the leader.",
+    "question": "You set priorities for your team but don't explain why they matter. I set priorities so people know where to focus their effort.",
     "number": 34,
     "type": "mcq",
     "options": [
@@ -850,7 +850,7 @@
     ]
   },
   {
-    "question": "I can revise a team plan while preserving its essential purpose.",
+    "question": "When the team is under stress, your mood makes things worse. I remain calm in situations that put pressure on others.",
     "number": 35,
     "type": "mcq",
     "options": [
@@ -875,7 +875,7 @@
     ]
   },
   {
-    "question": "I ask a person what support would help them develop a skill.",
+    "question": "You share information openly so the team can make good decisions. I communicate important information in a timely way.",
     "number": 36,
     "type": "mcq",
     "options": [
@@ -900,7 +900,7 @@
     ]
   },
   {
-    "question": "I avoid acknowledging my role when a decision I supported produces a poor outcome.",
+    "question": "You push for quick results even if it means cutting corners on ethics. I encourage shortcuts that compromise agreed standards.",
     "number": 37,
     "type": "mcq",
     "options": [
@@ -925,7 +925,7 @@
     ]
   },
   {
-    "question": "I take back a task at the first sign that someone is using a different reasonable approach.",
+    "question": "In discussions, you listen carefully before responding. I listen carefully before responding to others' concerns.",
     "number": 38,
     "type": "mcq",
     "options": [
@@ -950,7 +950,7 @@
     ]
   },
   {
-    "question": "I make it possible for people to raise concerns without retaliation.",
+    "question": "When someone does good work, you don't mention it. I recognize effort as well as results.",
     "number": 39,
     "type": "mcq",
     "options": [
@@ -975,7 +975,7 @@
     ]
   },
   {
-    "question": "I interpret a team member's quietness as lack of useful ideas.",
+    "question": "You make decisions that consider long-term consequences, not just quick wins. I make decisions that consider long-term consequences as well as immediate results.",
     "number": 40,
     "type": "mcq",
     "options": [

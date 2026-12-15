@@ -1,6 +1,6 @@
 [
   {
-    "question": "Over the past four weeks, how often did you repeat an unsuccessful creative approach without changing anything?",
+    "question": "When a familiar recipe is missing a key ingredient, you come up with a workable substitute on the spot. I produce workable ideas when familiar options are limited.",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "question": "I prefer copying an existing approach rather than exploring my own when both are feasible.",
+    "question": "When choosing a gift for someone, you tend to pick the same type of thing you always do. I rely on familiar approaches even when they no longer fit the situation.",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you develop a rough idea into a more detailed concept?",
+    "question": "During a brainstorm at work, you suggest an option that connects ideas from two different fields. Over the past four weeks, how often did you combine unrelated ideas to create something useful?",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -79,7 +79,7 @@
     ]
   },
   {
-    "question": "I find it difficult to abandon assumptions when exploring a new idea.",
+    "question": "After a weekend trip gives you a new perspective, you bring that insight into a project. Over the past four weeks, how often did you draw on an experience outside your usual routine for a new idea?",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -104,7 +104,7 @@
     ]
   },
   {
-    "question": "I enjoy generating options before choosing an approach.",
+    "question": "When planning a small event on a tight budget, you find a creative way to make it work. Over the past four weeks, how often did you develop an original way to handle a practical constraint?",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -129,7 +129,7 @@
     ]
   },
   {
-    "question": "I enjoy asking what would happen if a familiar rule were changed.",
+    "question": "When your first idea for a school project gets rejected, you stop trying to think of alternatives. Over the past four weeks, how often did you stop exploring alternatives after your first idea was rejected?",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -154,7 +154,7 @@
     ]
   },
   {
-    "question": "I look for connections between concepts that are usually considered separately.",
+    "question": "You scribble down rough ideas for a side business without worrying if they're perfect. I feel comfortable exploring an idea before it is fully formed.",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -179,7 +179,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you revise a creative concept after observing how it performs?",
+    "question": "In a team meeting, most people agree on a safe plan but you see a flaw. I question assumptions that others accept without examination.",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -206,7 +206,7 @@
     ]
   },
   {
-    "question": "I can switch between practical and imaginative approaches when needed.",
+    "question": "When solving a problem, I like to compare how people in other fields would approach it. I consider how a solution from a different field might apply to my problem.",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -231,7 +231,7 @@
     ]
   },
   {
-    "question": "I can think of several uses for an ordinary object.",
+    "question": "If someone challenges my usual way of doing things, I get defensive rather than curious. I become defensive when a familiar method is questioned.",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -256,7 +256,7 @@
     ]
   },
   {
-    "question": "I seek inspiration outside my usual interests.",
+    "question": "Before cooking a new dish, you imagine a few ways it could turn out. I imagine several possible outcomes before trying a new approach.",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -281,7 +281,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you leave promising ideas unexplored once you have written them down?",
+    "question": "A friend describes a problem and you immediately offer a practical suggestion they hadn't considered. Over the past four weeks, how often did you suggest a practical idea that improved a situation?",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -308,7 +308,7 @@
     ]
   },
   {
-    "question": "I struggle to suggest alternatives when an initial plan is rejected.",
+    "question": "When someone suggests an unusual approach in a meeting, you're curious to hear more. Over the past four weeks, how often did you explored an unfamiliar idea out of curiosity?",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -333,7 +333,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you abandon an idea because its first version is incomplete?",
+    "question": "When stuck on a task, you keep using the same method even though it isn't working. Over the past four weeks, how often did you kept using the same method after it stopped working?",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -360,7 +360,7 @@
     ]
   },
   {
-    "question": "I avoid exploring unconventional possibilities even when the stakes are low.",
+    "question": "You modify a template or recipe to better fit your needs instead of following it exactly. Over the past four weeks, how often did you modified an existing idea to suit a new purpose?",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -385,7 +385,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you avoid trying alternatives even when experiments are inexpensive?",
+    "question": "When a project requires something you've never done, you experiment to find a way. I am willing to experiment when the usual method is not enough.",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -412,7 +412,7 @@
     ]
   },
   {
-    "question": "I can approach a familiar problem from an unfamiliar perspective.",
+    "question": "I prefer tasks where there is one known right answer rather than open-ended problems. I prefer tasks with a single correct answer over open-ended problems.",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -437,7 +437,7 @@
     ]
   },
   {
-    "question": "I find open-ended exploration uninteresting.",
+    "question": "When brainstorming, you let yourself consider odd or playful ideas before judging them. I allow myself to consider playful or unusual possibilities.",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -462,7 +462,7 @@
     ]
   },
   {
-    "question": "I enjoy combining approaches from unrelated fields.",
+    "question": "When a plan changes suddenly, I find it hard to think of a new approach. I find it hard to generate options when plans change suddenly.",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -487,7 +487,7 @@
     ]
   },
   {
-    "question": "I notice unusual features in everyday experiences.",
+    "question": "I can take a rough idea and turn it into a concrete plan with steps. I can turn a rough idea into a workable plan.",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -512,7 +512,7 @@
     ]
   },
   {
-    "question": "I enjoy proposing ideas that differ from conventional solutions.",
+    "question": "When given feedback on a creative draft, you try a different angle instead of giving up. Over the past four weeks, how often did you revised an idea after noticing a weakness in it?",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -537,7 +537,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you add useful details to make a concept easier to communicate?",
+    "question": "You come across an article or video outside your field and think about how it applies to your work. Over the past four weeks, how often did you noticed a useful connection between topics that seemed unrelated?",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -564,7 +564,7 @@
     ]
   },
   {
-    "question": "I find it natural to brainstorm without immediately judging each suggestion.",
+    "question": "When faced with a choice, you go with the first option that comes to mind without considering others. Over the past four weeks, how often did you settled for the first option without considering alternatives?",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -589,7 +589,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you compare different prototypes before deciding which to develop?",
+    "question": "You try a new route, tool, or method just to see if it works better. Over the past four weeks, how often did you tested a new approach to see whether it would work?",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -616,7 +616,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you sketch or outline how an imagined solution could work?",
+    "question": "You daydream about how something ordinary, like a commute or a workspace, could be improved. Over the past four weeks, how often did you imagined improvements to something you use regularly?",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -643,7 +643,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you test a small variation of a familiar method?",
+    "question": "When resources are limited, like time or money, you find a clever workaround. I can find more than one way to reach the same goal.",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -670,7 +670,7 @@
     ]
   },
   {
-    "question": "I stick with a category of ideas even when it produces little progress.",
+    "question": "I tend to dismiss ideas that seem unusual at first glance. I dismiss unusual ideas before considering their potential.",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -695,7 +695,7 @@
     ]
   },
   {
-    "question": "I enjoy altering familiar formats to produce something new.",
+    "question": "I use sketches, notes, or examples to make an abstract idea clearer to others. I use examples or sketches to make an abstract idea clearer.",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -720,7 +720,7 @@
     ]
   },
   {
-    "question": "I rarely explore a topic unless it has an immediate purpose.",
+    "question": "When I hit a dead end on a problem, I feel stuck and stop looking for options. I feel stuck when an initial solution does not work.",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -745,7 +745,7 @@
     ]
   },
   {
-    "question": "I tend to settle on the first idea that comes to mind.",
+    "question": "When others suggest improvements to my idea, I build on them rather than defend the original. I build on other people's suggestions to improve an idea.",
     "number": 30,
     "type": "mcq",
     "options": [

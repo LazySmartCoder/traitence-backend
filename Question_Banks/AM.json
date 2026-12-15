@@ -1,6 +1,6 @@
 [
   {
-    "question": "Over the past four weeks, how often did you wait for enthusiasm to return before taking any manageable step on a priority?",
+    "question": "You signed up for a professional certification to improve your career prospects, but after a few draining weeks the initial excitement has faded. Over the past four weeks, how often did you wait to feel motivated again before taking any small step on that preparation?",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "question": "I lose interest in a goal once I have met its minimum requirement even if further progress matters to me.",
+    "question": "In a semester-long course, you reach the grade you need to pass comfortably while two assignments are still left. I lose interest in pushing further once I've met the minimum requirement, even if improving would still matter to me.",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "question": "I am attracted to achievements that signal accomplishment to other people.",
+    "question": "When choosing between two side projects, one would quietly build your skills while the other is more likely to be noticed by peers and seniors. I am drawn to achievements that signal accomplishment to other people.",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -77,7 +77,7 @@
     ]
   },
   {
-    "question": "I pursue several goals without knowing which one I would prioritize if they conflicted.",
+    "question": "You are juggling a job application, a fitness routine, and a personal savings target at the same time. I pursue several goals without knowing which one I would prioritize if they conflicted.",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -102,7 +102,7 @@
     ]
   },
   {
-    "question": "I find satisfaction in understanding why my performance has improved.",
+    "question": "After a presentation at work goes better than your previous ones, you take a moment to reflect on what changed. I find satisfaction in understanding why my performance improved.",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -127,7 +127,7 @@
     ]
   },
   {
-    "question": "I pursue activities because I find the process personally meaningful.",
+    "question": "You spend weekend evenings learning to cook new dishes from scratch, with no plan to post about it or turn it into a business. I pursue activities like this because the process itself feels personally meaningful.",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -152,7 +152,7 @@
     ]
   },
   {
-    "question": "I regard an unfamiliar skill as something I can develop through practice.",
+    "question": "Your team adopts a new data tool you have never used, and others seem to pick it up faster than you. I see an unfamiliar skill like this as something I can develop through practice.",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -177,7 +177,7 @@
     ]
   },
   {
-    "question": "I enjoy working toward a challenging but attainable standard.",
+    "question": "A mentor offers you a project target that is demanding but realistic if you stretch yourself. I enjoy working toward a challenging but attainable standard like that.",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -202,7 +202,7 @@
     ]
   },
   {
-    "question": "I lose interest in an activity when no one will recognize my contribution.",
+    "question": "You volunteer to organize a community clean-up, but it becomes clear the work will be anonymous and uncredited. I lose interest in an activity when no one will recognize my contribution.",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -227,7 +227,7 @@
     ]
   },
   {
-    "question": "I can identify an achievable milestone for a longer-term ambition.",
+    "question": "You have a long-term ambition to start your own consulting practice someday. I can identify an achievable milestone for a longer-term ambition like this.",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -252,7 +252,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you return to a valued activity after an interruption?",
+    "question": "You were working steadily on a personal portfolio when family obligations disrupted your routine for a week. Over the past four weeks, how often did you return to a valued activity after an interruption?",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -279,7 +279,7 @@
     ]
   },
   {
-    "question": "I am equally motivated by progress that nobody else will observe.",
+    "question": "You are improving your running pace through early-morning training, but no one else tracks or notices the change. I am equally motivated by progress that nobody else will observe.",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -304,7 +304,7 @@
     ]
   },
   {
-    "question": "I value opportunities to improve at something simply because it matters to me.",
+    "question": "You notice a weakness in your writing and find a free workshop that could help, even though it will not count toward any grade or promotion. I value opportunities to improve at something simply because it matters to me.",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -329,7 +329,7 @@
     ]
   },
   {
-    "question": "I avoid learning opportunities that could reveal an area of weakness.",
+    "question": "A colleague invites you to a practice session where participants critique each other's pitch ideas. I avoid learning opportunities that could reveal an area of weakness.",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -354,7 +354,7 @@
     ]
   },
   {
-    "question": "I seek opportunities to demonstrate improvement through my work.",
+    "question": "After months of building your design skills, a chance comes up to take on a visible client deliverable. I seek opportunities to demonstrate improvement through my work.",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -379,7 +379,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you reconnect a routine task with the goal it supports when enthusiasm declines?",
+    "question": "While studying for a competitive exam, the daily revision starts to feel repetitive and dull. Over the past four weeks, how often did you reconnect a routine task with the goal it supports when your enthusiasm declined?",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -406,7 +406,7 @@
     ]
   },
   {
-    "question": "I would pursue a personally meaningful goal even if it carried no status.",
+    "question": "You are considering a long-term project that fits your values but is unlikely to bring titles, awards, or social status. I would pursue a personally meaningful goal even if it carried no status.",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -431,7 +431,7 @@
     ]
   },
   {
-    "question": "I frequently adopt a new goal without considering how it relates to my existing priorities.",
+    "question": "After seeing a friend's new online business, you feel tempted to start something similar this week. I frequently adopt a new goal without considering how it relates to my existing priorities.",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -456,7 +456,7 @@
     ]
   },
   {
-    "question": "I welcome a challenge that could extend my current capabilities.",
+    "question": "Your manager asks who wants to lead a task that uses skills slightly beyond your current experience. I welcome a challenge that could extend my current capabilities.",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -481,7 +481,7 @@
     ]
   },
   {
-    "question": "I distinguish goals I genuinely value from goals that mainly impress others.",
+    "question": "When planning your next year, you list goals like a higher salary, a public award, and learning a craft you care about. I can distinguish goals I genuinely value from goals that mainly impress others.",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -506,7 +506,7 @@
     ]
   },
   {
-    "question": "I find it difficult to sustain interest in a goal without visible recognition.",
+    "question": "You are working on a long research assignment where feedback is infrequent and most effort goes unseen. I find it difficult to sustain interest in a goal without visible recognition.",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -531,7 +531,7 @@
     ]
   },
   {
-    "question": "Public recognition is an important reason I pursue demanding goals.",
+    "question": "You are deciding whether to apply for a demanding leadership role that comes with public visibility. Public recognition is an important reason I pursue demanding goals.",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -556,7 +556,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you abandon a meaningful commitment because it no longer feels exciting?",
+    "question": "You committed to saving a fixed amount each month for a personal goal, but the routine has started to feel boring. Over the past four weeks, how often did you abandon a meaningful commitment because it no longer felt exciting?",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -583,7 +583,7 @@
     ]
   },
   {
-    "question": "I find it rewarding to exceed a standard I previously set for myself.",
+    "question": "You set a target to complete three mock interviews before a job search and finish them ahead of schedule. I find it rewarding to exceed a standard I previously set for myself.",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -608,7 +608,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you adjust the size of a task when your motivation is temporarily low?",
+    "question": "On a low-energy day, you still have a report to work on for a personal project you care about. Over the past four weeks, how often did you adjust the size of a task when your motivation was temporarily low?",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -635,7 +635,7 @@
     ]
   },
   {
-    "question": "I prefer avoiding a meaningful challenge when there is a possibility of an imperfect result.",
+    "question": "You are offered the chance to enter a local business pitch contest, knowing your idea is still rough. I prefer avoiding a meaningful challenge when there is a possibility of an imperfect result.",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -660,7 +660,7 @@
     ]
   },
   {
-    "question": "I enjoy learning a skill even when it provides no immediate external reward.",
+    "question": "You start learning basic budgeting and spreadsheet skills for your own life planning, with no certificate or immediate payoff. I enjoy learning a skill even when it provides no immediate external reward.",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -685,7 +685,7 @@
     ]
   },
   {
-    "question": "I can explain why my most important current goal matters to me.",
+    "question": "A friend asks why your top priority this year matters more than the other things you could pursue. I can explain why my most important current goal matters to me.",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -710,7 +710,7 @@
     ]
   },
   {
-    "question": "I feel especially motivated when success is likely to be publicly acknowledged.",
+    "question": "Your department is choosing people for a high-effort project that will be presented to senior leadership. I feel especially motivated when success is likely to be publicly acknowledged.",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -735,7 +735,7 @@
     ]
   },
   {
-    "question": "I interpret another person's faster progress as a reason to stop trying.",
+    "question": "In a language class, a classmate reaches conversational fluency much faster than you despite similar effort. I interpret another person's faster progress as a reason to stop trying.",
     "number": 30,
     "type": "mcq",
     "options": [

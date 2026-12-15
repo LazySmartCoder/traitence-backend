@@ -26,6 +26,7 @@ from .models import (
     EMReport,
     EQReport,
     FAReport,
+    IQReport,
     LPReport,
     MRReport,
     PAReport,
@@ -37,7 +38,7 @@ from .models import (
 )
 from .scoring.iq import compute_iq_scores
 from .scoring.generic import compute_generic_scores
-from .scoring.explanations import generate_question_explanations
+from .scoring.explanations import generate_preference_insights, generate_question_explanations
 from .scoring.reports import generate_module_report, generate_short_description
 from .scoring.archetypes import select_archetype_and_figure
 
@@ -58,6 +59,7 @@ MODULE_REPORT_MODELS = {
     "EM": EMReport,
     "EQ": EQReport,
     "FA": FAReport,
+    "IQ": IQReport,
     "LP": LPReport,
     "MR": MRReport,
     "PA": PAReport,
@@ -115,6 +117,63 @@ def _load_bank(module: str) -> list[dict]:
     return json.loads(file_path.read_text(encoding="utf-8"))
 
 
+def _normalize_options(options: object) -> list | None:
+    if not isinstance(options, list):
+        return None
+    out = []
+    for opt in options:
+        if isinstance(opt, (str, int, float)):
+            s = str(opt).strip()
+            if s:
+                out.append(s)
+    return out
+
+
+def _apply_question_overrides(questions: list[dict], overrides: object) -> list[dict]:
+    if not isinstance(overrides, list):
+        return questions
+    by_num: dict[int, dict] = {}
+    for item in overrides:
+        if not isinstance(item, dict):
+            continue
+        num = item.get("number")
+        if isinstance(num, int):
+            by_num[num] = item
+    if not by_num:
+        return questions
+    out = []
+    for q in questions:
+        num = q.get("number")
+        ov = by_num.get(num) if isinstance(num, int) else None
+        if not ov:
+            out.append(q)
+            continue
+        nq = dict(q)
+        text = ov.get("question")
+        if isinstance(text, str) and text.strip():
+            nq["question"] = text.strip()
+        opts = _normalize_options(ov.get("options"))
+        if opts is not None and isinstance(q.get("options"), list) and len(opts) == len(q.get("options") or []):
+            nq["options"] = opts
+        ans = ov.get("answer")
+        if isinstance(ans, (str, int, float)) and str(ans).strip():
+            ans_s = str(ans).strip()
+            opts_now = nq.get("options") or []
+            if not opts_now or ans_s in opts_now:
+                nq["answer"] = ans_s
+            else:
+                match = next((o for o in opts_now if str(o).lower() == ans_s.lower()), None)
+                if match:
+                    nq["answer"] = match
+        mb = ov.get("memorize_before")
+        if isinstance(mb, dict) and isinstance(q.get("memorize_before"), dict):
+            txt = mb.get("text")
+            if isinstance(txt, (str, int, float)) and str(txt).strip():
+                nq["memorize_before"] = {**(q.get("memorize_before") or {}), "text": str(txt).strip()}
+        out.append(nq)
+    return out
+
+
 def _load_iq_bank() -> list[dict]:
     return _load_bank("IQ")
 
@@ -150,6 +209,7 @@ def _profile_payload(profile: UserProfile) -> dict:
         "mobile": profile.mobile,
         "avatar": profile.avatar,
         "subscribed": profile.subscribed,
+        "show_public_details": profile.show_public_details,
     }
 
 
@@ -159,12 +219,22 @@ def submit_iq_assessment(request):
     data = request.data if hasattr(request, "data") else {}
     email = (data.get("email") or "").strip().lower()
     user = get_authenticated_user(request)
+    profile = None
     if user is not None:
         email = ((user.email or email) or "").strip().lower()
+        profile, _ = UserProfile.objects.get_or_create(
+            user=user, defaults={"email": email, "name": (email or "").split("@")[0]}
+        )
+        if email and (profile.email or "").lower() != email:
+            profile.email = email
+            profile.save(update_fields=["email"])
     elif email:
         user, err = _get_or_create_email_user(email)
         if err:
             return Response({"detail": err}, status=status.HTTP_400_BAD_REQUEST)
+        profile, _ = UserProfile.objects.get_or_create(
+            user=user, defaults={"email": email, "name": email.split("@")[0]}
+        )
 
     answers = data.get("answers") or {}
     response_times = data.get("response_times") or {}
@@ -176,15 +246,98 @@ def submit_iq_assessment(request):
     for k, v in memory_responses.items():
         merged_answers[str(k)] = v
 
-    questions = _load_iq_bank()
+    questions = _apply_question_overrides(_load_iq_bank(), data.get("questions"))
     result = compute_iq_scores(questions, merged_answers, response_times)
-    explanations = generate_question_explanations(result.get("per_question", []))
+    try:
+        explanations = generate_question_explanations(result.get("per_question", []))
+    except Exception:
+        explanations = {}
     for item in result.get("per_question", []):
-        item["explanation"] = explanations.get(str(item.get("number")), "")
+        item["explanation"] = explanations.get(str(item.get("number")), "") or ""
 
-    module_id = str(data.get("module_id") or "IQ")
+    module_id = str(data.get("module_id") or "IQ").upper()
     module_name = str(data.get("module_name") or "Intelligence & Cognitive Ability")
-    return Response({"success": True, "module_id": module_id, "module_name": module_name, "user_email": email or None, "score_id": None, "result": result}, status=status.HTTP_201_CREATED)
+    domains = result.get("domains") or {}
+    dimensions = [
+        {"label": (value or {}).get("label") or key.replace("_", " ").title(), "score": (value or {}).get("score") or 0}
+        for key, value in domains.items()
+    ]
+    dimensions.sort(key=lambda item: float(item.get("score") or 0), reverse=True)
+    try:
+        overall_score = float((result.get("overall") or {}).get("weighted_cognitive_score") or 0)
+    except (TypeError, ValueError):
+        overall_score = 0.0
+    archetype_payload = {}
+    try:
+        archetype_payload = select_archetype_and_figure(
+            module_id, module_name, questions, merged_answers, result,
+            use_ai=False, fetch_media=False,
+        )
+    except Exception:
+        archetype_payload = {}
+    strongest = dimensions[0]["label"] if dimensions else "your cognitive profile"
+    growth = dimensions[-1]["label"] if dimensions else "your cognitive profile"
+    summary = (
+        f"Weighted cognitive score: {overall_score:.1f}/100. "
+        f"Strongest area: {strongest}. Growth area: {growth}. "
+        "This is a descriptive performance report, not a standardized IQ or percentile."
+    )
+    report_payload = {
+        "module": module_id,
+        "module_name": module_name,
+        "summary": summary,
+        "short_description": summary,
+        "dimensions": dimensions,
+        "insights": [],
+        "timing": result.get("timing") or {},
+        "parameters": [],
+        "insights_definition": [],
+        "model": "template-fallback",
+        "result": result,
+    }
+    if archetype_payload:
+        report_payload["archetype"] = archetype_payload.get("archetype")
+        report_payload["historical_figure"] = archetype_payload.get("historical_figure")
+        report_payload["media_urls"] = archetype_payload.get("media_urls") or {}
+
+    report_record = None
+    if profile is not None:
+        field_names = {field.name for field in IQReport._meta.concrete_fields}
+        domain_kwargs = {}
+        for domain, domain_data in domains.items():
+            if domain not in field_names:
+                continue
+            try:
+                domain_kwargs[domain] = float((domain_data or {}).get("score") or 0)
+            except (TypeError, ValueError):
+                continue
+        report_record = IQReport.objects.create(
+            user_profile=profile,
+            parameters=report_payload["parameters"],
+            insights=report_payload["insights"],
+            summary=summary,
+            report=report_payload,
+            timing=report_payload["timing"],
+            questions=questions,
+            answers=merged_answers,
+            archetype=archetype_payload.get("archetype") or {},
+            historical_figure=archetype_payload.get("historical_figure") or {},
+            media_urls=archetype_payload.get("media_urls") or {},
+            overall_score=overall_score,
+            completed_at=timezone.now(),
+            **domain_kwargs,
+        )
+
+    return Response({
+        "success": True,
+        "module_id": module_id,
+        "module_name": module_name,
+        "user_email": email or None,
+        "score_id": None,
+        "result": result,
+        "report_id": report_record.id if report_record else None,
+        "report": report_payload,
+    }, status=status.HTTP_201_CREATED)
 
 
 @api_view(["POST"])
@@ -215,7 +368,7 @@ def submit_module_assessment(request, module_name: str):
     if not isinstance(answers, dict) or not isinstance(response_times, dict):
         return Response({"detail": "answers and response_times must be objects."}, status=status.HTTP_400_BAD_REQUEST)
 
-    questions = _load_bank(module_name)
+    questions = _apply_question_overrides(_load_bank(module_name), data.get("questions"))
     if not questions:
         return Response({"detail": "Module not found."}, status=status.HTTP_404_NOT_FOUND)
 
@@ -225,6 +378,10 @@ def submit_module_assessment(request, module_name: str):
     module_id = str(data.get("module_id") or module_name.upper())
     module_title = str(data.get("module_name") or module_name.upper())
     completed_at = timezone.now()
+    try:
+        question_insights = generate_preference_insights(module_id.upper(), module_title, questions, clean_answers)
+    except Exception:
+        question_insights = []
 
     report_payload = None
     report_record = None
@@ -261,6 +418,7 @@ def submit_module_assessment(request, module_name: str):
             report_payload["short_description"] = generate_short_description(module_title, result, report_payload)
         except Exception:
             report_payload["short_description"] = ""
+        report_payload["question_insights"] = question_insights
         field_names = {field.name for field in report_model._meta.concrete_fields}
         domain_kwargs = {}
         for domain, domain_data in (result.get("domains") or {}).items():
@@ -277,7 +435,9 @@ def submit_module_assessment(request, module_name: str):
             summary=report_payload.get("summary") or "",
             report=report_payload,
             timing=report_payload.get("timing") or {},
-            model_used=report_payload.get("model") or "",
+            questions=questions,
+            answers=clean_answers,
+            question_insights=question_insights,
             archetype=archetype_payload.get("archetype") or {},
             historical_figure=archetype_payload.get("historical_figure") or {},
             media_urls=archetype_payload.get("media_urls") or {},
@@ -321,7 +481,6 @@ def module_report_history(request, module_name: str):
         "summary",
         "report",
         "timing",
-        "model_used",
         "overall_score",
         "completed_at",
         "created_at",
@@ -353,6 +512,57 @@ def module_report_history(request, module_name: str):
             }
         )
     return Response({"module_id": code, "history": history})
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def regenerate_report_insights(request, report_id: int):
+    user = get_authenticated_user(request)
+    if user is None:
+        return Response({"detail": "Authentication required."}, status=status.HTTP_401_UNAUTHORIZED)
+
+    request_data = request.data if hasattr(request, "data") else {}
+    requested_code = str(request_data.get("module_id") or request_data.get("module_name") or "").strip().upper()
+    candidates = (
+        [(requested_code, MODULE_REPORT_MODELS[requested_code])]
+        if requested_code in MODULE_REPORT_MODELS
+        else MODULE_REPORT_MODELS.items()
+    )
+    record = None
+    module_id = ""
+    for code, model in candidates:
+        candidate = model.objects.filter(id=report_id, user_profile__user=user).first()
+        if candidate is not None:
+            record = candidate
+            module_id = code
+            break
+    if record is None:
+        return Response({"detail": "Report not found."}, status=status.HTTP_404_NOT_FOUND)
+
+    questions = record.questions if isinstance(record.questions, list) else []
+    answers = record.answers if isinstance(record.answers, dict) else {}
+    module_title = (record.report or {}).get("module_name") or module_id
+    try:
+        insights = generate_preference_insights(module_id, str(module_title), questions, answers)
+    except Exception:
+        return Response({"detail": "Could not generate answer interpretations."}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+    record.question_insights = insights
+    report_payload = record.report if isinstance(record.report, dict) else {}
+    report_payload["question_insights"] = insights
+    record.report = report_payload
+    record.save(update_fields=["question_insights", "report"])
+
+    return Response(
+        {
+            "success": True,
+            "report_id": record.id,
+            "question_insights": insights,
+            "questions": questions,
+            "answers": answers,
+        },
+        status=status.HTTP_200_OK,
+    )
 
 
 USERNAME_RE = re.compile(r"^[a-z0-9](?:[a-z0-9_-]{1,28}[a-z0-9])$")
@@ -411,11 +621,41 @@ def profile_view(request):
         for field in ("name", "mobile", "avatar"):
             if field in data:
                 setattr(profile, field, str(data.get(field) or ""))
+        if "show_public_details" in data:
+            value = data.get("show_public_details")
+            profile.show_public_details = (
+                value if isinstance(value, bool) else str(value).strip().lower() in {"1", "true", "yes", "on"}
+            )
         # subscription status is server-controlled
         if not profile.email:
             profile.email = (user.email or "").lower()
         profile.save()
     return Response(_profile_payload(profile))
+
+
+def _mask_email(value: str) -> str:
+    value = (value or "").strip()
+    if "@" not in value:
+        return "****" if value else ""
+    local, domain = value.split("@", 1)
+    if len(local) <= 2:
+        masked_local = local[:1] + "***"
+    else:
+        masked_local = local[0] + "*" * max(3, len(local) - 2) + local[-1]
+    if "." in domain:
+        name, tld = domain.rsplit(".", 1)
+        masked_domain = (name[:1] + "***" + "." + tld) if name else ("***." + tld)
+    else:
+        masked_domain = domain[:1] + "***" if domain else "***"
+    return f"{masked_local}@{masked_domain}"
+
+
+def _mask_phone(value: str) -> str:
+    raw = (value or "").strip()
+    digits = "".join(ch for ch in raw if ch.isdigit())
+    if len(digits) <= 2:
+        return "*" * len(digits) if digits else ""
+    return "*" * (len(digits) - 2) + digits[-2:]
 
 
 def _completed_reports(user) -> list[dict]:
@@ -434,6 +674,39 @@ def _completed_reports(user) -> list[dict]:
                 ]
                 if ranked:
                     top_dimension = max(ranked, key=lambda item: item[0])[1]
+            archetype = record.archetype or report.get("archetype") or {}
+            historical = record.historical_figure or report.get("historical_figure") or {}
+            media_urls = record.media_urls or report.get("media_urls") or {}
+            archetype_media = media_urls.get("archetype") or {}
+            historical_media = media_urls.get("historical_figure") or {}
+            archetype_image_url = (
+                archetype.get("image_url")
+                or archetype_media.get("image_url")
+                or archetype.get("image_path")
+            )
+            historical_image_url = (
+                historical.get("image_url")
+                or historical_media.get("image_url")
+                or historical.get("image_path")
+            )
+            archetype_payload = None
+            if archetype:
+                archetype_payload = {
+                    "id": archetype.get("id"),
+                    "name": archetype.get("name"),
+                    "tagline": archetype.get("tagline"),
+                    "theme": archetype.get("theme"),
+                    "image_url": archetype_image_url,
+                    "image_query": archetype.get("image_query"),
+                }
+            historical_payload = None
+            if historical:
+                historical_payload = {
+                    "id": historical.get("id"),
+                    "name": historical.get("name"),
+                    "role": historical.get("role"),
+                    "image_url": historical_image_url,
+                }
             items.append(
                 {
                     "module_id": code,
@@ -443,6 +716,8 @@ def _completed_reports(user) -> list[dict]:
                     "report_id": record.id,
                     "top_dimension": top_dimension,
                     "short_description": report.get("short_description") or record.summary or report.get("summary") or "",
+                    "archetype": archetype_payload,
+                    "historical_figure": historical_payload,
                 }
             )
     items.sort(
@@ -481,38 +756,25 @@ def public_profile(request, username: str):
     if profile is None:
         return Response({"detail": "Profile not found."}, status=status.HTTP_404_NOT_FOUND)
 
-    completed = []
-    for code, model in MODULE_REPORT_MODELS.items():
-        record = (
-            model.objects.filter(user_profile=profile)
-            .order_by("-completed_at", "-created_at")
-            .first()
-        )
-        if record is None:
-            continue
-        report = record.report or {}
-        completed.append(
-            {
-                "module_id": code,
-                "module_name": report.get("module_name") or code,
-                "overall_score": record.overall_score,
-                "completed_at": record.completed_at,
-                "report_id": record.id,
-                "summary": record.summary or report.get("summary") or "",
-                "short_description": report.get("short_description") or record.summary or report.get("summary") or "",
-            }
-        )
+    completed = _completed_reports(profile.user)
 
-    completed.sort(
-        key=lambda item: item["completed_at"].timestamp() if item["completed_at"] else 0.0,
-        reverse=True,
-    )
+    real_email = profile.email or profile.user.email or ""
+    real_mobile = profile.mobile or ""
+    show_public = profile.show_public_details
+    details = {
+        "email": real_email if show_public else _mask_email(real_email),
+        "mobile": real_mobile if show_public else _mask_phone(real_mobile),
+        "is_masked": not show_public,
+    }
+    if not real_email and not real_mobile:
+        details = None
 
     return Response(
         {
             "username": profile.username,
             "name": profile.name or profile.username or "Traitence member",
             "avatar": profile.avatar,
+            "details": details,
             "completed": completed,
         }
     )

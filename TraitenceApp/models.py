@@ -14,6 +14,7 @@ class UserProfile(models.Model):
     mobile = models.CharField(max_length=20, blank=True)
     avatar = models.URLField(blank=True)
     subscribed = models.BooleanField(default=False)
+    show_public_details = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -32,7 +33,9 @@ class ModuleReport(models.Model):
     summary = models.TextField(blank=True)
     report = models.JSONField(default=dict, blank=True)
     timing = models.JSONField(default=dict, blank=True)
-    model_used = models.CharField(max_length=64, blank=True)
+    questions = models.JSONField(default=list, blank=True)
+    answers = models.JSONField(default=dict, blank=True)
+    question_insights = models.JSONField(default=list, blank=True)
     archetype = models.JSONField(default=dict, blank=True)
     historical_figure = models.JSONField(default=dict, blank=True)
     media_urls = models.JSONField(default=dict, blank=True)
@@ -349,6 +352,20 @@ class SQReport(ModuleReport):
     class Meta:
         ordering = ['-created_at']
         db_table = 'traitence_sq_reports'
+
+    def __str__(self) -> str:
+        return f'{self.user_profile_id}:{self.overall_score}'
+
+
+class IQReport(ModuleReport):
+    numerical_reasoning = models.FloatField(null=True, blank=True)
+    logical_reasoning = models.FloatField(null=True, blank=True)
+    verbal_reasoning = models.FloatField(null=True, blank=True)
+    abstract_reasoning = models.FloatField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        db_table = 'traitence_iq_reports'
 
     def __str__(self) -> str:
         return f'{self.user_profile_id}:{self.overall_score}'

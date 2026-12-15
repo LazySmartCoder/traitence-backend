@@ -1,6 +1,6 @@
 [
   {
-    "question": "I take ownership of the parts of a plan that are my responsibility.",
+    "question": "When your team is assigned a vague project, you step up to define your part. I take ownership of the parts of a plan that are my responsibility.",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -25,7 +25,7 @@
     ]
   },
   {
-    "question": "I repeatedly apply an explanation even after it stops fitting the facts.",
+    "question": "A friend explains why your approach won't work, but you keep using it anyway. I repeatedly apply an explanation even after it stops fitting the facts.",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -50,7 +50,7 @@
     ]
   },
   {
-    "question": "I can identify situations in which I tend to become defensive.",
+    "question": "When starting a new job, you pay attention to unwritten rules about how people communicate. I notice unspoken expectations in a new environment.",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -75,7 +75,7 @@
     ]
   },
   {
-    "question": "I can identify personal values that guide my decisions.",
+    "question": "You need to learn a new skill for work and you believe effort will pay off. I believe I can improve my abilities through effort.",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -100,7 +100,7 @@
     ]
   },
   {
-    "question": "I can postpone a conclusion until sufficient information becomes available.",
+    "question": "In a tense meeting, you can tell when to push a point and when to hold back. I adjust my behaviour to suit the situation I am in.",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -125,7 +125,7 @@
     ]
   },
   {
-    "question": "I compare my private difficulties with other people's visible successes.",
+    "question": "You disagree with a popular opinion in your friend group but stay quiet to fit in. I change my views mainly to fit in with the people around me.",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -150,7 +150,7 @@
     ]
   },
   {
-    "question": "I can distinguish an obstacle from a permanent limitation.",
+    "question": "When you make a decision, you can explain why you chose that path. I can explain the reasons behind the choices I make.",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -175,7 +175,7 @@
     ]
   },
   {
-    "question": "I can recognize a personal limitation without being ashamed of needing help.",
+    "question": "When evidence contradicts your belief about something, you consider it. I reconsider my position when new evidence challenges it.",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -200,7 +200,7 @@
     ]
   },
   {
-    "question": "I can describe what makes an experience personally meaningful.",
+    "question": "When someone is speaking, you focus on understanding them rather than planning your reply. I pay close attention to what others are trying to communicate.",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -225,7 +225,7 @@
     ]
   },
   {
-    "question": "I can accept that some questions may remain unanswered.",
+    "question": "After a setback, like a failed exam or missed opportunity, you believe you can bounce back. I can recover from setbacks and try again.",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -250,7 +250,7 @@
     ]
   },
   {
-    "question": "I tend to view a mixed outcome as entirely good or entirely bad.",
+    "question": "In a new social group, you quickly pick up on what's appropriate and what's not. I can read a situation well enough to know how to act appropriately.",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -275,7 +275,7 @@
     ]
   },
   {
-    "question": "I find it difficult to examine my own assumptions about myself.",
+    "question": "You go along with a group's decision even when you think it's wrong. I follow group expectations even when they conflict with my judgment.",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -300,7 +300,7 @@
     ]
   },
   {
-    "question": "I tend to let others make choices that I could reasonably make myself.",
+    "question": "You know which values matter most to you and use them to guide decisions. I know which personal values matter most to me.",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -325,7 +325,7 @@
     ]
   },
   {
-    "question": "I find it hard to tell whether I need rest or emotional support.",
+    "question": "When a problem can't be solved the way you expected, you try a different angle. I can find alternative ways to solve a problem when my first approach fails.",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -350,7 +350,7 @@
     ]
   },
   {
-    "question": "I avoid ordinary opportunities because the outcome cannot be guaranteed.",
+    "question": "When meeting someone new, you notice their body language and tone, not just words. I notice changes in people's behaviour that signal how they are feeling.",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -375,7 +375,7 @@
     ]
   },
   {
-    "question": "I notice recurring themes in the choices I make.",
+    "question": "When you fail at something, you see it as a sign you're not capable. I give up on difficult goals when progress is slow.",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -400,7 +400,7 @@
     ]
   },
   {
-    "question": "I can take feedback seriously without treating it as a verdict on my worth.",
+    "question": "When talking to different people, you adjust your tone and approach naturally. I can communicate the same message in different ways depending on the audience.",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -425,7 +425,7 @@
     ]
   },
   {
-    "question": "I dismiss unfamiliar viewpoints before examining their reasoning.",
+    "question": "You often say yes to things just to avoid disappointing people. I agree with others to avoid disappointing them, even when I disagree.",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -450,7 +450,7 @@
     ]
   },
   {
-    "question": "I can acknowledge an unhelpful habit without treating it as my whole identity.",
+    "question": "Your daily actions generally match the principles you say you believe in. My actions usually reflect the principles I say I believe in.",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -475,7 +475,7 @@
     ]
   },
   {
-    "question": "I can acknowledge an area of weakness without dismissing my strengths.",
+    "question": "When you're stuck on a problem, you're willing to try a completely different method. I am willing to try an unfamiliar method when the usual one does not work.",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -500,7 +500,7 @@
     ]
   },
   {
-    "question": "I can hold an unresolved question without immediately forcing an answer.",
+    "question": "In a conversation, you can tell when someone is uncomfortable even if they don't say it. I am aware of how my words affect other people.",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -525,7 +525,7 @@
     ]
   },
   {
-    "question": "I can proceed with a flexible plan when details are unsettled.",
+    "question": "When facing a challenge you've never encountered, you doubt you can handle it. I doubt my ability to handle unfamiliar challenges.",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -550,7 +550,7 @@
     ]
   },
   {
-    "question": "I recognize physical signs that accompany changes in my emotions.",
+    "question": "You can sense the mood of a room when you walk into it. I can tell when a situation calls for caution rather than directness.",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -575,7 +575,7 @@
     ]
   },
   {
-    "question": "I can identify an action within my control when a situation is difficult.",
+    "question": "You hide your real opinions to avoid standing out. I hide my real opinions to avoid standing out.",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -600,7 +600,7 @@
     ]
   },
   {
-    "question": "I distinguish what I know from what I am guessing.",
+    "question": "You take time to reflect on why you made a certain choice. I reflect on whether my decisions are consistent with my long-term goals.",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -625,7 +625,7 @@
     ]
   },
   {
-    "question": "I feel that I must perform well in every area to respect myself.",
+    "question": "You get stuck in one way of thinking even when it's not helping. I get stuck in one way of thinking when solving problems.",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -650,7 +650,7 @@
     ]
   },
   {
-    "question": "I can make room for uncertainty without letting it dominate my attention.",
+    "question": "You can usually tell what someone needs from a conversation without them stating it. I can usually tell what a person expects from an interaction.",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -675,7 +675,7 @@
     ]
   },
   {
-    "question": "I can distinguish what I want from what others expect of me.",
+    "question": "When learning something difficult, you believe you can get better with practice. I believe I can learn skills that do not come naturally to me.",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -700,7 +700,7 @@
     ]
   },
   {
-    "question": "I have difficulty distinguishing my own feelings from the mood of a group.",
+    "question": "You adjust how you present yourself depending on the setting, like work vs. friends. I know how to present myself appropriately in different settings.",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -725,7 +725,7 @@
     ]
   },
   {
-    "question": "I feel that my choices rarely influence outcomes even when I have options.",
+    "question": "You make choices based on what others want rather than what you think is right. I make choices based on what others want rather than what I think is right.",
     "number": 30,
     "type": "mcq",
     "options": [
@@ -750,7 +750,7 @@
     ]
   },
   {
-    "question": "I feel compelled to resolve minor uncertainties immediately.",
+    "question": "When you do something that conflicts with your values, it bothers you. I feel uneasy when my behaviour conflicts with my values.",
     "number": 31,
     "type": "mcq",
     "options": [
@@ -775,7 +775,7 @@
     ]
   },
   {
-    "question": "I can accept praise without feeling obliged to minimize it.",
+    "question": "When you receive new information, you're willing to update your view. I can shift my thinking when circumstances require a different approach.",
     "number": 32,
     "type": "mcq",
     "options": [
@@ -800,7 +800,7 @@
     ]
   },
   {
-    "question": "I give up on small changes because they will not fix everything.",
+    "question": "You're good at picking up on social cues in group situations. I pick up on social cues that other people may miss.",
     "number": 33,
     "type": "mcq",
     "options": [
@@ -825,7 +825,7 @@
     ]
   },
   {
-    "question": "I explain my reactions only in terms of other people's actions.",
+    "question": "You keep trying even when a task is frustrating and slow. I stay motivated when a task takes longer than expected.",
     "number": 34,
     "type": "mcq",
     "options": [
@@ -850,7 +850,7 @@
     ]
   },
   {
-    "question": "I can adapt an expectation when circumstances change.",
+    "question": "You know when to be formal and when to be casual in different situations. I understand when to speak directly and when to be more tactful.",
     "number": 35,
     "type": "mcq",
     "options": [
@@ -875,7 +875,7 @@
     ]
   },
   {
-    "question": "I notice my emotional reactions only after they become intense.",
+    "question": "You rely on others to tell you what to do rather than deciding for yourself. I rely on other people to define what is right for me.",
     "number": 36,
     "type": "mcq",
     "options": [
@@ -900,7 +900,7 @@
     ]
   },
   {
-    "question": "I can recognize progress even when my goal remains unfinished.",
+    "question": "You have a clear sense of what kind of person you want to be. I have a clear sense of what kind of person I want to be.",
     "number": 37,
     "type": "mcq",
     "options": [
@@ -925,7 +925,7 @@
     ]
   },
   {
-    "question": "I can notice a feeling without immediately acting on it.",
+    "question": "You can see a problem from multiple angles, not just your own. I can look at a situation from more than one perspective.",
     "number": 38,
     "type": "mcq",
     "options": [
@@ -950,7 +950,7 @@
     ]
   },
   {
-    "question": "I assume a setback means further effort will be pointless.",
+    "question": "You notice when someone says one thing but their tone suggests something else. I notice when someone?s words do not match their tone.",
     "number": 39,
     "type": "mcq",
     "options": [
@@ -975,7 +975,7 @@
     ]
   },
   {
-    "question": "I rarely consider why certain situations produce a strong reaction in me.",
+    "question": "You believe your effort makes a real difference in outcomes. I believe my effort influences the results I get.",
     "number": 40,
     "type": "mcq",
     "options": [
@@ -1000,7 +1000,7 @@
     ]
   },
   {
-    "question": "I find ambiguity difficult even when there is little at stake.",
+    "question": "You can work effectively with people who have very different styles from yours. I can work effectively with people who have very different styles from mine.",
     "number": 41,
     "type": "mcq",
     "options": [
@@ -1025,7 +1025,7 @@
     ]
   },
   {
-    "question": "I find it hard to imagine more than one explanation for an unexpected event.",
+    "question": "You find it hard to act according to your own values when others disagree. I find it difficult to act according to my values when others disagree.",
     "number": 42,
     "type": "mcq",
     "options": [
@@ -1050,7 +1050,7 @@
     ]
   },
   {
-    "question": "I can describe how my past experiences influence my current expectations.",
+    "question": "You set personal standards and try to live up to them. I set personal standards for how I want to behave.",
     "number": 43,
     "type": "mcq",
     "options": [
@@ -1075,7 +1075,7 @@
     ]
   },
   {
-    "question": "I can revise my interpretation of a situation when I learn something new.",
+    "question": "When your usual approach fails, you can come up with a new plan. I can generate new ideas when old solutions stop working.",
     "number": 44,
     "type": "mcq",
     "options": [
@@ -1100,7 +1100,7 @@
     ]
   },
   {
-    "question": "I interpret unexpected changes as inherently negative.",
+    "question": "You understand what is expected of you in different roles, like student, friend, or employee. I understand what is expected of me in different social roles.",
     "number": 45,
     "type": "mcq",
     "options": [
@@ -1125,7 +1125,7 @@
     ]
   },
   {
-    "question": "I struggle to forgive myself for minor errors after correcting them.",
+    "question": "When something is hard, you see it as a chance to grow rather than a threat. I see difficult tasks as opportunities to develop.",
     "number": 46,
     "type": "mcq",
     "options": [
@@ -1150,7 +1150,7 @@
     ]
   },
   {
-    "question": "I assume that having an emotion makes its associated thought accurate.",
+    "question": "You can handle disagreements without damaging the relationship. I can handle disagreements without damaging relationships.",
     "number": 47,
     "type": "mcq",
     "options": [
@@ -1175,7 +1175,7 @@
     ]
   },
   {
-    "question": "I look for ways to improve my circumstances rather than waiting for ideal conditions.",
+    "question": "You struggle to make decisions without getting approval from others. I struggle to make decisions without seeking approval.",
     "number": 48,
     "type": "mcq",
     "options": [
@@ -1200,7 +1200,7 @@
     ]
   },
   {
-    "question": "I regard ordinary mistakes as evidence that I am inadequate as a person.",
+    "question": "You can honestly assess your own strengths and weaknesses. I can honestly assess my own strengths and weaknesses.",
     "number": 49,
     "type": "mcq",
     "options": [
@@ -1225,7 +1225,7 @@
     ]
   },
   {
-    "question": "I can ask for assistance while remaining involved in decisions about my life.",
+    "question": "You're comfortable changing your plans when the situation calls for it. I am comfortable changing my plans when the situation calls for it.",
     "number": 50,
     "type": "mcq",
     "options": [
@@ -1250,7 +1250,7 @@
     ]
   },
   {
-    "question": "I can remain engaged with a situation while its outcome is unknown.",
+    "question": "You notice when group dynamics shift, like tension building or people disengaging. I notice when the mood in a group changes.",
     "number": 51,
     "type": "mcq",
     "options": [
@@ -1275,7 +1275,7 @@
     ]
   },
   {
-    "question": "I can recognize when a recurring concern is occupying my attention.",
+    "question": "You trust yourself to figure things out even without clear instructions. I trust myself to figure things out without step-by-step guidance.",
     "number": 52,
     "type": "mcq",
     "options": [
@@ -1300,7 +1300,7 @@
     ]
   },
   {
-    "question": "I can recognize when my view of an event has changed over time.",
+    "question": "You can be yourself in different settings without losing who you are. I can adapt to different settings without losing my sense of self.",
     "number": 53,
     "type": "mcq",
     "options": [
@@ -1325,7 +1325,7 @@
     ]
   },
   {
-    "question": "I am comfortable acknowledging that two perspectives may each contain useful information.",
+    "question": "You often do things because they're expected, not because you believe in them. I often act in ways that do not reflect what I truly believe.",
     "number": 54,
     "type": "mcq",
     "options": [
@@ -1350,7 +1350,7 @@
     ]
   },
   {
-    "question": "I can initiate a manageable step toward a personal goal.",
+    "question": "You know what motivates you and what drains you. I understand what motivates my behaviour.",
     "number": 55,
     "type": "mcq",
     "options": [
@@ -1375,7 +1375,7 @@
     ]
   },
   {
-    "question": "I can reconsider a belief without feeling that my identity is threatened.",
+    "question": "You can switch between different ways of thinking depending on the problem. I can switch between different strategies when one is not working.",
     "number": 56,
     "type": "mcq",
     "options": [
@@ -1400,7 +1400,7 @@
     ]
   },
   {
-    "question": "I recognize when a feeling is temporary rather than a settled opinion.",
+    "question": "You're sensitive to the needs and feelings of people around you. I am sensitive to the needs of the people around me.",
     "number": 57,
     "type": "mcq",
     "options": [
@@ -1425,7 +1425,7 @@
     ]
   },
   {
-    "question": "I can distinguish useful preparation from repeated reassurance seeking.",
+    "question": "When you doubt yourself, it stops you from trying new things. I avoid new challenges because I am afraid of failing.",
     "number": 58,
     "type": "mcq",
     "options": [
@@ -1450,7 +1450,7 @@
     ]
   },
   {
-    "question": "I avoid reflecting on experiences that challenge my self-image.",
+    "question": "You can navigate unfamiliar social situations without feeling lost. I can adjust quickly to unfamiliar social situations.",
     "number": 59,
     "type": "mcq",
     "options": [
@@ -1475,7 +1475,7 @@
     ]
   },
   {
-    "question": "I allow myself to learn at a pace appropriate to my circumstances.",
+    "question": "You make important life choices based on your own judgment, not just others' expectations. I make important decisions based on my own judgment rather than pressure from others.",
     "number": 60,
     "type": "mcq",
     "options": [

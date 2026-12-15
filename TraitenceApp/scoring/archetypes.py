@@ -5,19 +5,11 @@ import math
 import zlib
 from pathlib import Path
 from typing import Any
-from urllib import error, request
 
 from django.conf import settings
 
+from ..llm import chat_completion_json
 from .wiki_images import build_media_urls
-
-
-def _base_url() -> str:
-    return getattr(settings, "OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
-
-
-def _model() -> str:
-    return getattr(settings, "OLLAMA_MODEL", "gemma3:1b")
 
 
 def _load_json(path: Path) -> dict[str, Any]:
@@ -51,7 +43,26 @@ def _scores(result: dict[str, Any]) -> dict[str, float]:
             out[str(domain)] = float((data or {}).get("score") or 0)
         except (TypeError, ValueError):
             continue
+    for key in ("problem_solving", "consistency"):
+        data = result.get(key)
+        if not isinstance(data, dict):
+            continue
+        try:
+            out[key] = float(data.get("score") or 0)
+        except (TypeError, ValueError):
+            continue
+    memory = result.get("memory")
+    if isinstance(memory, dict):
+        for key in ("sequential_memory_score", "memory_retention_percent"):
+            if memory.get(key) is None:
+                continue
+            try:
+                out["memory_recall"] = float(memory.get(key) or 0)
+                break
+            except (TypeError, ValueError):
+                continue
     return out
+
 
 
 def _nearest_archetype(archetypes: list[dict[str, Any]], scores: dict[str, float]) -> dict[str, Any] | None:
@@ -130,38 +141,13 @@ def _answer_lines(questions: list[dict[str, Any]], answers: dict[str, Any], limi
 
 
 def _call_ollama(prompt: str) -> dict[str, Any] | None:
-    payload = json.dumps({
-        "model": _model(),
-        "prompt": prompt,
-        "stream": False,
-        "format": "json",
-        "options": {"temperature": 0.2, "num_predict": 500},
-    }).encode("utf-8")
-    req = request.Request(
-        f"{_base_url()}/api/generate",
-        data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
     try:
-        with request.urlopen(req, timeout=120) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-            text = (body.get("response") or "").strip()
-    except Exception:
-        return None
-    if not text:
-        return None
-    try:
-        # strip fences
-        cleaned = text.strip()
-        if cleaned.startswith("```"):
-            cleaned = cleaned.strip("`")
-            if cleaned.lower().startswith("json"):
-                cleaned = cleaned[4:]
-        s = cleaned.find("{"); e = cleaned.rfind("}")
-        if s == -1 or e == -1: return None
-        data = json.loads(cleaned[s:e+1])
-        return data if isinstance(data, dict) else None
+        return chat_completion_json(
+            [{"role": "user", "content": prompt}],
+            timeout=90,
+            max_tokens=600,
+            reasoning_effort="low",
+        )
     except Exception:
         return None
 
@@ -172,7 +158,10 @@ def select_archetype_and_figure(
     questions: list[dict[str, Any]],
     answers: dict[str, Any],
     result: dict[str, Any],
+    use_ai: bool = True,
+    fetch_media: bool = True,
 ) -> dict[str, Any]:
+
     scores = _scores(result)
     arch_data = load_module_archetypes(module_code)
     hist_data = load_module_historical(module_code)
@@ -185,7 +174,8 @@ def select_archetype_and_figure(
     chosen_fig = _pick_historical(figures, scores, chosen_arch)
 
     # Ask Ollama to pick best match using scores + raw answers; fall back to deterministic.
-    if archetypes or figures:
+    if use_ai and (archetypes or figures):
+
         arch_options = [
             {"id": a.get("id"), "name": a.get("name"), "tagline": a.get("tagline"), "description": a.get("description"), "profile": a.get("profile")}
             for a in archetypes
@@ -242,7 +232,9 @@ def select_archetype_and_figure(
             "tagline": chosen_arch.get("tagline"),
             "description": chosen_arch.get("description"),
             "image_path": chosen_arch.get("image_path"),
+            "image_query": chosen_arch.get("image_query"),
             "theme": arch_data.get("theme"),
+
             "disclaimer": arch_data.get("disclaimer"),
             "profile": chosen_arch.get("profile") or {},
         }
@@ -262,7 +254,7 @@ def select_archetype_and_figure(
             "disclaimer": hist_data.get("disclaimer"),
         }
 
-    media_urls = build_media_urls(chosen_arch, chosen_fig)
+    media_urls = build_media_urls(chosen_arch, chosen_fig) if fetch_media else {}
     if media_urls:
         if "archetype" in out:
             out["archetype"]["image_url"] = media_urls["archetype"].get("image_url")

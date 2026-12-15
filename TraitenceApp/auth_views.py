@@ -22,6 +22,7 @@ logger = logging.getLogger(__name__)
 
 OTP_TTL_SECONDS = 5 * 60
 OTP_SALT = "traitence.otp"
+EMAIL_CHANGE_SALT = "traitence.email-change"
 
 
 def _email(value: object) -> str:
@@ -55,6 +56,18 @@ def _registered(email: str) -> bool:
     if not email:
         return False
     return UserProfile.objects.filter(email__iexact=email).exists() or get_user_model().objects.filter(email__iexact=email).exists()
+
+
+def _email_in_use(email: str, exclude_user_id: int | None = None) -> bool:
+    User = get_user_model()
+    users = User.objects.filter(email__iexact=email)
+    usernames = User.objects.filter(username__iexact=email)
+    profiles = UserProfile.objects.filter(email__iexact=email)
+    if exclude_user_id is not None:
+        users = users.exclude(pk=exclude_user_id)
+        usernames = usernames.exclude(pk=exclude_user_id)
+        profiles = profiles.exclude(user_id=exclude_user_id)
+    return users.exists() or usernames.exists() or profiles.exists()
 
 
 def _code_hash(code: str) -> str:
@@ -199,3 +212,116 @@ def logout(request):
         logger.info("Logout requested for %s", user.email)
     auth_logout(request._request)
     return Response({"success": True})
+
+
+@api_view(["POST", "DELETE"])
+@permission_classes([AllowAny])
+def delete_account(request):
+    user = get_authenticated_user(request)
+    if user is None:
+        return Response({"detail": "Authentication required."}, status=status.HTTP_401_UNAUTHORIZED)
+    email = user.email
+    auth_logout(request._request)
+    user.delete()
+    logger.info("Account deleted for %s", email)
+    return Response({"success": True})
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def request_email_change(request):
+    user = get_authenticated_user(request)
+    if user is None:
+        return Response({"detail": "Authentication required."}, status=status.HTTP_401_UNAUTHORIZED)
+
+    email = _email(request.data.get("email"))
+    if not email or "@" not in email:
+        return Response({"detail": "Enter a valid email address."}, status=status.HTTP_400_BAD_REQUEST)
+    if (user.email or "").lower() == email:
+        return Response({"detail": "That is already your email address."}, status=status.HTTP_400_BAD_REQUEST)
+    if _email_in_use(email, exclude_user_id=user.pk):
+        return Response(
+            {"detail": "That email is already linked to another account."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    code = f"{secrets.randbelow(1_000_000):06d}"
+    challenge = signing.dumps(
+        {"email": email, "code_hash": _code_hash(code), "purpose": "change-email", "user_id": user.pk},
+        salt=EMAIL_CHANGE_SALT,
+    )
+    try:
+        _send_otp_email(email, code)
+    except Exception:
+        logger.exception("Could not send the email-change OTP to %s", email)
+        return Response(
+            {"detail": "We couldn't send the code right now. Please try again."},
+            status=status.HTTP_502_BAD_GATEWAY,
+        )
+
+    logger.info("Email-change OTP sent to %s", email)
+    return Response(
+        {
+            "success": True,
+            "email": email,
+            "challenge": challenge,
+            "expires_in": OTP_TTL_SECONDS,
+        }
+    )
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def verify_email_change(request):
+    user = get_authenticated_user(request)
+    if user is None:
+        return Response({"detail": "Authentication required."}, status=status.HTTP_401_UNAUTHORIZED)
+
+    email = _email(request.data.get("email"))
+    code = str(request.data.get("otp") or "").strip()
+    challenge = request.data.get("challenge")
+    if not email or not code or not isinstance(challenge, str):
+        return Response({"detail": "Enter the code sent to your new email."}, status=status.HTTP_400_BAD_REQUEST)
+
+    try:
+        payload = signing.loads(challenge, salt=EMAIL_CHANGE_SALT, max_age=OTP_TTL_SECONDS)
+    except signing.SignatureExpired:
+        return Response({"detail": "That code expired. Request a new one."}, status=status.HTTP_400_BAD_REQUEST)
+    except signing.BadSignature:
+        return Response({"detail": "That code is not valid. Request a new one."}, status=status.HTTP_400_BAD_REQUEST)
+
+    if payload.get("purpose") != "change-email" or payload.get("user_id") != user.pk:
+        return Response(
+            {"detail": "This code was generated for a different request."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    if payload.get("email") != email:
+        return Response(
+            {"detail": "This code was generated for a different email."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    if not hmac.compare_digest(str(payload.get("code_hash", "")), _code_hash(code)):
+        return Response({"detail": "That code is incorrect. Try again."}, status=status.HTTP_400_BAD_REQUEST)
+    if _email_in_use(email, exclude_user_id=user.pk):
+        return Response(
+            {"detail": "That email is already linked to another account."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    old_email = (user.email or "").lower()
+    updates = ["email"]
+    user.email = email
+    if (user.username or "").lower() == old_email:
+        user.username = email
+        updates.append("username")
+    user.save(update_fields=updates)
+
+    profile, _ = UserProfile.objects.get_or_create(
+        user=user,
+        defaults={"email": email, "name": email.split("@")[0]},
+    )
+    profile.email = email
+    profile.save(update_fields=["email"])
+
+    logger.info("Email changed from %s to %s", old_email, email)
+    return Response({"success": True, "email": email})

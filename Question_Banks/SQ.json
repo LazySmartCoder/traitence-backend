@@ -1,6 +1,6 @@
 [
   {
-    "question": "Over the past four weeks, how often did you discuss a misunderstanding with others before addressing the person involved?",
+    "question": "In a conversation at a networking event, you can tell when the other person wants to wrap up. I notice when a conversation partner is ready to end the discussion.",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "question": "I recognize when an informal discussion needs a more formal approach.",
+    "question": "When someone makes a joke in a meeting, you can tell if others found it funny or uncomfortable. I can tell when a joke has made others uncomfortable.",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "question": "I can tell when a conversation has shifted from practical matters to personal concerns.",
+    "question": "When telling a story to a group, you notice if people are engaged or losing interest. I notice when others lose interest while I am speaking.",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -100,7 +100,7 @@
     ]
   },
   {
-    "question": "I pay attention to whether both people have a chance to contribute.",
+    "question": "When joining a group conversation, you can sense the mood before jumping in. I can read the mood of a group before deciding how to contribute.",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -125,7 +125,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you check that you have understood a request before acting on it?",
+    "question": "You sometimes miss hints that someone wants to change the subject. I miss cues that someone wants to change the subject.",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -175,7 +175,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you adjust your level of detail to what a listener needs?",
+    "question": "In a new group, you watch how others behave before acting. I pay attention to how others behave before acting in an unfamiliar group.",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -202,7 +202,7 @@
     ]
   },
   {
-    "question": "I frequently redirect conversations to my own experiences.",
+    "question": "When entering a formal meeting vs. a casual hangout, you adjust your behavior. I adjust my behaviour to match the formality of the situation.",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -227,7 +227,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you identify a shared concern when two people are at odds?",
+    "question": "I sometimes realize too late that my comment was inappropriate for the setting. I realize after the fact that my comment was inappropriate for the setting.",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -254,7 +254,7 @@
     ]
   },
   {
-    "question": "I assume that a group's silence means everyone agrees.",
+    "question": "You can tell the difference between friendly teasing and someone being genuinely critical. I can tell the difference between playful teasing and a serious criticism.",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -279,7 +279,7 @@
     ]
   },
   {
-    "question": "I can introduce people who may benefit from knowing each other.",
+    "question": "When someone agrees verbally but their body language says otherwise, you notice. I notice when a person agrees verbally but seems hesitant.",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -304,7 +304,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you clarify a disputed point without making personal accusations?",
+    "question": "In a group, you can sense when two people are annoyed with each other. I can tell when two people are annoyed with each other during a group interaction.",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -331,7 +331,7 @@
     ]
   },
   {
-    "question": "I adapt my interpretation of a gesture to the context in which it occurs.",
+    "question": "Before bringing up a sensitive topic, you consider how the other person might react. I consider how another person may interpret my words before I speak.",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -356,7 +356,7 @@
     ]
   },
   {
-    "question": "I respect a person's decision not to share personal information.",
+    "question": "When giving feedback, you think about how it will land with the other person. I think about how my actions will affect others in a social situation.",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -381,7 +381,7 @@
     ]
   },
   {
-    "question": "I can join an unfamiliar group without dominating its conversation.",
+    "question": "I say things without thinking about how others will take them. I say what I think without considering how it will affect others.",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -406,7 +406,7 @@
     ]
   },
   {
-    "question": "A group is choosing a meeting time. One person says they cannot attend at the proposed time, and an alternative is available to everyone. What best serves the stated goal of full attendance?",
+    "question": "When someone is struggling in a group task, you offer to help. I offer help when I notice someone struggling with a task.",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -429,7 +429,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you interrupt to finish someone else's point before hearing it fully?",
+    "question": "In a disagreement, you try to find common ground. I try to find common ground when people disagree.",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -456,7 +456,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you treat disagreement as a reason to exclude someone from a discussion?",
+    "question": "When meeting someone new, you adapt your communication style to make them comfortable. I adjust my communication style to make others feel comfortable.",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -483,7 +483,7 @@
     ]
   },
   {
-    "question": "I expect others to accommodate my schedule without considering theirs.",
+    "question": "In a group, you can help quiet people feel included. I can help quiet people feel included in a group discussion.",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -508,7 +508,7 @@
     ]
   },
   {
-    "question": "Two teammates give conflicting descriptions of a deadline and the original written agreement is accessible. What is the most useful way to resolve the factual disagreement?",
+    "question": "When a conversation gets tense, you can ease the situation. I can calm a tense conversation before it gets worse.",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -531,7 +531,7 @@
     ]
   },
   {
-    "question": "I rely on the same social approach regardless of the setting.",
+    "question": "When someone is clearly upset, I don't know what to say. I find it hard to respond when someone becomes emotional.",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -556,7 +556,7 @@
     ]
   },
   {
-    "question": "I overlook changes in group dynamics until someone points them out.",
+    "question": "You can work well with people who have very different personalities. I work well with people who have very different personalities from mine.",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -581,7 +581,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you continue using the same explanation when a listener seems confused?",
+    "question": "When teamwork breaks down, you can figure out what's going wrong. I can identify what is causing a misunderstanding between people.",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -608,7 +608,7 @@
     ]
   },
   {
-    "question": "A colleague asks you not to share a personal detail. Another colleague later requests that detail out of curiosity. What response best respects the original request?",
+    "question": "I avoid getting involved when there's conflict between others. I avoid getting involved when there is tension between others.",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -631,7 +631,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you ask each person to describe their perspective in a disagreement?",
+    "question": "When explaining something, you adjust based on whether the person is following. I notice when my explanation is confusing to others and change my approach.",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -658,7 +658,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you explain an unfamiliar term when speaking with a newcomer?",
+    "question": "When a group is stuck, you suggest a way to move forward together. I can build cooperation among people with different priorities.",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -685,7 +685,7 @@
     ]
   },
   {
-    "question": "I find it hard to identify whom to approach for help in a new setting.",
+    "question": "After a misunderstanding, you take steps to clear it up. I can repair a misunderstanding after it affects a relationship.",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -710,7 +710,7 @@
     ]
   },
   {
-    "question": "I notice when the pace of a conversation is leaving someone behind.",
+    "question": "When meeting new people, I find it easy to connect. I find it easy to connect with new people in social settings.",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -735,7 +735,7 @@
     ]
   },
   {
-    "question": "I remember when someone has offered help and look for ways to reciprocate.",
+    "question": "In a meeting, you make sure everyone gets a chance to speak. I make sure others have a chance to speak in group discussions.",
     "number": 30,
     "type": "mcq",
     "options": [

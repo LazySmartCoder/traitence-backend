@@ -15,6 +15,7 @@ from .models import (
     EMReport,
     EQReport,
     FAReport,
+    IQReport,
     LPReport,
     MRReport,
     PAReport,
@@ -67,9 +68,17 @@ class ChatMessageAdmin(admin.ModelAdmin):
 
 
 class ModuleReportAdmin(admin.ModelAdmin):
-    list_display = ("id", "user_profile", "overall_score", "model_used", "completed_at", "created_at")
+    list_display = ("id", "user_profile", "overall_score", "completed_at", "created_at")
     list_filter = ("completed_at",)
     search_fields = ("user_profile__email", "user_profile__name", "user_profile__user__username")
+    readonly_fields = ("created_at", "updated_at")
+    fieldsets = (
+        (None, {"fields": ("user_profile", "overall_score", "completed_at")}),
+        ("Questions & Answers", {"fields": ("questions", "answers", "question_insights")}),
+        ("Report", {"fields": ("summary", "report", "parameters", "insights", "timing")}),
+        ("Profile Extras", {"fields": ("archetype", "historical_figure", "media_urls")}),
+        ("Timestamps", {"fields": ("created_at", "updated_at")}),
+    )
 
 
 for _report_model in (
@@ -85,6 +94,7 @@ for _report_model in (
     EMReport,
     EQReport,
     FAReport,
+    IQReport,
     LPReport,
     MRReport,
     PAReport,

@@ -1,6 +1,6 @@
 [
   {
-    "question": "I consider the consequences of both action and inaction.",
+    "question": "When shopping, you see a 'limited time' deal and feel pressure to buy immediately. I pause before making a decision when I feel rushed.",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -25,7 +25,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you define a concrete next action after choosing an option?",
+    "question": "Before accepting a job offer, you compare salary, growth, commute, and culture. I compare more than one option before making an important choice.",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "question": "I consider a range of possible outcomes rather than only my preferred outcome.",
+    "question": "After making a quick purchase that didn't work out, you blame bad luck rather than your process. When a decision goes badly, I assume it was mainly bad luck rather than my process.",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -77,7 +77,7 @@
     ]
   },
   {
-    "question": "I recognize when a first impression is anchoring my judgment.",
+    "question": "When choosing between two courses to take, you ask yourself what matters most to you. I consider my main goal before choosing between options.",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -125,7 +125,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you treat the first explanation of a problem as complete?",
+    "question": "When a big decision feels overwhelming, like choosing a career path, you break it into smaller steps. I break a complex decision into smaller parts.",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -152,7 +152,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you check whether a claim comes from a reliable source?",
+    "question": "After making a choice that didn't turn out well, you think about what you'd do differently. I review past decisions to learn what I could do differently.",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -179,7 +179,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you revise a choice when its underlying assumptions no longer hold?",
+    "question": "You pick a restaurant or product based on a gut feeling without checking reviews or facts. I make important choices based on a first impression without checking facts.",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -229,7 +229,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you ask what information is missing before making a consequential choice?",
+    "question": "When a friend gives you advice that contradicts what you assumed, you consider it. I seek information that could challenge my initial preference.",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -256,7 +256,7 @@
     ]
   },
   {
-    "question": "I distinguish a persuasive presentation from strong supporting evidence.",
+    "question": "When you and a teammate disagree on an approach, you focus on the problem not the person. I can disagree with someone without turning the discussion into a personal conflict.",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -281,7 +281,7 @@
     ]
   },
   {
-    "question": "I consider what I would give up by choosing an option.",
+    "question": "When making a group decision, you go with the loudest voice to avoid tension. I go along with a group decision to avoid discomfort, even when I see a problem.",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -306,7 +306,7 @@
     ]
   },
   {
-    "question": "I identify which assumptions would most affect a decision if they were wrong.",
+    "question": "When you're angry or upset, you wait before sending an important message or making a choice. I delay an important decision when I notice strong emotions affecting my judgment.",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -331,7 +331,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you distinguish direct evidence from speculation when comparing options?",
+    "question": "When you have a lot to do, you tackle whatever comes up first instead of prioritizing. I handle urgent tasks before deciding what is most important.",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -358,7 +358,7 @@
     ]
   },
   {
-    "question": "I try to separate a person's status from the quality of their argument.",
+    "question": "Before committing to a plan, you think about what could go wrong. I consider possible downsides before committing to a plan.",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -383,7 +383,7 @@
     ]
   },
   {
-    "question": "I confuse my confidence in a prediction with its actual likelihood.",
+    "question": "You stick with a subscription or plan you don't use because you've already paid for it. I keep investing in a choice mainly because I have already invested in it.",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -408,7 +408,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you give more weight to information simply because it agrees with your opinion?",
+    "question": "Once you form an opinion about something, you ignore evidence that contradicts it. I look for evidence that supports my view and ignore evidence against it.",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -435,7 +435,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you continue a plan solely because you have already invested effort in it?",
+    "question": "When a plan isn't working, you find it hard to change direction. I find it difficult to change my plan after I have made a decision.",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -462,7 +462,7 @@
     ]
   },
   {
-    "question": "I treat every feature as equally important when comparing choices.",
+    "question": "When making a decision at work, you think about how it affects others on the team. I consider how my decisions affect other people.",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -487,7 +487,7 @@
     ]
   },
   {
-    "question": "You need a service that must work offline. One option lacks offline capability but has extra features; another supports offline use and satisfies every mandatory requirement. Which option meets the stated requirements?",
+    "question": "You make important decisions quickly to get them over with. I choose quickly just to end the discomfort of deciding.",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -510,7 +510,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you start solving a problem before clarifying what success would mean?",
+    "question": "When solving a problem, you consider more than one possible solution. I can think of more than one workable solution to a problem.",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -537,7 +537,7 @@
     ]
   },
   {
-    "question": "I become less willing to consider alternatives after stating my preference publicly.",
+    "question": "Before a big decision, you define what a good outcome would look like. I define what success would look like before I act.",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -562,7 +562,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you separate relevant constraints from personal preferences?",
+    "question": "When making a purchase, you check whether the source of information is reliable. I check whether the source of my information is reliable.",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -589,7 +589,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you set a point at which to review a decision you have made?",
+    "question": "When you realize a decision you made was wrong, you struggle to admit it. I find it hard to admit that a decision I made was wrong.",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -616,7 +616,7 @@
     ]
   },
   {
-    "question": "I keep postponing a reversible choice while seeking unnecessary certainty.",
+    "question": "When planning a project, you think through possible risks before they happen. I think through likely risks before starting something important.",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -641,7 +641,7 @@
     ]
   },
   {
-    "question": "I can accept an imperfect option when it offers the best available tradeoff.",
+    "question": "You jump to conclusions before you have enough information. I draw conclusions before I have enough information.",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -666,7 +666,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you look for evidence that could disprove your preferred conclusion?",
+    "question": "You ask people with relevant experience before making an unfamiliar decision. I ask for advice from people with relevant experience when needed.",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -693,7 +693,7 @@
     ]
   },
   {
-    "question": "Two suppliers offer identical quality and delivery. Supplier A charges 500 rupees plus 80 rupees delivery; B charges 560 rupees including delivery. If minimizing total cost is the only objective, which choice meets it?",
+    "question": "After choosing between options, you second-guess yourself constantly. I second-guess my decisions even after careful consideration.",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -716,7 +716,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you treat one striking example as proof of a general trend?",
+    "question": "When someone challenges your idea, you listen to their reasoning. I listen to opposing views before finalizing my decision.",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -743,7 +743,7 @@
     ]
   },
   {
-    "question": "I can make a provisional choice when complete information is unavailable.",
+    "question": "You keep delaying a difficult decision hoping the problem will solve itself. I postpone difficult decisions until they become urgent.",
     "number": 30,
     "type": "mcq",
     "options": [
@@ -768,7 +768,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you judge a decision only by its outcome without considering the information available at the time?",
+    "question": "When making a financial choice, you consider both short-term and long-term effects. I think about the long-term consequences of my choices.",
     "number": 31,
     "type": "mcq",
     "options": [
@@ -795,7 +795,7 @@
     ]
   },
   {
-    "question": "A choice offers a guaranteed 80 rupee benefit. Another offers a 50% chance of 100 rupees and a 50% chance of zero. If maximizing expected monetary benefit is the only goal, which is preferable?",
+    "question": "You make decisions to please others even when they don't feel right to you. I make choices that please others even when they conflict with my judgment.",
     "number": 32,
     "type": "mcq",
     "options": [
@@ -818,7 +818,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you identify the actual problem before choosing a solution?",
+    "question": "When faced with several options, you can narrow them down based on what matters. I can narrow down options by identifying what matters most.",
     "number": 33,
     "type": "mcq",
     "options": [
@@ -845,7 +845,7 @@
     ]
   },
   {
-    "question": "I focus on immediate benefits without considering later costs.",
+    "question": "You avoid making decisions when the outcome is uncertain. I avoid decisions that involve uncertainty.",
     "number": 34,
     "type": "mcq",
     "options": [
@@ -870,7 +870,7 @@
     ]
   },
   {
-    "question": "I assume a popular choice must be the best one for my situation.",
+    "question": "When a decision affects a group, you make sure everyone understands the reasoning. I explain my reasoning clearly when a decision affects others.",
     "number": 35,
     "type": "mcq",
     "options": [
@@ -895,7 +895,7 @@
     ]
   },
   {
-    "question": "You must choose between two reversible low-cost approaches. Neither has enough evidence to establish superiority, and a small trial of each is feasible. Which next action best reduces uncertainty?",
+    "question": "You let recent events overly influence your judgment about what will happen next. I let recent events influence my expectations more than they should.",
     "number": 36,
     "type": "mcq",
     "options": [
@@ -918,7 +918,7 @@
     ]
   },
   {
-    "question": "You have already spent 2,000 rupees on a project. Continuing would cost 600 rupees and produce a benefit worth 400 rupees. Stopping costs nothing further. If only future monetary costs and benefits matter, what should you do?",
+    "question": "When you need to decide something important, you set a deadline for yourself. I set a time limit for making decisions when needed.",
     "number": 37,
     "type": "mcq",
     "options": [
@@ -941,7 +941,7 @@
     ]
   },
   {
-    "question": "A report claims that a new process saves time based on one unusually easy task. What additional evidence would best test the general claim?",
+    "question": "You treat every decision as equally important and spend too much time on small ones. I spend as much time on minor decisions as on major ones.",
     "number": 38,
     "type": "mcq",
     "options": [
@@ -964,7 +964,7 @@
     ]
   },
   {
-    "question": "A plan depends on a supplier delivering by Friday. The supplier now confirms delivery will be on Monday. What should you examine first when updating the plan?",
+    "question": "When new facts come in, you're willing to change your decision. I am willing to change my decision when new facts become available.",
     "number": 39,
     "type": "mcq",
     "options": [
@@ -987,7 +987,7 @@
     ]
   },
   {
-    "question": "You have two credible forecasts that disagree because they assume different demand levels. Which action best identifies why their conclusions differ?",
+    "question": "You feel confident making decisions even when you don't have perfect information. I can make a reasonable decision without having all the information I want.",
     "number": 40,
     "type": "mcq",
     "options": [

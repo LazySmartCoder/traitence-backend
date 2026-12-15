@@ -1,6 +1,6 @@
 [
   {
-    "question": "Over the past four weeks, how often did you maintain attention during a routine task that is not especially interesting?",
+    "question": "During a long online lecture that isn't especially exciting, you still need to capture the key points for an assignment. Over the past four weeks, how often did you maintain attention during a routine task like that?",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you finish a manageable unit of work before changing activities?",
+    "question": "You're working on a budget spreadsheet and a message notification pops up midway. Over the past four weeks, how often did you finish a manageable unit of work before changing activities?",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -54,7 +54,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you notice when tiredness is reducing your concentration?",
+    "question": "Halfway through an evening study session, you start rereading the same line. Over the past four weeks, how often did you notice when tiredness was reducing your concentration?",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -81,7 +81,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you follow an unrelated link while trying to complete a specific online task?",
+    "question": "While submitting a job application online, you see an unrelated headline that catches your eye. Over the past four weeks, how often did you follow an unrelated link while trying to complete a specific online task?",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -108,7 +108,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you finish a planned work interval without switching to an unrelated activity?",
+    "question": "You block 30 minutes to draft an important email before a meeting. Over the past four weeks, how often did you finish a planned work interval without switching to an unrelated activity?",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -135,7 +135,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you move between several unfinished activities without a clear reason?",
+    "question": "On a busy afternoon you have notes to review, messages to answer, and a form to fill out. Over the past four weeks, how often did you move between several unfinished activities without a clear reason?",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -162,7 +162,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you mistake time spent near a task for time spent actively concentrating on it?",
+    "question": "You sit with your textbook open for an hour but realize later you absorbed little. Over the past four weeks, how often did you mistake time spent near a task for time spent actively concentrating on it?",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -189,7 +189,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you notice an irrelevant thought and return to the task at hand?",
+    "question": "While preparing slides, your mind drifts to a weekend plan. Over the past four weeks, how often did you notice an irrelevant thought and return to the task at hand?",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -216,7 +216,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you check whether you have understood the main point of an explanation?",
+    "question": "A colleague explains a multi-step process for a shared project. Over the past four weeks, how often did you check whether you had understood the main point of an explanation?",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -243,7 +243,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you choose a setting with fewer interruptions when concentration is important?",
+    "question": "You have to review a contract before signing it and your surroundings are noisy. Over the past four weeks, how often did you choose a setting with fewer interruptions when concentration was important?",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -270,7 +270,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you repeatedly reread a passage because your attention drifted?",
+    "question": "While reading a dense chapter for an exam, you reach the bottom of the page with no memory of it. Over the past four weeks, how often did you repeatedly reread a passage because your attention drifted?",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -297,7 +297,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you record where you stopped before switching to another obligation?",
+    "question": "You're coding a feature when you're called into an unexpected errand. Over the past four weeks, how often did you record where you stopped before switching to another obligation?",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -324,7 +324,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you continue reading long after you realize you are no longer absorbing the material?",
+    "question": "Late at night you keep scrolling through course material even though nothing is sinking in. Over the past four weeks, how often did you continue reading long after you realized you were no longer absorbing the material?",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -351,7 +351,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you resume an interrupted task using the information you left for yourself?",
+    "question": "After a phone call interrupts your tax filing, you return to your desk. Over the past four weeks, how often did you resume an interrupted task using the information you left for yourself?",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -378,7 +378,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you lose track of a short explanation because your mind wanders?",
+    "question": "In a team meeting someone gives you quick verbal instructions for a handoff. Over the past four weeks, how often did you lose track of a short explanation because your mind wandered?",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -405,7 +405,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you silence avoidable notifications before a task requiring concentration?",
+    "question": "You sit down to write a report with a tight deadline. Over the past four weeks, how often did you silence avoidable notifications before a task requiring concentration?",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -432,7 +432,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you lose your place after an interruption without taking steps to recover it?",
+    "question": "A roommate asks you a question while you're in the middle of an online form. Over the past four weeks, how often did you lose your place after an interruption without taking steps to recover it?",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -459,7 +459,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you check unrelated messages while someone is explaining important information?",
+    "question": "During a supervisor's briefing about a safety procedure, your phone buzzes. Over the past four weeks, how often did you check unrelated messages while someone was explaining important information?",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -486,7 +486,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you stay engaged with a chosen activity until a natural stopping point?",
+    "question": "You start a hobby project like assembling furniture or practicing a song. Over the past four weeks, how often did you stay engaged with a chosen activity until a natural stopping point?",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -513,7 +513,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you adjust the length of a work session to your current capacity for attention?",
+    "question": "On days when your focus is low, you still need to prepare for a presentation. Over the past four weeks, how often did you adjust the length of a work session to your current capacity for attention?",
     "number": 20,
     "type": "mcq",
     "options": [

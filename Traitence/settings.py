@@ -114,9 +114,13 @@ ASSESSMENT_DEFAULT_VERSION = '1.0'
 
 # Payments (Razorpay). Keep the key secret in the environment only - never in
 # source control or the frontend bundle.
+OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY', '')
+OPENAI_MODEL = os.environ.get('OPENAI_MODEL', 'gpt-6-luna')
+OPENAI_BASE_URL = os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1')
+# Legacy names kept so older envs don't break; model selection now uses OPENAI_MODEL.
 OLLAMA_BASE_URL = os.environ.get('OLLAMA_BASE_URL', 'http://127.0.0.1:11434')
-OLLAMA_MODEL = os.environ.get('OLLAMA_MODEL', 'gemma3:1b')
-OLLAMA_FALLBACK_MODEL = os.environ.get('OLLAMA_FALLBACK_MODEL', 'gemma3:1b')
+OLLAMA_MODEL = os.environ.get('OLLAMA_MODEL', OPENAI_MODEL)
+OLLAMA_FALLBACK_MODEL = os.environ.get('OLLAMA_FALLBACK_MODEL', OPENAI_MODEL)
 
 REPORT_PRICE_PAISE = int(os.environ.get('REPORT_PRICE_PAISE', '2500'))
 PLUS_PRICE_PAISE = int(os.environ.get('PLUS_PRICE_PAISE', '9900'))

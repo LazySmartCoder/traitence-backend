@@ -1,6 +1,6 @@
 [
   {
-    "question": "I prefer to state my interests openly during a negotiation.",
+    "question": "In a salary negotiation, you lay out what you want directly rather than hinting or maneuvering. I prefer to state my interests openly during a negotiation.",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -25,7 +25,7 @@
     ]
   },
   {
-    "question": "I become irritated when others fail to recognize my importance.",
+    "question": "When a group project succeeds, you feel annoyed if your role isn't singled out. I become irritated when others fail to recognize my importance.",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -50,7 +50,7 @@
     ]
   },
   {
-    "question": "I try to repair harm I have caused even when an apology would be enough to avoid criticism.",
+    "question": "When someone describes their hardship, you listen but don't feel much emotional pull. I find it difficult to feel concerned about other people's distress.",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -75,7 +75,7 @@
     ]
   },
   {
-    "question": "I would rather lose an advantage than knowingly mislead a collaborator.",
+    "question": "When you make a mistake at work, you own it rather than shifting blame. I avoid taking responsibility when a mistake can be blamed on someone else.",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -100,7 +100,7 @@
     ]
   },
   {
-    "question": "I rarely reconsider an action because someone else found it upsetting.",
+    "question": "When a colleague shares good news, you're genuinely happy for them even if you're struggling. I can appreciate another person's success without comparing it to my own.",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -125,7 +125,7 @@
     ]
   },
   {
-    "question": "I am comfortable when someone else receives the most attention for a shared success.",
+    "question": "When someone is upset in front of you, you can usually sense what they're feeling. I notice when my actions affect someone else's feelings.",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -150,7 +150,7 @@
     ]
   },
   {
-    "question": "I sometimes present different versions of my intentions to different people to gain an advantage.",
+    "question": "If being vague about a deadline helps you avoid pressure, you might leave it unclear. I am comfortable misleading people if it helps me get what I want.",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -175,7 +175,7 @@
     ]
   },
   {
-    "question": "I consider the effect of my decisions on people who cannot easily object.",
+    "question": "In conversations, you believe your opinions deserve more weight than most people's. I believe my opinions deserve more attention than most people's.",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -200,7 +200,7 @@
     ]
   },
   {
-    "question": "I feel that ordinary rules should be more flexible for people with my abilities.",
+    "question": "When making a tough decision, you focus on the outcome more than how people feel about it. I focus on results even when others are emotionally affected.",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -225,7 +225,7 @@
     ]
   },
   {
-    "question": "I regard another person's hurt feelings as unimportant if my goal has been achieved.",
+    "question": "When you want something from a friend, you still respect their right to say no. I use flattery to make people more likely to do what I want.",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -250,7 +250,7 @@
     ]
   },
   {
-    "question": "I believe I deserve praise even when a result is largely due to other people's work.",
+    "question": "When a team gets praised, you're comfortable sharing credit even if you did a lot. I feel unsettled when attention is directed away from me.",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -275,7 +275,7 @@
     ]
   },
   {
-    "question": "I consider selective disclosure of important facts acceptable if it improves my position.",
+    "question": "If a decision benefits you but hurts someone else, that bothers you. I make decisions based on advantage, not on how others feel.",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -300,7 +300,7 @@
     ]
   },
   {
-    "question": "I find it easy to disregard a person's objection if I have more influence than they do.",
+    "question": "If exaggerating your role in a project would help you get ahead, you'd be tempted. I am willing to exaggerate my role if it improves how others see me.",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -325,7 +325,7 @@
     ]
   },
   {
-    "question": "I prefer agreements that each person understands in the same way.",
+    "question": "You expect the same rules and wait times to apply to you as to everyone else. I expect exceptions to be made for me.",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -350,7 +350,7 @@
     ]
   },
   {
-    "question": "I find it difficult to accept criticism from someone I consider less accomplished.",
+    "question": "When telling a difficult story, you stick to the facts even if it's less convincing. I present information selectively so that others see things my way.",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -375,7 +375,7 @@
     ]
   },
   {
-    "question": "I deliberately flatter people when I expect something in return.",
+    "question": "You can admit when someone else knows more than you about a topic. I find it easy to admit when someone knows more than I do.",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -400,7 +400,7 @@
     ]
   },
   {
-    "question": "I do not expect preferential treatment simply because of my status.",
+    "question": "When you hear about a stranger's misfortune, it doesn't affect you much. Other people's problems rarely affect me emotionally.",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -425,7 +425,7 @@
     ]
   },
   {
-    "question": "I take other people's concerns seriously even when there is nothing in it for me.",
+    "question": "In a competitive situation, you'd rather play fair than gain an edge through a hidden advantage. I am willing to let others be misled if correcting them would cost me an advantage.",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -450,7 +450,7 @@
     ]
   },
   {
-    "question": "I enjoy accomplishing something worthwhile even if nobody knows I did it.",
+    "question": "You don't need to be the center of attention at social gatherings. I like being the centre of attention in most situations.",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -475,7 +475,7 @@
     ]
   },
   {
-    "question": "I can remain indifferent to a person's inconvenience when it helps me obtain what I want.",
+    "question": "When negotiating, you consider what the other person needs too, not just your own gain. I look for ways to gain leverage over people in negotiations.",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -500,7 +500,7 @@
     ]
   },
   {
-    "question": "I believe keeping others uncertain about my plans can be an effective way to control an outcome.",
+    "question": "When working in a group, you treat others' ideas as equally worth considering. I act as though ordinary rules should not limit me.",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -525,7 +525,7 @@
     ]
   },
   {
-    "question": "I feel little need to acknowledge another person's disappointment when I have gained an advantage.",
+    "question": "If a coworker is struggling, you take a moment to understand what they're going through. I find it easy to imagine what another person is going through.",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -550,7 +550,7 @@
     ]
   },
   {
-    "question": "I prefer social situations where people notice my achievements.",
+    "question": "If keeping someone's secret benefits you, you might hold onto it strategically. I keep people's secrets mainly when doing so benefits me.",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -575,7 +575,7 @@
     ]
   },
   {
-    "question": "I view relationships partly in terms of how useful people may be to my goals.",
+    "question": "You handle criticism without needing reassurance that you're still special. I need reassurance that I am special compared with others.",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -600,7 +600,7 @@
     ]
   },
   {
-    "question": "I expect special consideration when my contribution is similar to everyone else's.",
+    "question": "You care whether your actions are fair, not just whether they work. I care more about whether a plan works than whether it is considerate.",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -625,7 +625,7 @@
     ]
   },
   {
-    "question": "I feel concerned when my behaviour causes someone avoidable distress.",
+    "question": "When asking for a favor, you're straightforward rather than layering on charm. I use charm mainly to influence people toward my goals.",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -650,7 +650,7 @@
     ]
   },
   {
-    "question": "I avoid exploiting a person's trust even when doing so would benefit me.",
+    "question": "When someone else gets the spotlight, you can genuinely celebrate them. I dislike seeing others receive praise that I think I deserve.",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -675,7 +675,7 @@
     ]
   },
   {
-    "question": "I consider it acceptable to ignore a minor agreement when it has no immediate benefit for me.",
+    "question": "When a decision affects others, you think about how it will impact them. I rarely think about how my decisions affect other people emotionally.",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -700,7 +700,7 @@
     ]
   },
   {
-    "question": "I find it reasonable to conceal a selfish motive behind a more appealing explanation.",
+    "question": "You'd rather be honest about a product's flaws than hide them to close a deal. I find it easy to hide my true intentions when dealing with people.",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -725,7 +725,7 @@
     ]
   },
   {
-    "question": "I can accept that another person may be more qualified than I am for a desirable opportunity.",
+    "question": "You're comfortable being an ordinary member of a team without special treatment. I get impatient when people do not treat me as exceptional.",
     "number": 30,
     "type": "mcq",
     "options": [

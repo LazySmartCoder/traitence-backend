@@ -1,6 +1,6 @@
 [
   {
-    "question": "Over the past four weeks, how often did you abandon a useful routine after missing it once?",
+    "question": "You started a morning stretching routine but missed two days during a busy week. Over the past four weeks, how often did you abandon a useful routine after missing it once?",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you wait for someone else to address a manageable shared problem?",
+    "question": "In a shared apartment, the trash keeps piling up and no one mentions it. Over the past four weeks, how often did you wait for someone else to address a manageable shared problem?",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -54,7 +54,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you finish an activity that you had agreed to complete?",
+    "question": "A colleague asks you to review their report and you say you will, but the day fills up. Over the past four weeks, how often did you did what you said you would do, even for small commitments?",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -81,7 +81,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you check whether a change you made has resolved the original issue?",
+    "question": "You have an important exam in two weeks. Over the past four weeks, how often did you prepared for a predictable task before the last possible moment?",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -108,7 +108,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you promise a favour before checking whether you can actually do it?",
+    "question": "A friend asks you to help them move this weekend and you answer before checking your calendar. Over the past four weeks, how often did you promised a favour before checking whether you could follow through?",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -135,7 +135,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you continue making the same unrealistic daily plan despite repeated overruns?",
+    "question": "You keep setting a goal to wake up earlier but choose unrealistic times. Over the past four weeks, how often did you continued making the same unrealistic plan after it had already failed?",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -162,7 +162,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you continue a routine that no longer suits your circumstances?",
+    "question": "You still follow a study method that no longer helps you learn. Over the past four weeks, how often did you continued a routine that no longer suited your situation?",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -189,7 +189,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you choose a simpler method when it meets the same practical requirement?",
+    "question": "When something unexpected comes up, like a cancelled class or meeting, you adjust your day. Over the past four weeks, how often did you adjusted your plans when circumstances changed unexpectedly?",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -216,7 +216,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you check whether you have completed the actions you planned for the day?",
+    "question": "During a disagreement with a roommate about noise, you try to find a middle ground. Over the past four weeks, how often did you looked for a workable compromise when people wanted different things?",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -243,7 +243,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you repeatedly spend time looking for items that could be kept in an accessible place?",
+    "question": "You often misplace your keys or wallet when rushing out. Over the past four weeks, how often did you repeatedly spent time looking for items because they were not put back consistently?",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -270,7 +270,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you reorganize your activities when an unexpected obligation appears?",
+    "question": "After a disagreement at work, you think about what you could do differently next time. Over the past four weeks, how often did you reflected on what you could improve after a disagreement?",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -297,7 +297,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you repeat a planned behaviour at its intended time?",
+    "question": "A close friend mentions they like a specific snack, and you remember it later at the store. Over the past four weeks, how often did you noticed and remembered small details that matter to people close to you?",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -324,7 +324,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you apply a useful correction to a subsequent attempt?",
+    "question": "When planning a group outing, you consider what others prefer, not just your own choice. Over the past four weeks, how often did you considered how your plans would affect other people?",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -351,7 +351,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you leave an obvious next step unattended because nobody specifically assigned it?",
+    "question": "You see a spill in a shared kitchen but you're in a hurry. Over the past four weeks, how often did you left an obvious next step unattended because it was inconvenient?",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -378,7 +378,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you acknowledge another person's contribution to shared work?",
+    "question": "You need to assemble furniture or follow a recipe with several steps. Over the past four weeks, how often did you read instructions carefully before starting an unfamiliar task?",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -405,7 +405,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you adjust your schedule using observations from previous days?",
+    "question": "When a group project gets tense, you suggest a way to move forward. Over the past four weeks, how often did you helped calm a tense situation?",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -432,7 +432,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you move to a more enjoyable task while a necessary task remains unfinished?",
+    "question": "You have an important report due but a more fun task is tempting. Over the past four weeks, how often did you moved to a more enjoyable task while an important one was unfinished?",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -459,7 +459,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you try a different practical method after an obstacle arises?",
+    "question": "After a frustrating meeting, you go for a walk to clear your head. Over the past four weeks, how often did you used a healthy activity to manage frustration?",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -486,7 +486,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you give someone your full attention while they are explaining a request?",
+    "question": "When a process at work feels clunky, you suggest a small change. Over the past four weeks, how often did you suggested a practical improvement to a routine process?",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -513,7 +513,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you ask for a specific example when receiving unclear feedback?",
+    "question": "At a gathering where you don't know many people, you start a conversation. Over the past four weeks, how often did you started a conversation with someone you did not know well?",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -540,7 +540,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you begin a necessary task without waiting for a reminder?",
+    "question": "You notice a classmate is confused about an assignment you understand. Over the past four weeks, how often did you offered help without being asked when you noticed a clear need?",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -567,7 +567,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you attach a new habit to an existing daily routine?",
+    "question": "When explaining something to a new teammate, you check that they followed. Over the past four weeks, how often did you explained something in a way the other person could easily follow?",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -594,7 +594,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you review which activities consumed more time than you expected?",
+    "question": "During a discussion, you let others finish their point before responding. Over the past four weeks, how often did you listened fully before responding in a conversation?",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -621,7 +621,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you reuse a useful process instead of recreating it unnecessarily?",
+    "question": "When cooking or working on a task, you clean up as you go. Over the past four weeks, how often did you kept your immediate space orderly during daily tasks?",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -648,7 +648,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you respect an agreed boundary even when nobody reminds you of it?",
+    "question": "If something in your plan is unclear, you ask rather than guess. Over the past four weeks, how often did you asked a clarifying question when instructions were unclear?",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -675,7 +675,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you dismiss a suggestion because it was uncomfortable to hear?",
+    "question": "A junior colleague suggests a different way to do something. Over the past four weeks, how often did you dismissed a suggestion because it was unfamiliar?",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -702,7 +702,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you ignore recurring problems in your daily routine?",
+    "question": "You notice a recurring problem in your daily routine, like always running late. Over the past four weeks, how often did you ignored recurring problems in your daily routine?",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -729,7 +729,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you leave a shared responsibility for someone else to discover unfinished?",
+    "question": "A shared task at home or work needs doing and you're hoping someone else will do it. Over the past four weeks, how often did you left a shared responsibility for someone else to handle?",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -756,7 +756,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you ask for instructions when a new procedure is unfamiliar?",
+    "question": "When someone shares an idea different from yours, you try to understand it. Over the past four weeks, how often did you tried to understand a different point of view before judging it?",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -783,7 +783,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you take on additional tasks without checking your available time?",
+    "question": "You're already busy but a new request comes in and you accept it. Over the past four weeks, how often did you took on additional tasks without checking your existing commitments?",
     "number": 30,
     "type": "mcq",
     "options": [
@@ -810,7 +810,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you make a small improvement to a process that you use regularly?",
+    "question": "You double-check details before submitting an assignment or report. Over the past four weeks, how often did you double-checked important details before finishing a task?",
     "number": 31,
     "type": "mcq",
     "options": [
@@ -837,7 +837,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you prepare your environment to make a desired behaviour easier?",
+    "question": "When plans change suddenly, you find a way to adapt rather than getting stuck. Over the past four weeks, how often did you adjusted your approach when a situation did not go as planned?",
     "number": 32,
     "type": "mcq",
     "options": [
@@ -864,7 +864,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you make a decision affecting others without informing them?",
+    "question": "You make a decision that affects others without asking for their input. Over the past four weeks, how often did you made a decision affecting others without considering their perspective?",
     "number": 33,
     "type": "mcq",
     "options": [
@@ -891,7 +891,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you notice the conditions under which a useful habit is easiest to maintain?",
+    "question": "When you know a deadline is coming, you break the work into smaller parts. Over the past four weeks, how often did you started a task early enough to avoid rushing at the end?",
     "number": 34,
     "type": "mcq",
     "options": [
@@ -918,7 +918,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you postpone a manageable task because the usual method is unavailable?",
+    "question": "A small but manageable task, like replying to an email, sits undone. Over the past four weeks, how often did you postponed a manageable task because it felt unpleasant?",
     "number": 35,
     "type": "mcq",
     "options": [
@@ -945,7 +945,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you repeat a behaviour after learning that it caused avoidable difficulties?",
+    "question": "You realize a habit isn't working for you but keep doing it anyway. Over the past four weeks, how often did you repeated a behaviour after learning it caused problems?",
     "number": 36,
     "type": "mcq",
     "options": [
@@ -972,7 +972,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you rely on remembering a routine without any cue when a cue would help?",
+    "question": "You rely on memory for a routine task and sometimes forget steps. Over the past four weeks, how often did you relied on remembering a routine without using a reminder or system?",
     "number": 37,
     "type": "mcq",
     "options": [
@@ -999,7 +999,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you prepare necessary materials before starting an activity?",
+    "question": "When a friend is going through a hard time, you check in on them. Over the past four weeks, how often did you showed patience when someone needed extra time or support?",
     "number": 38,
     "type": "mcq",
     "options": [
@@ -1026,7 +1026,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you inform others in advance when a commitment cannot be met?",
+    "question": "After finishing a piece of work, you look it over before calling it done. Over the past four weeks, how often did you reviewed your work for avoidable mistakes?",
     "number": 39,
     "type": "mcq",
     "options": [
@@ -1053,7 +1053,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you seek the information needed to move a stalled task forward?",
+    "question": "When joining a group activity, you pitch in without being asked. Over the past four weeks, how often did you volunteered for a task that needed to be done?",
     "number": 40,
     "type": "mcq",
     "options": [

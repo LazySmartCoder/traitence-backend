@@ -1,6 +1,6 @@
 [
   {
-    "question": "Over the past four weeks, how often did you let a brief irritation dictate the rest of your day?",
+    "question": "When you feel anxious before a big event, you can identify what's causing it. I can identify the specific emotion I am feeling in the moment.",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "question": "I can distinguish disappointment from anger when I feel upset.",
+    "question": "When something upsets you at work, you can usually tell what triggered it. I can usually explain what triggered a change in my mood.",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "question": "I consider how expectations shape a person's emotional reaction.",
+    "question": "When you're feeling stressed, you can tell if it's frustration, worry, or something else. I find it difficult to tell whether I am feeling stressed, annoyed, or disappointed.",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -77,7 +77,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you take time to recover after an emotionally demanding interaction?",
+    "question": "When you react strongly to something, you take a moment to understand why. I notice when my emotions are influencing how I interpret a situation.",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -104,7 +104,7 @@
     ]
   },
   {
-    "question": "I can tell someone what kind of emotional support I need.",
+    "question": "When you're in a bad mood, you can recognize it before it affects others. I can recognize my emotions before they affect my behaviour.",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -152,7 +152,7 @@
     ]
   },
   {
-    "question": "I notice when someone needs listening rather than advice.",
+    "question": "When someone shares good news but looks uncertain, you pick up on the mixed signals. I pay attention to facial expressions when trying to understand how someone feels.",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -177,7 +177,7 @@
     ]
   },
   {
-    "question": "I can identify the event that triggered a change in my mood.",
+    "question": "When a friend says 'I'm fine' but seems off, you notice the inconsistency. I notice when someone's tone of voice does not match their words.",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -202,7 +202,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you communicate a limit when a request becomes emotionally overwhelming?",
+    "question": "In a group conversation, you can sense when someone is uncomfortable. I can sense when a person is uncomfortable even if they do not say it directly.",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -229,7 +229,7 @@
     ]
   },
   {
-    "question": "I find it difficult to take another person's perspective during a disagreement.",
+    "question": "When listening to someone, you focus on what they're feeling, not just what they're saying. I consider how a situation may feel from another person's point of view.",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -254,7 +254,7 @@
     ]
   },
   {
-    "question": "I expect people to work out what is bothering me without telling them.",
+    "question": "When a friend is going through something hard, you can imagine how they feel. I find it easy to understand why someone might react differently than I would.",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -279,7 +279,7 @@
     ]
   },
   {
-    "question": "I assume a person who looks calm is necessarily feeling calm.",
+    "question": "When two people have a conflict, you can see both sides. I try to understand both sides before forming an opinion about a disagreement.",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -327,7 +327,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you use a calming strategy before returning to a difficult task?",
+    "question": "When you're frustrated in a conversation, you take a breath before replying. I pause before responding when I feel upset.",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -354,7 +354,7 @@
     ]
   },
   {
-    "question": "I can explain that I am hurt without attacking the other person.",
+    "question": "When you feel overwhelmed, you have ways to calm yourself down. I can calm myself when I feel overwhelmed.",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -379,7 +379,7 @@
     ]
   },
   {
-    "question": "A colleague appears quiet after receiving a message. You have no other information about their mood. What is the best-supported interpretation?",
+    "question": "When someone criticizes your work, you react defensively before thinking. I find it difficult to think clearly when I am emotionally upset.",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -402,7 +402,7 @@
     ]
   },
   {
-    "question": "I understand how an emotion may change as new information becomes available.",
+    "question": "When you have a strong emotional reaction, you can still make a reasonable decision. I can manage my emotions without suppressing them completely.",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -427,7 +427,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you agree to provide support that exceeds what you can reasonably offer?",
+    "question": "After a stressful event, you know what helps you feel better. I know what helps me recover when I am emotionally drained.",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -454,7 +454,7 @@
     ]
   },
   {
-    "question": "I try to understand why a situation matters to someone even when it would not matter to me.",
+    "question": "When a conversation gets heated, you can steer it back to a constructive tone. I stay respectful when discussing a topic I care strongly about.",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -479,7 +479,7 @@
     ]
   },
   {
-    "question": "I notice when fatigue is influencing my emotional reactions.",
+    "question": "When giving someone difficult feedback, you think about how to say it kindly. I can express disagreement without dismissing the other person's feelings.",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -504,7 +504,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you send a message in anger that you later wish you had reconsidered?",
+    "question": "When a team is struggling, you offer encouragement. I encourage others when they are facing a difficult task.",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -531,7 +531,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you ask whether someone wants to talk before discussing a sensitive subject?",
+    "question": "When someone is upset, you know when to listen and when to offer advice. I adjust how I communicate based on the other person's emotional state.",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -558,7 +558,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you pause before responding when a conversation becomes heated?",
+    "question": "When there's tension in a group, you try to address it rather than ignore it. I can address tension in a relationship before it grows into a larger problem.",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -585,7 +585,7 @@
     ]
   },
   {
-    "question": "I often discover my feelings only after reacting to them.",
+    "question": "When you see someone being left out, you make an effort to include them. I make an effort to include people who seem left out.",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -610,7 +610,7 @@
     ]
   },
   {
-    "question": "I hide my feelings even when expressing them would resolve a misunderstanding.",
+    "question": "When someone is angry with you, you try to understand why before defending yourself. I try to understand what someone needs before offering advice.",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -635,7 +635,7 @@
     ]
   },
   {
-    "question": "I assume that others experience an upsetting event the same way I do.",
+    "question": "You know what situations tend to trigger strong emotions in you. I notice patterns in the situations that affect my mood.",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -660,7 +660,7 @@
     ]
   },
   {
-    "question": "I interpret a person's silence as evidence of a particular emotion without checking.",
+    "question": "You can tell when your energy or mood is affecting how you treat others. I recognize when my mood is affecting my interactions with others.",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -685,7 +685,7 @@
     ]
   },
   {
-    "question": "You are upset about a missed appointment and want to explain its impact without assigning an unverified motive. Which statement does that?",
+    "question": "When you feel a strong emotion, you can name it accurately. I can distinguish between similar emotions, such as frustration and disappointment.",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -733,7 +733,7 @@
     ]
   },
   {
-    "question": "I can express appreciation in a way that feels natural to me.",
+    "question": "When someone is talking, you pick up on their body language as well as their words. I notice small changes in a person's behaviour that may signal a problem.",
     "number": 30,
     "type": "mcq",
     "options": [
@@ -758,7 +758,7 @@
     ]
   },
   {
-    "question": "I struggle to name the emotion I am experiencing.",
+    "question": "You can tell when a friend is putting on a brave face. I can tell when someone is trying to hide how they feel.",
     "number": 31,
     "type": "mcq",
     "options": [
@@ -783,7 +783,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you adjust how you express frustration to suit the situation?",
+    "question": "When someone reacts unexpectedly, you try to understand their perspective. I consider how someone's past experiences may shape their reaction.",
     "number": 32,
     "type": "mcq",
     "options": [
@@ -810,7 +810,7 @@
     ]
   },
   {
-    "question": "I can acknowledge another person's feelings without agreeing with their interpretation.",
+    "question": "When you feel an urge to react angrily, you can hold back. I can stop myself from reacting impulsively when I feel angry.",
     "number": 33,
     "type": "mcq",
     "options": [
@@ -835,7 +835,7 @@
     ]
   },
   {
-    "question": "A friend is distressed, but you cannot talk until tomorrow. Which response offers support without making an unrealistic promise?",
+    "question": "When stressed about multiple things, you can still focus on what needs to be done. I can stay focused on a task even when I am feeling anxious.",
     "number": 34,
     "type": "mcq",
     "options": [
@@ -858,7 +858,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you accept responsibility for another person's mood when it is outside your control?",
+    "question": "When emotions run high, you find it hard to communicate clearly. I find it hard to express my feelings in a clear way.",
     "number": 35,
     "type": "mcq",
     "options": [
@@ -885,7 +885,7 @@
     ]
   },
   {
-    "question": "A teammate says they feel both relieved and sad that a demanding project has ended. Which interpretation is most consistent with what they said?",
+    "question": "When someone comes to you with a problem, you listen without immediately judging. I listen carefully before responding to someone's concerns.",
     "number": 36,
     "type": "mcq",
     "options": [
@@ -908,7 +908,7 @@
     ]
   },
   {
-    "question": "A person tells you they are nervous about a presentation. You had found similar presentations enjoyable. Which response acknowledges their experience?",
+    "question": "When mediating a disagreement, you help both sides feel heard. I help others feel heard during a disagreement.",
     "number": 37,
     "type": "mcq",
     "options": [
@@ -931,7 +931,7 @@
     ]
   },
   {
-    "question": "You receive critical feedback and notice your heart racing. You have time to consider it before responding. Which step best separates your emotional reaction from the content of the feedback?",
+    "question": "You adapt your communication style depending on who you're talking to. I can adjust my approach when someone responds differently than I expected.",
     "number": 38,
     "type": "mcq",
     "options": [
@@ -954,7 +954,7 @@
     ]
   },
   {
-    "question": "A colleague is disappointed after a project is cancelled. They explicitly say they want someone to listen, not advice. What response fits their request?",
+    "question": "When a relationship feels strained, you take steps to improve it. I take steps to repair misunderstandings after a conflict.",
     "number": 39,
     "type": "mcq",
     "options": [
@@ -977,7 +977,7 @@
     ]
   },
   {
-    "question": "You notice that you are unusually irritable after sleeping poorly, and a routine email feels insulting. What response best accounts for this uncertainty?",
+    "question": "You know when to give someone space and when to offer support. I recognize when someone needs support even if they do not ask for it.",
     "number": 40,
     "type": "mcq",
     "options": [

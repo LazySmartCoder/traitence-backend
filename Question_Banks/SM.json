@@ -1,6 +1,6 @@
 [
   {
-    "question": "Over the past four weeks, how often did you decline an additional commitment when you cannot reasonably accommodate it?",
+    "question": "Your team asks you to take on an extra weekend shift even though your week is already full. Over the past four weeks, how often did you decline an additional commitment when you couldn't reasonably accommodate it?",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you set aside time for a personally restorative activity?",
+    "question": "After a string of demanding workdays, you notice you're running on empty. Over the past four weeks, how often did you set aside time for a personally restorative activity?",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -54,7 +54,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you postpone dealing with a solvable source of stress until the last moment?",
+    "question": "A small but fixable issue with a roommate (like splitting bills) keeps bothering you. Over the past four weeks, how often did you postpone dealing with a solvable source of stress until the last moment?",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -81,7 +81,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you recognize when your usual level of patience is declining?",
+    "question": "You feel tension building before a big client presentation. Over the past four weeks, how often did you use a calming practice, such as slow breathing or a short walk, when you felt tense?",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -108,7 +108,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you communicate when a demand exceeds the resources available to you?",
+    "question": "You're under pressure from deadlines and catch yourself skipping meals and staying up late. Over the past four weeks, how often did you keep up basic routines such as sleep, meals, or movement during a stressful period?",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -135,7 +135,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you notice early signs that your workload is becoming difficult to manage?",
+    "question": "A friend asks for help on a day you had reserved to recover from exams. Over the past four weeks, how often did you make time commitments that left little room for recovery?",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -162,7 +162,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you fill every available break with another obligation?",
+    "question": "When planning a group trip, you feel overwhelmed by everything that could go wrong. Over the past four weeks, how often did you separate what you can influence from what you cannot in a stressful situation?",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -189,7 +189,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you continue adding responsibilities when your existing workload is already unmanageable?",
+    "question": "You wake up already dreading a packed day of classes and errands. Over the past four weeks, how often did you start the day with a simple plan for handling expected pressure?",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -216,7 +216,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you identify which demand is contributing most to your current stress?",
+    "question": "During a hectic week, you realize you haven't spoken to anyone about how you're coping. Over the past four weeks, how often did you reach out to someone you trust when stress felt hard to manage alone?",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -243,7 +243,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you agree to a deadline that you know is unrealistic to avoid disappointing someone?",
+    "question": "While rushing to meet a deadline, you notice your shoulders tightening and your thoughts racing. Over the past four weeks, how often did you notice early signs of stress in your body or behaviour?",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -270,7 +270,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you ask for clarification when unclear expectations are causing pressure?",
+    "question": "You have three assignments due the same week and feel frozen. Over the past four weeks, how often did you break a stressful task into smaller, manageable steps?",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -297,7 +297,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you take a short restorative break when sustained effort is reducing your effectiveness?",
+    "question": "After work hours, colleagues keep messaging you about non-urgent issues. Over the past four weeks, how often did you protect personal time from avoidable demands?",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -324,7 +324,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you break a demanding task into smaller steps?",
+    "question": "An unexpected expense throws off your monthly budget. Over the past four weeks, how often did you take a practical step to address a stressor you could influence?",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -351,7 +351,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you protect time that you have set aside for essential personal needs?",
+    "question": "A minor mistake in a meeting keeps replaying in your head all evening. Over the past four weeks, how often did you dwell on a stressful situation after there was nothing useful you could do about it?",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -378,7 +378,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you ignore tension in your body until it interferes with an activity?",
+    "question": "You feel overloaded but keep saying yes to new requests at work or school. Over the past four weeks, how often did you communicate your limits clearly when your workload became excessive?",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -405,7 +405,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you create a transition between demanding work and personal time?",
+    "question": "Following a tough week of back-to-back obligations, you fill your weekend with more chores. Over the past four weeks, how often did you allow yourself time to recover after a demanding period?",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -432,7 +432,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you overlook a need for recovery until several demands have accumulated?",
+    "question": "You're anxious about an upcoming interview and avoid preparing for it. Over the past four weeks, how often did you use avoidance in ways that left an important stressor unresolved?",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -459,7 +459,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you set a realistic priority when several demands compete for attention?",
+    "question": "Before a busy day of travel and appointments, you think through what might come up. Over the past four weeks, how often did you prepare in advance for situations you expected to be stressful?",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -486,7 +486,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you skip opportunities for rest even when you are noticeably fatigued?",
+    "question": "After a disagreement with a close friend, you carry the tension alone for days. Over the past four weeks, how often did you seek practical help or advice when facing a difficult situation?",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -513,7 +513,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you remain available to others during time you had explicitly reserved for recovery?",
+    "question": "During a heated group discussion, you feel your frustration rising fast. Over the past four weeks, how often did you notice rising tension early enough to respond deliberately?",
     "number": 20,
     "type": "mcq",
     "options": [

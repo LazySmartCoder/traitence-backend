@@ -1,0 +1,135 @@
+{
+  "module": "IQ",
+  "theme": "Architecture of thought",
+  "disclaimer": "A symbolic narrative based on assessment responses; not a certified IQ score, clinical evaluation, or validated intelligence type.",
+  "dimensions": [
+    "logical_reasoning",
+    "numerical_reasoning",
+    "abstract_reasoning",
+    "problem_solving",
+    "memory_recall",
+    "verbal_reasoning"
+  ],
+  "archetypes": [
+    {
+      "id": "the_logician",
+      "name": "The Logician",
+      "tagline": "Follow the reasoning, one step at a time.",
+      "description": "Your responses emphasize identifying rules, evaluating relationships, and reaching conclusions through structured reasoning.",
+      "profile": {
+        "logical_reasoning": 75,
+        "numerical_reasoning": 50,
+        "abstract_reasoning": 50,
+        "problem_solving": 50,
+        "memory_recall": 50,
+        "verbal_reasoning": 50
+      },
+      "image_path": "/images/traitence/archetypes/IQ/the_logician.webp",
+      "image_query": "Logic",
+      "image_prompt": "Premium editorial illustration representing a logician, in the visual universe of the architecture of thought; elegant geometric structures, interlocking logical forms and precise lines, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_numerist",
+      "name": "The Numerist",
+      "tagline": "Find meaning in numbers and relationships.",
+      "description": "Your responses emphasize working with quantities, numerical relationships, and mathematical reasoning.",
+      "profile": {
+        "logical_reasoning": 50,
+        "numerical_reasoning": 75,
+        "abstract_reasoning": 50,
+        "problem_solving": 50,
+        "memory_recall": 50,
+        "verbal_reasoning": 50
+      },
+      "image_path": "/images/traitence/archetypes/IQ/the_numerist.webp",
+      "image_query": "Mathematician",
+      "image_prompt": "Premium editorial illustration representing a numerist, in the visual universe of the architecture of thought; elegant numerical forms, mathematical curves and balanced geometric structures, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_pattern_weaver",
+      "name": "The Pattern Weaver",
+      "tagline": "Notice the structure others may overlook.",
+      "description": "Your responses emphasize detecting sequences, visual or conceptual regularities, and relationships between patterns.",
+      "profile": {
+        "logical_reasoning": 50,
+        "numerical_reasoning": 50,
+        "abstract_reasoning": 75,
+        "problem_solving": 50,
+        "memory_recall": 50,
+        "verbal_reasoning": 50
+      },
+      "image_path": "/images/traitence/archetypes/IQ/the_pattern_weaver.webp",
+      "image_query": "Pattern",
+      "image_prompt": "Premium editorial illustration representing a pattern weaver, in the visual universe of the architecture of thought; intricate repeating motifs, interwoven lines and emerging symmetrical patterns, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_problem_solver",
+      "name": "The Problem Solver",
+      "tagline": "Turn complexity into a workable path.",
+      "description": "Your responses emphasize applying information, testing possible approaches, and working through unfamiliar challenges.",
+      "profile": {
+        "logical_reasoning": 50,
+        "numerical_reasoning": 50,
+        "abstract_reasoning": 50,
+        "problem_solving": 75,
+        "memory_recall": 50,
+        "verbal_reasoning": 50
+      },
+      "image_path": "/images/traitence/archetypes/IQ/the_problem_solver.webp",
+      "image_query": "Problem solving",
+      "image_prompt": "Premium editorial illustration representing a problem solver, in the visual universe of the architecture of thought; a complex structure resolving into a clear pathway, elegant interlocking forms and subtle directional geometry, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_memory_architect",
+      "name": "The Memory Architect",
+      "tagline": "Hold information, then bring it back into focus.",
+      "description": "Your responses emphasize retaining information temporarily and retrieving it when required.",
+      "profile": {
+        "logical_reasoning": 50,
+        "numerical_reasoning": 50,
+        "abstract_reasoning": 50,
+        "problem_solving": 50,
+        "memory_recall": 75,
+        "verbal_reasoning": 50
+      },
+      "image_path": "/images/traitence/archetypes/IQ/the_memory_architect.webp",
+      "image_query": "Memory",
+      "image_prompt": "Premium editorial illustration representing a memory architect, in the visual universe of the architecture of thought; layered translucent chambers, carefully arranged symbolic forms and connected pathways suggesting working memory, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_wordsmith",
+      "name": "The Wordsmith",
+      "tagline": "Use language to clarify complex ideas.",
+      "description": "Your responses emphasize understanding verbal relationships, interpreting meaning, and reasoning with language.",
+      "profile": {
+        "logical_reasoning": 50,
+        "numerical_reasoning": 50,
+        "abstract_reasoning": 50,
+        "problem_solving": 50,
+        "memory_recall": 50,
+        "verbal_reasoning": 75
+      },
+      "image_path": "/images/traitence/archetypes/IQ/the_wordsmith.webp",
+      "image_query": "Writing",
+      "image_prompt": "Premium editorial illustration representing a wordsmith, in the visual universe of the architecture of thought; elegant abstract letterforms, flowing linguistic structures and carefully balanced symbols, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos."
+    },
+    {
+      "id": "the_integrator",
+      "name": "The Integrator",
+      "tagline": "Bring different ways of thinking together.",
+      "description": "No single dimension stands out in this narrative prototype. Your responses suggest a more even profile across the measured areas; review the individual dimension scores for a clearer picture.",
+      "profile": {
+        "logical_reasoning": 50,
+        "numerical_reasoning": 50,
+        "abstract_reasoning": 50,
+        "problem_solving": 50,
+        "memory_recall": 50,
+        "verbal_reasoning": 50
+      },
+      "image_path": "/images/traitence/archetypes/IQ/the_integrator.webp",
+      "image_query": "Polymath",
+      "image_prompt": "Premium editorial illustration representing an integrative mind, in the visual universe of the architecture of thought; six distinct geometric forms connected into one harmonious structure, refined fine-art textures, deep forest green #244B37, ivory #F7F8F5 and muted gold, cinematic but restrained, centered 3:4 portrait composition, no text, no logos.",
+      "fallback": true
+    }
+  ]
+}

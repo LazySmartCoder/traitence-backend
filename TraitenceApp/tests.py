@@ -7,7 +7,7 @@ from django.utils import timezone
 from rest_framework.test import APITestCase
 
 from . import chat_context, chat_tools
-from .models import ChatSession, EQReport, RIReport, UserProfile
+from .models import ChatSession, EQReport, IQReport, RIReport, UserProfile
 
 
 class ModuleAssessmentSubmissionTests(APITestCase):
@@ -39,6 +39,36 @@ class ModuleAssessmentSubmissionTests(APITestCase):
         self.assertIsNone(response.data["score_id"])
         self.assertIn("result", response.data)
         self.assertIn("report_id", response.data)
+
+    @patch("TraitenceApp.views_scoring.generate_question_explanations", return_value={})
+    def test_iq_submission_is_listed_on_profile(self, _generate_explanations):
+        response = self.client.post(
+            "/api/assessments/iq/submit/",
+            {
+                "email": "iq@example.com",
+                "module_id": "IQ",
+                "module_name": "Intelligence Quotient",
+                "answers": {"1": "583714"},
+                "response_times": {"1": 4.2},
+                "memory_responses": {},
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 201)
+        self.assertIsNotNone(response.data["report_id"])
+        self.assertEqual(IQReport.objects.count(), 1)
+        self.assertTrue(response.data["report"].get("archetype"))
+        self.assertTrue(response.data["report"]["archetype"].get("image_query"))
+        self.assertTrue(response.data["report"].get("historical_figure"))
+        report = IQReport.objects.first()
+        self.assertTrue(report.archetype)
+        self.assertTrue(report.historical_figure)
+
+        self.client.force_authenticate(user=get_user_model().objects.get(email="iq@example.com"))
+        profile = self.client.get("/api/auth/me/")
+        self.assertEqual(profile.status_code, 200)
+        self.assertTrue(any(item["module_id"] == "IQ" for item in profile.data["completed"]))
 
 
 @override_settings(REPORT_PRICE_PAISE=2500, RAZORPAY_KEY_ID="test_key")
@@ -122,9 +152,15 @@ class PaymentFlowTests(APITestCase):
 
 class PublicProfileTests(APITestCase):
     def test_profile_username_update_and_public_view(self):
+        user = get_user_model().objects.create_user(
+            username="alice-auth",
+            email="alice@example.com",
+            password="test-password",
+        )
+        self.client.force_authenticate(user=user)
         response = self.client.post(
             "/api/profile/",
-            {"email": "alice@example.com", "username": "alice", "name": "Alice"},
+            {"username": "alice", "name": "Alice"},
             format="json",
         )
 
@@ -148,24 +184,42 @@ class PublicProfileTests(APITestCase):
         self.assertEqual(public.data["completed"][0]["module_id"], "EQ")
 
     def test_username_must_be_unique(self):
+        first = get_user_model().objects.create_user(
+            username="one-auth",
+            email="one@example.com",
+            password="test-password",
+        )
+        self.client.force_authenticate(user=first)
         self.client.post(
             "/api/profile/",
-            {"email": "one@example.com", "username": "taken"},
+            {"username": "taken"},
             format="json",
         )
 
+        second = get_user_model().objects.create_user(
+            username="two-auth",
+            email="two@example.com",
+            password="test-password",
+        )
+        self.client.force_authenticate(user=second)
         response = self.client.post(
             "/api/profile/",
-            {"email": "two@example.com", "username": "taken"},
+            {"username": "taken"},
             format="json",
         )
 
         self.assertEqual(response.status_code, 400)
 
     def test_invalid_username_is_rejected(self):
+        user = get_user_model().objects.create_user(
+            username="bob-auth",
+            email="bob@example.com",
+            password="test-password",
+        )
+        self.client.force_authenticate(user=user)
         response = self.client.post(
             "/api/profile/",
-            {"email": "bob@example.com", "username": "no spaces"},
+            {"username": "no spaces"},
             format="json",
         )
 
@@ -191,6 +245,15 @@ class AuthenticatedProfileAttemptsTests(APITestCase):
             report={"module_name": "Emotional Intelligence"},
             overall_score=61,
             completed_at=now - timedelta(days=1),
+            archetype={
+                "name": "The Empath",
+                "image_url": "https://example.com/archetype.webp",
+            },
+            historical_figure={
+                "name": "Jane Goodall",
+                "role": "Primatologist",
+                "image_url": "https://example.com/historical.webp",
+            },
         )
         newer = EQReport.objects.create(
             user_profile=profile,
@@ -205,6 +268,11 @@ class AuthenticatedProfileAttemptsTests(APITestCase):
         self.assertEqual(response.status_code, 200)
         completed = response.data["completed"]
         self.assertEqual([item["report_id"] for item in completed], [newer.id, older.id])
+        profile_item = next(item for item in completed if item["report_id"] == older.id)
+        self.assertEqual(
+            profile_item["historical_figure"]["image_url"],
+            "https://example.com/historical.webp",
+        )
 
 
 class TraitenceAIChatContextTests(APITestCase):

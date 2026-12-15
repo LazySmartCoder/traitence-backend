@@ -1,6 +1,6 @@
 [
   {
-    "question": "Over the past four weeks, how often did you conceal a broken agreement to avoid an uncomfortable discussion?",
+    "question": "You forgot to do something you promised a close friend, and they haven't noticed yet. Over the past four weeks, how often did you conceal a broken agreement to avoid an uncomfortable discussion?",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you notice and acknowledge a close person's positive news?",
+    "question": "A friend messages you excited news about getting a new job. Over the past four weeks, how often did you notice and acknowledge a close person's positive news?",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -54,7 +54,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you bring up a recurring concern at a time when both people can discuss it?",
+    "question": "A small habit of your roommate keeps bothering you. Over the past four weeks, how often did you bring up a recurring concern at a time when both people could discuss it?",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -81,7 +81,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you bring up an unrelated past mistake to gain an advantage in a current disagreement?",
+    "question": "During a disagreement with a partner about weekend plans, voices start to rise. Over the past four weeks, how often did you stayed respectful during a disagreement?",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -108,7 +108,7 @@
     ]
   },
   {
-    "question": "I consider whether my expectations have been clearly communicated.",
+    "question": "A friend shares that they've been having a rough week. Over the past four weeks, how often did you responded in a way that showed you understood how the other person felt?",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -133,7 +133,7 @@
     ]
   },
   {
-    "question": "I believe that people can maintain independent interests within a close relationship.",
+    "question": "When a family member tells you about a problem, you jump straight to fixing it. Over the past four weeks, how often did you offered solutions before the other person felt understood?",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -158,7 +158,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you acknowledge a small considerate action by someone close to you?",
+    "question": "A close friend cancels on you twice in a row and you feel hurt. Over the past four weeks, how often did you told a close person clearly what you needed from them?",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -185,7 +185,7 @@
     ]
   },
   {
-    "question": "I regard my preferences as more important when I have invested more in the relationship.",
+    "question": "You realize you were short-tempered with a colleague earlier in the day. Over the past four weeks, how often did you admitted when your actions contributed to a problem?",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -210,7 +210,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you admit when you cannot offer the certainty another person is requesting?",
+    "question": "You're upset with a friend but decide not to bring it up, hoping they'll guess. Over the past four weeks, how often did you expected others to notice your needs without telling them?",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -237,7 +237,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you propose a specific change after apologizing for a recurring issue?",
+    "question": "After an argument with a sibling, you both go quiet for days. Over the past four weeks, how often did you took the first step to repair a relationship after tension?",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -264,7 +264,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you minimize a concern because you would not react the same way?",
+    "question": "A friend asks to borrow something important to you. Over the past four weeks, how often did you set a personal limit without blaming the other person?",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -291,7 +291,7 @@
     ]
   },
   {
-    "question": "I interpret a close person's refusal of a request as evidence that they do not care about me.",
+    "question": "When someone gives you feedback about how you came across in a conversation, it stings. Over the past four weeks, how often did you became defensive when someone gave you feedback?",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -316,7 +316,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you celebrate a close person's progress toward an independent goal?",
+    "question": "A coworker seems withdrawn in a meeting after receiving tough news. Over the past four weeks, how often did you noticed a change in someone's mood or behaviour?",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -343,7 +343,7 @@
     ]
   },
   {
-    "question": "I expect a close person to repeatedly sacrifice their plans to demonstrate commitment.",
+    "question": "In a group chat planning an outing, two friends want different things. Over the past four weeks, how often did you looked for an option that addressed both people's main concerns?",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -368,7 +368,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you change the subject when a close person raises a reasonable concern about your behaviour?",
+    "question": "You and a partner disagree about how to handle a household expense. Over the past four weeks, how often did you tried to understand the other person's reasoning during a disagreement?",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -395,7 +395,7 @@
     ]
   },
   {
-    "question": "I assume that a close person's behaviour always reflects their feelings about me.",
+    "question": "When making plans with a friend, you commit but feel unsure you can make it. Over the past four weeks, how often did you made promises that were difficult for you to keep?",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -420,7 +420,7 @@
     ]
   },
   {
-    "question": "I believe both people should have a meaningful voice in decisions that affect them.",
+    "question": "During a conflict with a teammate, you bring up mistakes they made months ago. Over the past four weeks, how often did you brought up past mistakes during a current disagreement?",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -445,7 +445,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you keep a promise made to someone close to you?",
+    "question": "You're irritated with a friend but act normal while making subtle digs. Over the past four weeks, how often did you showed annoyance indirectly instead of addressing it clearly?",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -472,7 +472,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you acknowledge the effect of your actions before defending your intentions?",
+    "question": "A classmate shares a personal struggle with you during a break. Over the past four weeks, how often did you gave someone your full attention during an important conversation?",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -499,7 +499,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you make space for a close person to describe an experience without redirecting the discussion?",
+    "question": "A friend tells you something in confidence. Over the past four weeks, how often did you kept personal information private when someone asked you to?",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -526,7 +526,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you ask whether you have understood what a close person meant?",
+    "question": "You feel that a friend has been taking more than giving in the relationship. Over the past four weeks, how often did you reflected on what you need from an important relationship?",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -553,7 +553,7 @@
     ]
   },
   {
-    "question": "I respect a close person's need for time alone.",
+    "question": "When someone close to you is stressed, you assume they want space without asking. Over the past four weeks, how often did you assumed you knew what someone else was thinking without checking?",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -578,7 +578,7 @@
     ]
   },
   {
-    "question": "I can reconsider my own contribution to a recurring misunderstanding.",
+    "question": "You and a friend have a misunderstanding over a text message. Over the past four weeks, how often did you checked your understanding of what the other person meant?",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -603,7 +603,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you express appreciation for a quality unrelated to what the person does for you?",
+    "question": "You agree to help a colleague even though you're already overloaded. Over the past four weeks, how often did you agreed to something to avoid disappointing someone, then felt resentful?",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -630,7 +630,7 @@
     ]
   },
   {
-    "question": "I view compromise as a loss of personal standing.",
+    "question": "A friend lashes out after a bad day and you feel the urge to snap back. Over the past four weeks, how often did you stayed calm when someone else was upset with you?",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -655,7 +655,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you focus on what a close person could have done better immediately after they share good news?",
+    "question": "After a tense exchange with a neighbor, you think about how to approach it better. Over the past four weeks, how often did you thought about how to handle a relationship issue more effectively?",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -682,7 +682,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you expect a close person to understand an unspoken request?",
+    "question": "Someone gives you unclear instructions and you feel confused. Over the past four weeks, how often did you asked for clarification instead of making assumptions?",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -709,7 +709,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you demand an immediate resolution when the other person needs a reasonable pause?",
+    "question": "A friend takes longer than usual to reply and you start imagining the worst. Over the past four weeks, how often did you jumped to conclusions about someone's intentions?",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -736,7 +736,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you respond to vulnerability by changing the subject to your own difficulties?",
+    "question": "After a misunderstanding with a coworker, you see your part in it. Over the past four weeks, how often did you acknowledged the other person's point of view during a disagreement?",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -763,7 +763,7 @@
     ]
   },
   {
-    "question": "I am comfortable with a close person making choices that do not involve me.",
+    "question": "A friend opens up about something difficult and you quickly change the subject. Over the past four weeks, how often did you listened without interrupting when someone was sharing something difficult?",
     "number": 30,
     "type": "mcq",
     "options": [
@@ -788,7 +788,7 @@
     ]
   },
   {
-    "question": "I expect access to a close person's private communications as proof of loyalty.",
+    "question": "You feel let down by someone close but don't say anything. Over the past four weeks, how often did you expressed appreciation or concern directly to someone important to you?",
     "number": 31,
     "type": "mcq",
     "options": [
@@ -813,7 +813,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you make a promise primarily to end a disagreement despite doubts about keeping it?",
+    "question": "During a heated discussion, you realize you're not fully listening. Over the past four weeks, how often did you paid attention to both words and tone when someone was speaking?",
     "number": 32,
     "type": "mcq",
     "options": [
@@ -840,7 +840,7 @@
     ]
   },
   {
-    "question": "I can distinguish an isolated disagreement from a recurring relationship pattern.",
+    "question": "When someone vents to you, you start thinking about your reply before they finish. Over the past four weeks, how often did you focused on preparing your reply instead of listening?",
     "number": 33,
     "type": "mcq",
     "options": [
@@ -865,7 +865,7 @@
     ]
   },
   {
-    "question": "I consider how a shared arrangement affects both people over time.",
+    "question": "You share a worry with a friend and they respond in a way that feels dismissive. Over the past four weeks, how often did you let someone know how their behaviour affected you?",
     "number": 34,
     "type": "mcq",
     "options": [
@@ -890,7 +890,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you treat a close person's regular contributions as something that requires no recognition?",
+    "question": "After snapping at a family member, you realize it wasn't fair. Over the past four weeks, how often did you apologized when you realized you were wrong?",
     "number": 35,
     "type": "mcq",
     "options": [
@@ -917,7 +917,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you explain a personal concern in terms of your own experience rather than accusations?",
+    "question": "You sense a friend is upset but decide it's not your business to ask. Over the past four weeks, how often did you checked in with someone when you sensed they were upset?",
     "number": 36,
     "type": "mcq",
     "options": [
@@ -944,7 +944,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you return to a difficult discussion after taking an agreed break?",
+    "question": "You said you'd call someone back but got busy and didn't. Over the past four weeks, how often did you followed through on something you said you would do for someone?",
     "number": 37,
     "type": "mcq",
     "options": [
@@ -971,7 +971,7 @@
     ]
   },
   {
-    "question": "I can express a limit without threatening to withdraw affection.",
+    "question": "When a friend is going through a hard time, you keep the focus on your own similar story. Over the past four weeks, how often did you showed interest in another person's experience or feelings?",
     "number": 38,
     "type": "mcq",
     "options": [
@@ -996,7 +996,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you discuss expectations explicitly before making a shared commitment?",
+    "question": "You need support during a stressful time but keep it to yourself. Over the past four weeks, how often did you asked for support when you needed it?",
     "number": 39,
     "type": "mcq",
     "options": [
@@ -1023,7 +1023,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you ask a close person whether they want reassurance or practical assistance?",
+    "question": "You and a partner keep having the same argument about chores. Over the past four weeks, how often did you worked with someone to find a practical solution to a repeated problem?",
     "number": 40,
     "type": "mcq",
     "options": [

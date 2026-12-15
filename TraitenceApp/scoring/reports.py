@@ -5,23 +5,15 @@ import re
 import zlib
 from pathlib import Path
 from typing import Any
-from urllib import error, request
 
 from django.conf import settings
 
+from ..llm import chat_completion_json, parse_json_object
 from .trait_meta import NEGATIVE, NEUTRAL, is_bipolar, orientation_for
 
 
-def _base_url() -> str:
-    return getattr(settings, "OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
-
-
-def _primary_model() -> str:
-    return getattr(settings, "OLLAMA_MODEL", "gemma3:1b")
-
-
-def _fallback_model() -> str:
-    return getattr(settings, "OLLAMA_FALLBACK_MODEL", "gemma3:1b")
+def _model_name() -> str:
+    return str(getattr(settings, "OPENAI_MODEL", "gpt-6-luna") or "gpt-6-luna")
 
 
 def load_module_definition(module_code: str) -> dict[str, Any]:
@@ -671,47 +663,8 @@ def _build_prompt(
     return "\n".join(lines)
 
 
-def _call_ollama(prompt: str, model: str, timeout: int, num_predict: int = 900) -> str:
-    payload = json.dumps(
-        {
-            "model": model,
-            "prompt": prompt,
-            "stream": False,
-            "format": "json",
-            "options": {"temperature": 0.35, "num_predict": num_predict},
-        }
-    ).encode("utf-8")
-    req = request.Request(
-        f"{_base_url()}/api/generate",
-        data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        with request.urlopen(req, timeout=timeout) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-            return (body.get("response") or "").strip()
-    except (error.URLError, error.HTTPError, TimeoutError, OSError, ValueError):
-        return ""
-
-
 def _parse_json_object(text: str) -> dict[str, Any] | None:
-    if not text:
-        return None
-    cleaned = text.strip()
-    if cleaned.startswith("```"):
-        cleaned = cleaned.strip("`")
-        if cleaned.lower().startswith("json"):
-            cleaned = cleaned[4:]
-    start = cleaned.find("{")
-    end = cleaned.rfind("}")
-    if start == -1 or end == -1 or end <= start:
-        return None
-    try:
-        data = json.loads(cleaned[start : end + 1])
-    except (ValueError, TypeError):
-        return None
-    return data if isinstance(data, dict) else None
+    return parse_json_object(text)
 
 
 def _merge_ai_report(base: dict[str, Any], parsed: dict[str, Any]) -> dict[str, Any]:
@@ -778,27 +731,31 @@ def _merge_ai_report(base: dict[str, Any], parsed: dict[str, Any]) -> dict[str, 
 
 
 def _generate_with_ollama(prompt: str) -> tuple[dict[str, Any] | None, str]:
-    primary = _primary_model()
-    fallback = _fallback_model()
-    attempts = [
-        (primary, 200),
-        (fallback, 120),
-    ]
-    for model, timeout in attempts:
-        text = _call_ollama(prompt, model, timeout)
-        parsed = _parse_json_object(text)
-        if parsed:
-            return parsed, model
+    model = _model_name()
+    try:
+        parsed = chat_completion_json(
+            [{"role": "user", "content": prompt}],
+            timeout=120,
+            max_tokens=3500,
+            reasoning_effort="low",
+        )
+    except Exception:
+        parsed = None
+    if parsed:
+        return parsed, model
     return None, ""
 
 
 def _generate_short_with_ollama(prompt: str) -> dict[str, Any] | None:
-    for model, timeout in ((_primary_model(), 60), (_fallback_model(), 45)):
-        text = _call_ollama(prompt, model, timeout, num_predict=360)
-        parsed = _parse_json_object(text)
-        if parsed:
-            return parsed
-    return None
+    try:
+        return chat_completion_json(
+            [{"role": "user", "content": prompt}],
+            timeout=60,
+            max_tokens=500,
+            reasoning_effort="low",
+        )
+    except Exception:
+        return None
 
 
 def _short_description_lines(module_name: str, result: dict[str, Any], report: dict[str, Any]) -> list[str]:

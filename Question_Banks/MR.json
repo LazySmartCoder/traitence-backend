@@ -1,6 +1,6 @@
 [
   {
-    "question": "Over the past four weeks, how often did you change your approach when a coping strategy is no longer useful?",
+    "question": "After a group project receives harsh criticism from the instructor, you feel embarrassed in front of everyone. I recover my emotional balance after a setback like this.",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "question": "I can sustain effort when progress is slower than I hoped.",
+    "question": "When a plan you worked on for weeks falls apart because of a sudden rule change, you look for what to do next. When a plan fails, I focus on what can still be done.",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "question": "I can allow myself time to recover without abandoning my longer-term goals.",
+    "question": "You're learning a new software tool for work and keep making the same mistakes. I treat difficult tasks as chances to build ability.",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -77,7 +77,7 @@
     ]
   },
   {
-    "question": "I can adjust my expectations when resources or circumstances change.",
+    "question": "Your job applications get rejected several times in a row. I interpret a setback like this as evidence that I cannot improve. ",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -102,7 +102,7 @@
     ]
   },
   {
-    "question": "I avoid asking for assistance even when working alone is making a situation worse.",
+    "question": "During a stressful exam week, you feel overwhelmed but still have tasks to complete. Over the past four weeks, how often did you take a manageable step toward a goal during a stressful period?",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -127,7 +127,7 @@
     ]
   },
   {
-    "question": "I focus on what cannot be changed at the expense of what can be changed.",
+    "question": "A close friend cancels plans at the last minute when you were counting on them. Over the past four weeks, how often did you stay composed when plans changed unexpectedly?",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -152,7 +152,7 @@
     ]
   },
   {
-    "question": "I insist on an original target even when it is no longer realistically achievable.",
+    "question": "You receive unexpected negative feedback on a report you thought was solid. Over the past four weeks, how often did you recover quickly after receiving negative feedback?",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -177,7 +177,7 @@
     ]
   },
   {
-    "question": "I can communicate what kind of assistance would actually help me.",
+    "question": "You miss a deadline because of a personal emergency and feel discouraged. Over the past four weeks, how often did you return to an important task after a discouraging outcome?",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -202,7 +202,7 @@
     ]
   },
   {
-    "question": "I can recognize that a setback may have causes unrelated to my abilities.",
+    "question": "While presenting an idea, a teammate publicly points out a flaw in your logic. Over the past four weeks, how often did you respond constructively after making a visible mistake?",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -227,7 +227,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you divide an overwhelming demand into manageable parts?",
+    "question": "After doing poorly on a practice test, you consider how to prepare differently. I can learn useful lessons from an unpleasant experience.",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -254,7 +254,7 @@
     ]
   },
   {
-    "question": "A disruption tends to leave me unable to regain momentum for longer than I expect.",
+    "question": "When a personal goal takes longer than expected, like saving money or getting fit, you keep perspective. I keep perspective when progress is slower than I expected.",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -279,7 +279,7 @@
     ]
   },
   {
-    "question": "I can modify a goal's route without losing sight of its purpose.",
+    "question": "After a disagreement at work, you feel rattled for the rest of the day. I find it difficult to regain focus after an emotional upset.",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -304,7 +304,7 @@
     ]
   },
   {
-    "question": "I assume that one unsuccessful experience predicts every similar experience.",
+    "question": "A family responsibility suddenly conflicts with an important personal plan. I can adjust my plans when circumstances change suddenly.",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -329,7 +329,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you avoid a manageable problem until it becomes more difficult to address?",
+    "question": "When you struggle with a skill that others seem to learn easily, you doubt yourself. I doubt that effort will make much difference when I struggle.",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -356,7 +356,7 @@
     ]
   },
   {
-    "question": "I can identify a manageable next step while recovering from a setback.",
+    "question": "You're juggling a heavy workload and a personal commitment in the same week. I remain steady when I have to manage several demands at once.",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -381,7 +381,7 @@
     ]
   },
   {
-    "question": "I can resume a meaningful effort after an unsuccessful attempt.",
+    "question": "After a failed attempt at launching a small side project, you think about what to try next. After a failure, I can identify a realistic next step.",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -406,7 +406,7 @@
     ]
   },
   {
-    "question": "I can receive encouragement without treating it as a sign of dependence.",
+    "question": "When something goes wrong before an important event, your mind spirals to worst-case outcomes. I assume a small setback means things will continue to go badly.",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -431,7 +431,7 @@
     ]
   },
   {
-    "question": "I can distinguish persistence from continuing an unproductive course of action.",
+    "question": "During a tough conversation about your performance, you feel criticized but try to listen. I can accept constructive criticism without losing confidence.",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -456,7 +456,7 @@
     ]
   },
   {
-    "question": "I can return to an ordinary routine after an upsetting event.",
+    "question": "Even after a stressful week, you believe you can handle what comes next. I trust my ability to cope with difficult situations.",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -481,7 +481,7 @@
     ]
   },
   {
-    "question": "I can identify someone I could approach when I need practical support.",
+    "question": "When plans change at the last minute during a trip or event, you tense up. I become unsettled when I need to change plans at short notice.",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -506,7 +506,7 @@
     ]
   },
   {
-    "question": "I can recognize a small improvement even in an otherwise difficult period.",
+    "question": "If you miss a gym session or break a study streak, it feels like the whole effort is ruined. I see one missed effort as ruining my progress.",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -531,7 +531,7 @@
     ]
   },
   {
-    "question": "I tend to abandon a worthwhile goal after its first substantial obstacle.",
+    "question": "A complex problem at work has no obvious solution at first. When facing a difficult problem, I look for more than one possible solution.",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -556,7 +556,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you repeatedly use a response that makes a difficult situation harder?",
+    "question": "After being turned down for an opportunity you wanted, you avoid trying again. After disappointment, I avoid situations where I might fail again.",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -583,7 +583,7 @@
     ]
   },
   {
-    "question": "I can choose a different worthwhile goal when an old one becomes unavailable.",
+    "question": "When multiple deadlines hit at once, you feel stretched thin. I can keep functioning when pressure lasts for more than a short time.",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -608,7 +608,7 @@
     ]
   },
   {
-    "question": "I find it difficult to accept help when a challenge exceeds my current resources.",
+    "question": "Facing an unfamiliar challenge, like speaking to a new audience, you focus on what could go wrong. When I face uncertainty, I expect myself to handle it poorly.",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -633,7 +633,7 @@
     ]
   },
   {
-    "question": "I regard modifying a goal as equivalent to admitting personal failure.",
+    "question": "When a long-term goal feels far away, you remind yourself why you started. I can stay committed to a goal even when it feels difficult.",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -658,7 +658,7 @@
     ]
   },
   {
-    "question": "I interpret a failed attempt as evidence that further attempts will be pointless.",
+    "question": "After receiving critical comments on something you created, you want to quit. Strong criticism makes me want to give up on an effort.",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -683,7 +683,7 @@
     ]
   },
   {
-    "question": "I find it difficult to restart activities after a disappointing experience.",
+    "question": "When a project at school or work hits an unexpected obstacle, you try a different approach. I can adapt my approach when my first attempt does not work.",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -708,7 +708,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you distinguish a problem that needs action from one that requires acceptance?",
+    "question": "When a friend or colleague is upset around you, it derails your own mood and focus. Other people's strong emotions easily disrupt my balance.",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -735,7 +735,7 @@
     ]
   },
   {
-    "question": "I can identify useful lessons without dismissing the difficulty of what happened.",
+    "question": "After a stressful day, you still make time for something that helps you reset. Over the past four weeks, how often did you use a helpful routine to regain balance after stress?",
     "number": 30,
     "type": "mcq",
     "options": [

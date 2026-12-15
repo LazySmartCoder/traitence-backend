@@ -1,6 +1,6 @@
 [
   {
-    "question": "I am willing to raise a concern about an unfair practice even when doing so is uncomfortable.",
+    "question": "When you find a wallet on the street with cash inside, you try to return it rather than keep it. I value being honest even when doing so brings me no advantage.",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -25,7 +25,7 @@
     ]
   },
   {
-    "question": "I make exceptions for people I like without considering whether others deserve the same treatment.",
+    "question": "You agree to help a friend move, then a better invitation comes up for the same time. Over the past four weeks, how often did you follow through on commitments you made to others?",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -50,7 +50,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you offer practical support to someone facing a difficulty when you reasonably can?",
+    "question": "In a team meeting, a quieter colleague's idea gets ignored but you think it's good. Over the past four weeks, how often did you spoke up when someone was treated unfairly?",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -77,7 +77,7 @@
     ]
   },
   {
-    "question": "I dislike admitting that another person's approach worked better than mine.",
+    "question": "During a stressful group project, you feel frustrated but keep your tone respectful. Over the past four weeks, how often did you stayed calm when it would have been easy to react harshly?",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -102,7 +102,7 @@
     ]
   },
   {
-    "question": "I avoid sharing information someone entrusted to me without their permission.",
+    "question": "Before making a decision that affects your team, you pause to consider if it's fair to everyone. Over the past four weeks, how often did you paused to consider whether your actions were fair to others?",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -127,7 +127,7 @@
     ]
   },
   {
-    "question": "I am comfortable exaggerating my contribution when others cannot check it.",
+    "question": "When something goes wrong at work, your first instinct is to protect yourself rather than fix it. When a mistake happens, I focus more on protecting myself than on correcting it.",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -152,7 +152,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you explain what you will do differently after failing to meet a responsibility?",
+    "question": "When given a shared resource at work or school, you take only your fair share. I take more than my fair share when I think no one will notice.",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -179,7 +179,7 @@
     ]
   },
   {
-    "question": "I would rather explain a limitation than quietly deliver something I know does not meet an agreement.",
+    "question": "A friend assumes something incorrect that benefits you, and you stay silent. I allow others to assume something false if correcting it would disadvantage me.",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -204,7 +204,7 @@
     ]
   },
   {
-    "question": "I apply an agreed rule consistently even when it disadvantages me.",
+    "question": "Someone at work treats you poorly, and you look for a chance to get back at them. I look for chances to get back at people who have wronged me.",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -229,7 +229,7 @@
     ]
   },
   {
-    "question": "I can say that I do not know something without pretending otherwise.",
+    "question": "You promised to keep a friend's personal story private. I share private information that someone trusted me to keep.",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -254,7 +254,7 @@
     ]
   },
   {
-    "question": "I can decline participation in something that conflicts with my principles.",
+    "question": "When things go badly, you look for who else to blame before examining your own role. When things go badly, I look for someone else to blame before examining my role.",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -279,7 +279,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you take a practical step to repair an inconvenience you caused?",
+    "question": "If a cashier gives you too much change and no one would notice, you keep it. I feel comfortable bending rules when following them is inconvenient.",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -306,7 +306,7 @@
     ]
   },
   {
-    "question": "I consider a promise less binding if there is little chance of being held accountable.",
+    "question": "I treat people with respect regardless of their status or what they can do for me. I treat people with respect regardless of their status.",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -331,7 +331,7 @@
     ]
   },
   {
-    "question": "I treat another person's time as less important when I am in a hurry.",
+    "question": "I do the right thing even when no one is watching or will ever know. I try to do what is right even when no one is watching.",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -356,7 +356,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you disregard another person's hardship because it does not affect you personally?",
+    "question": "Owning up to a mistake feels humiliating, so I avoid it. Admitting fault feels like a threat to my dignity.",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -383,7 +383,7 @@
     ]
   },
   {
-    "question": "I try to correct a false impression from which I might personally benefit.",
+    "question": "If I know something important that would help others decide, I share it. I keep useful information to myself when sharing it would reduce my advantage.",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -408,7 +408,7 @@
     ]
   },
   {
-    "question": "I change my stated principles to match whichever group is present.",
+    "question": "When a decision benefits me but harms others, I still feel okay about it. I feel comfortable benefiting from a decision that disadvantages others.",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -433,7 +433,7 @@
     ]
   },
   {
-    "question": "I would rather acknowledge an error than let someone else take the blame.",
+    "question": "I follow through on my word even when it becomes inconvenient. I keep my word even when it becomes inconvenient.",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -458,7 +458,7 @@
     ]
   },
   {
-    "question": "I consider whether each person had a reasonable opportunity to contribute.",
+    "question": "I try to be fair, but only when it's easy or suits me. I hold myself to high standards only when it suits me.",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -483,7 +483,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you acknowledge your part in a shared mistake?",
+    "question": "I take time to understand someone's situation before judging their actions. I try to understand someone's situation before judging their actions.",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -510,7 +510,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you respond with patience when someone needs additional time to understand a task?",
+    "question": "When explaining a mistake, I leave out details that would make me look bad. I present situations in a way that makes me look better than I deserve.",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -537,7 +537,7 @@
     ]
   },
   {
-    "question": "I consider whether a personal gain creates a conflict with a responsibility I accepted.",
+    "question": "When I see someone being treated unfairly, I feel a responsibility to say something. I feel responsible for speaking up when I see unfair treatment.",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -562,7 +562,7 @@
     ]
   },
   {
-    "question": "I expect more recognition than others who made comparable contributions.",
+    "question": "I expect others to follow rules that I don't always follow myself. I expect others to follow rules that I do not always follow myself.",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -587,7 +587,7 @@
     ]
   },
   {
-    "question": "I consider politeness unnecessary when dealing with someone who cannot affect my interests.",
+    "question": "I can admit I'm wrong without making excuses. I can admit I am wrong without making excuses.",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -612,7 +612,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you make excuses before considering whether your own actions contributed to a problem?",
+    "question": "I notice when my actions have hurt someone, even if they don't say anything. I notice when my actions have hurt someone.",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -639,7 +639,7 @@
     ]
   },
   {
-    "question": "I respect a person's right to decline a reasonable request.",
+    "question": "I sometimes act kind mainly to get something in return. I act kindly mainly when I want something in return.",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -664,7 +664,7 @@
     ]
   },
   {
-    "question": "I am willing to reconsider my own conduct when someone raises an ethical concern.",
+    "question": "I take responsibility for my part in a conflict. I take responsibility for my part in a conflict.",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -689,7 +689,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you consider how a decision may affect someone with fewer resources than you?",
+    "question": "I judge people harshly without knowing their full story. I judge people harshly without knowing their full story.",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -716,7 +716,7 @@
     ]
   },
   {
-    "question": "I recognize that fairness sometimes requires different support for different needs.",
+    "question": "I try to be consistent in my values across different situations. I try to be consistent in my values across different situations.",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -741,7 +741,7 @@
     ]
   },
   {
-    "question": "I distinguish between what I have verified and what I merely believe when sharing information.",
+    "question": "If being honest would cost me an opportunity, I'd consider hiding the truth. I am willing to hide the truth if honesty would cost me an opportunity.",
     "number": 30,
     "type": "mcq",
     "options": [
@@ -766,7 +766,7 @@
     ]
   },
   {
-    "question": "I try to act consistently with my stated principles when nobody is observing me.",
+    "question": "You find a mistake in a report that makes your team look better than it should. Over the past four weeks, how often did you corrected an error that benefited you when others did not notice it?",
     "number": 31,
     "type": "mcq",
     "options": [
@@ -791,7 +791,7 @@
     ]
   },
   {
-    "question": "I acknowledge the role of circumstances and other people's help in my success.",
+    "question": "A teammate makes a mistake that causes extra work for you. Over the past four weeks, how often did you treated someone with patience when they made a mistake?",
     "number": 32,
     "type": "mcq",
     "options": [
@@ -816,7 +816,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you allow someone else to deal with the consequences of a choice you made?",
+    "question": "You hear a rumor about a coworker that could be damaging. Over the past four weeks, how often did you avoided saying something untrue to make yourself look better?",
     "number": 33,
     "type": "mcq",
     "options": [
@@ -843,7 +843,7 @@
     ]
   },
   {
-    "question": "I alter an account of events to make my own actions appear more favourable.",
+    "question": "In a group decision, you could push for the option that favors you most. Over the past four weeks, how often did you considered how your decisions would affect people with less power than you?",
     "number": 34,
     "type": "mcq",
     "options": [
@@ -868,7 +868,7 @@
     ]
   },
   {
-    "question": "I can recognize someone else's expertise without feeling diminished.",
+    "question": "You have a chance to take credit for work that was mostly someone else's. Over the past four weeks, how often did you gave others credit for their ideas or work?",
     "number": 35,
     "type": "mcq",
     "options": [
@@ -893,7 +893,7 @@
     ]
   },
   {
-    "question": "I consider a misleading statement acceptable when it helps me avoid embarrassment.",
+    "question": "When someone confronts you about something you did, your first reaction is to deny it. Over the past four weeks, how often did you became defensive when someone pointed out a mistake you made?",
     "number": 36,
     "type": "mcq",
     "options": [
@@ -918,7 +918,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you make a person's mistake the subject of a joke despite noticing their discomfort?",
+    "question": "You're in a hurry and cut corners on something you were asked to do carefully. Over the past four weeks, how often did you followed an important rule even when it was inconvenient?",
     "number": 37,
     "type": "mcq",
     "options": [
@@ -945,7 +945,7 @@
     ]
   },
   {
-    "question": "I can disagree with an idea without questioning the dignity of the person expressing it.",
+    "question": "A friend asks for your honest feedback and the truth might hurt their feelings. Over the past four weeks, how often did you chose honesty over convenience in a difficult situation?",
     "number": 38,
     "type": "mcq",
     "options": [
@@ -970,7 +970,7 @@
     ]
   },
   {
-    "question": "I avoid expressing a well-founded concern simply because others may disagree.",
+    "question": "When you're angry at someone, you say things designed to hurt them. Over the past four weeks, how often did you said something hurtful when you were angry?",
     "number": 39,
     "type": "mcq",
     "options": [
@@ -995,7 +995,7 @@
     ]
   },
   {
-    "question": "I believe that my own inconvenience justifies giving someone else less than their fair share.",
+    "question": "You agreed to do something for a group but realize it will take more effort than expected. Over the past four weeks, how often did you kept a commitment when it required extra effort?",
     "number": 40,
     "type": "mcq",
     "options": [

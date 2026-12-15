@@ -1,6 +1,6 @@
 [
   {
-    "question": "I can respect myself while recognizing areas where I need development.",
+    "question": "When you meet new people at a workshop, you feel comfortable joining the conversation. I feel at ease in social situations.",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -25,7 +25,7 @@
     ]
   },
   {
-    "question": "I can acknowledge a genuine compliment without immediately dismissing it.",
+    "question": "After making a mistake in a group presentation, you replay it in your head for days. After making a mistake, I dwell on it for a long time.",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -50,7 +50,7 @@
     ]
   },
   {
-    "question": "I trust myself to make ordinary decisions within my experience.",
+    "question": "When friends or colleagues give you a compliment on your work, you take it in easily. I accept praise without discomfort.",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -75,7 +75,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you decline a request that conflicts with an important personal boundary?",
+    "question": "Before sharing an idea in a meeting, you hesitate because you worry about being judged. I hold back my opinions because I fear judgment.",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -102,7 +102,7 @@
     ]
   },
   {
-    "question": "I can express an idea in a small group even if it is not fully developed.",
+    "question": "When you have to learn a new task at work or school, you trust yourself to figure it out. I trust my ability to handle unfamiliar tasks.",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -127,7 +127,7 @@
     ]
   },
   {
-    "question": "I seek another person's approval for even low-stakes personal preferences.",
+    "question": "During the past month, when facing a difficult decision, you could rely on your own judgement. Over the past four weeks, how often did you feel confident in your ability to handle challenges?",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -152,7 +152,7 @@
     ]
   },
   {
-    "question": "I believe I have value even when I am not achieving a particular goal.",
+    "question": "When someone disagrees with you in a discussion, you can state your view calmly. Over the past four weeks, how often did you express your opinion even when others might disagree?",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -177,7 +177,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you express your preference when a decision directly affects you?",
+    "question": "After a minor social awkward moment, like stumbling over words, it stays with you. Over the past four weeks, how often did you replay an awkward moment in your mind?",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -204,7 +204,7 @@
     ]
   },
   {
-    "question": "I can begin a task before feeling completely confident about every step.",
+    "question": "When plans change unexpectedly, you feel you can manage. Over the past four weeks, how often did you feel capable of coping with everyday demands?",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -229,7 +229,7 @@
     ]
   },
   {
-    "question": "I need repeated reassurance after receiving a minor correction.",
+    "question": "When someone compliments your effort on a project, you feel uneasy. Over the past four weeks, how often did you dismiss praise or deflect a compliment?",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -254,7 +254,7 @@
     ]
   },
   {
-    "question": "I can recover from an awkward moment without feeling the entire interaction was a failure.",
+    "question": "When given a new responsibility at work or in class, you feel you can learn what?s needed. I believe I can learn what is needed to succeed.",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -279,7 +279,7 @@
     ]
   },
   {
-    "question": "I can acknowledge that a decision was reasonable even if its outcome was disappointing.",
+    "question": "Comparing yourself to peers on social media or at work makes you feel lesser. I often feel inferior to people around me.",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -304,7 +304,7 @@
     ]
   },
   {
-    "question": "I can recognize when feedback is about a particular action rather than my character.",
+    "question": "In a group discussion, you speak up when you have something to add. I speak up when I have something to contribute.",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -329,7 +329,7 @@
     ]
   },
   {
-    "question": "I expect that I can learn a manageable new task with practice.",
+    "question": "When you have to make a choice without anyone?s advice, you doubt yourself. I doubt my judgment when making decisions alone.",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -354,7 +354,7 @@
     ]
   },
   {
-    "question": "I can change my mind when new evidence emerges without losing trust in myself.",
+    "question": "If you treat yourself unfairly, you feel comfortable saying so. I feel comfortable asserting my needs when necessary.",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -379,7 +379,7 @@
     ]
   },
   {
-    "question": "I can introduce myself in a setting where I know few people.",
+    "question": "When you walk into a room full of people you don?t know, you feel tense. I feel tense when entering a room of unfamiliar people.",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -404,7 +404,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you remain silent about a reasonable concern because someone might disagree?",
+    "question": "When looking at your skills and efforts honestly, you see real strengths. I can acknowledge my strengths without exaggerating them.",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -431,7 +431,7 @@
     ]
   },
   {
-    "question": "I feel that my worth depends entirely on how well I perform.",
+    "question": "When a task gets difficult, you start thinking you?re not capable. When facing difficulty, I question whether I am capable.",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -456,7 +456,7 @@
     ]
   },
   {
-    "question": "I frequently abandon a manageable task because I assume I will perform poorly.",
+    "question": "You feel deserving of good things, like opportunities or kindness, as much as others do. I feel deserving of good things in life.",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -481,7 +481,7 @@
     ]
   },
   {
-    "question": "I avoid contributing to ordinary conversations because I fear making a minor mistake.",
+    "question": "When talking to someone you find intimidating, like a senior or expert, you shrink back. I feel small when I compare myself with confident people.",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -506,7 +506,7 @@
     ]
   },
   {
-    "question": "I can appreciate qualities in myself that are not rewarded publicly.",
+    "question": "In a team setting, you believe your perspective adds value. I believe my ideas are worth sharing.",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -531,7 +531,7 @@
     ]
   },
   {
-    "question": "I find it difficult to attempt something again after being criticized for it.",
+    "question": "When you receive critical feedback on your work, it shakes your sense of worth. Criticism makes me question my worth.",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -556,7 +556,7 @@
     ]
   },
   {
-    "question": "I can rely on my judgment for choices that match my knowledge and experience.",
+    "question": "When someone treats you poorly in a relationship or at work, you can set a limit. I can stand up for myself when I am treated unfairly.",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -581,7 +581,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you request clarification when you do not understand an instruction?",
+    "question": "If you had to describe yourself to someone new, you?d struggle to say positive things. I find it hard to name things I like about myself.",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -608,7 +608,7 @@
     ]
   },
   {
-    "question": "I can evaluate criticism without assuming it reflects my entire ability.",
+    "question": "After a setback, you can remind yourself of what you do well. I can remind myself of my abilities after a setback.",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -633,7 +633,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you agree with an opinion you do not hold solely to avoid disapproval?",
+    "question": "When others succeed around you, you feel like you don?t measure up. I feel that I am not as capable as most people.",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -660,7 +660,7 @@
     ]
   },
   {
-    "question": "I doubt my ability to attempt unfamiliar activities even when adequate support is available.",
+    "question": "Before taking on a challenge like a new role or exam, you expect to manage. I expect myself to cope well with challenges.",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -685,7 +685,7 @@
     ]
   },
   {
-    "question": "I judge my value mainly by comparing myself with other people.",
+    "question": "When you look back at your achievements, they feel like luck rather than skill. I feel uncomfortable when people recognize my achievements.",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -710,7 +710,7 @@
     ]
   },
   {
-    "question": "I assume other people are judging me negatively when a conversation briefly pauses.",
+    "question": "You?re willing to try something new even if you might look awkward at first. I am willing to try new things even if I might look awkward.",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -735,7 +735,7 @@
     ]
   },
   {
-    "question": "I interpret uncertainty about a decision as proof that I cannot make good choices.",
+    "question": "When asked about your good qualities, you draw a blank. I struggle to accept positive qualities about myself.",
     "number": 30,
     "type": "mcq",
     "options": [

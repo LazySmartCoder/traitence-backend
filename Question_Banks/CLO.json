@@ -1,6 +1,6 @@
 [
   {
-    "question": "I value being able to maintain meaningful interests outside my work.",
+    "question": "When imagining your ideal career, you picture having evenings and weekends for family, hobbies, or rest. I value being able to maintain meaningful interests outside my work.",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -25,7 +25,7 @@
     ]
   },
   {
-    "question": "I value work that allows me to choose how I approach a task.",
+    "question": "In a job offer, one role gives you freedom to choose your methods while another is more structured with the same pay. I value work that allows me to choose how I approach a task.",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -50,7 +50,7 @@
     ]
   },
   {
-    "question": "I value opportunities to develop deeper expertise in my work.",
+    "question": "You can take a role that uses your current strengths or one that stretches you into a new specialty. I value opportunities to develop deeper expertise in my work.",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -75,7 +75,7 @@
     ]
   },
   {
-    "question": "Predictability of income is an important factor in my career preferences.",
+    "question": "A friend invites you to co-found a startup that could grow but is uncertain. I am willing to trade some stability for a role with major growth potential.",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -100,7 +100,7 @@
     ]
   },
   {
-    "question": "I place little importance on whether my work addresses a wider social need.",
+    "question": "A company known for its mission-driven culture offers you a position that fits your beliefs. I feel most motivated when my work reflects principles that matter to me.",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -125,7 +125,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you compare a possible career direction with your existing skills and interests?",
+    "question": "Two projects are available: one you own end-to-end and one where you contribute a small part to a big team win. I am more energized by achieving a shared goal than by working alone.",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -152,7 +152,7 @@
     ]
   },
   {
-    "question": "I prefer clearly prescribed methods over freedom to develop my own approach.",
+    "question": "You have an idea that could solve a real customer problem, but it would mean leaving a predictable job. I am drawn to building something new rather than maintaining what already exists.",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -177,7 +177,7 @@
     ]
   },
   {
-    "question": "I would consider a role that offers meaningful learning even if its initial status is modest.",
+    "question": "When picking between two roles, one offers a clear promotion ladder and the other is flat but interesting. I prefer a career path with clear advancement steps.",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -202,7 +202,7 @@
     ]
   },
   {
-    "question": "I value knowing approximately what my responsibilities will be from month to month.",
+    "question": "You're choosing between a safe salaried role and a commission-based role with higher upside. I feel comfortable making career choices that involve uncertainty.",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -227,7 +227,7 @@
     ]
   },
   {
-    "question": "I tend to treat every non-work commitment as secondary when evaluating career goals.",
+    "question": "A recruiter offers you a higher-paying job at a company whose practices conflict with your values. I find it difficult to stay motivated in work that conflicts with my values.",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -252,7 +252,7 @@
     ]
   },
   {
-    "question": "I value work whose benefits extend beyond my own advancement.",
+    "question": "Your team celebrates a successful product launch that everyone contributed to. I feel satisfied when a group succeeds because of my contribution.",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -277,7 +277,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you base a career preference mainly on an appealing job title?",
+    "question": "You notice an inefficient process at work that others have accepted as normal. I like improving the way things are done, even when the current way works.",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -304,7 +304,7 @@
     ]
   },
   {
-    "question": "I prefer roles that rarely require me to learn something unfamiliar.",
+    "question": "At a family gathering, relatives ask about your job title and promotions. I care about whether my career progress is visible to others.",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -329,7 +329,7 @@
     ]
   },
   {
-    "question": "I am drawn to work arrangements that change substantially from one project to another.",
+    "question": "You receive two offers: one with a well-known brand and one with a small firm doing work you'd shape yourself. I would rather have a respected title than greater day-to-day autonomy.",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -354,7 +354,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you talk to someone about the practical realities of a field that interests you?",
+    "question": "In a performance review, you can choose a stable path or a stretch assignment with new responsibilities. I prefer work that remains familiar over work that regularly stretches me.",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -381,7 +381,7 @@
     ]
   },
   {
-    "question": "I would rarely consider the wider impact of a role when comparing career options.",
+    "question": "A stable employer and a young venture both want to hire you. I would choose a secure role over one with uncertain but exciting possibilities.",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -406,7 +406,7 @@
     ]
   },
   {
-    "question": "I feel most comfortable when someone else determines the sequence of my activities.",
+    "question": "A profitable project conflicts with a standard you personally believe in. I can work effectively on goals I do not personally believe in.",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -431,7 +431,7 @@
     ]
   },
   {
-    "question": "I consider the long-term sustainability of a role's demands before choosing it.",
+    "question": "You're offered a high-visibility individual contributor role instead of a team lead role. I prefer being individually recognized over contributing quietly to a team.",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -456,7 +456,7 @@
     ]
   },
   {
-    "question": "I have little interest in improving skills beyond the minimum requirements of a role.",
+    "question": "In your current role you can either optimize existing systems or propose a new product line. I prefer refining existing systems to creating unfamiliar ones.",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -481,7 +481,7 @@
     ]
   },
   {
-    "question": "I rarely consider personal time when evaluating a new work opportunity.",
+    "question": "A mentor suggests a lateral move that builds skills but comes with no new title. I am comfortable staying in a role I like even if my title changes slowly.",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -506,7 +506,7 @@
     ]
   },
   {
-    "question": "I am comfortable choosing a role with uncertain future prospects if it is personally compelling.",
+    "question": "You've saved enough to cover a few months of expenses and an idea for a small business keeps pulling at you. I feel energized by the possibility of taking a calculated risk.",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -531,7 +531,7 @@
     ]
   },
   {
-    "question": "I find work more appealing when I understand whom it benefits.",
+    "question": "You can work remotely on flexible hours or join a prestigious office with strict schedules. I would accept a demanding schedule if it came with a prestigious role.",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -556,7 +556,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you investigate what a potential role involves on an ordinary working day?",
+    "question": "After mastering the basics of your role, you can either coast or sign up for advanced training. I seek out tasks that require me to learn something new.",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -583,7 +583,7 @@
     ]
   },
   {
-    "question": "I enjoy taking responsibility for organizing my own work.",
+    "question": "Friends describe you as someone who always has a side project or plan in motion. I often think about ideas for projects or ventures I could start.",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -608,7 +608,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you rule out an unfamiliar career path before learning about its actual requirements?",
+    "question": "A role pays well but leaves little time for relationships or personal interests. I am willing to sacrifice personal time for faster career advancement.",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -635,7 +635,7 @@
     ]
   },
   {
-    "question": "I am drawn to work that helps me build transferable skills.",
+    "question": "When a manager gives you an assignment, you prefer a clear brief over an open-ended one. I prefer having clear direction rather than deciding my own approach.",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -660,7 +660,7 @@
     ]
   },
   {
-    "question": "I am interested in how my daily responsibilities contribute to a useful outcome for others.",
+    "question": "In choosing a long-term field, you weigh passion against stability and growth. The main reason I work is to gain security and material stability.",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -685,7 +685,7 @@
     ]
   },
   {
-    "question": "I prefer a career path with clearly defined progression opportunities.",
+    "question": "You're happiest when your calendar includes a block for learning, not just delivery. I feel restless when I am not developing new skills.",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -710,7 +710,7 @@
     ]
   },
   {
-    "question": "I consider how a career decision would affect time for important non-work commitments.",
+    "question": "Two companies offer similar pay: one is a large established firm, the other an early-stage startup. I would rather join an established organization than a new venture.",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -735,7 +735,7 @@
     ]
   },
   {
-    "question": "I prefer having discretion over the details of a project once its goal is established.",
+    "question": "When planning your future, you think about the kind of life you want outside of work. I consider how a career choice will affect my life outside work.",
     "number": 30,
     "type": "mcq",
     "options": [

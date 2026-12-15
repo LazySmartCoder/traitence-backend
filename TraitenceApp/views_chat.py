@@ -23,30 +23,16 @@ from .chat_context import (
     resolve_module,
 )
 from .chat_tools import execute_tool, parse_tool_request
+from .llm import chat_completion, stream_chat_completion
 from .models import ChatMessage, ChatSession
 
 logger = logging.getLogger(__name__)
 
 
 def _ollama_reply(messages: list[dict]) -> str:
-    base = str(getattr(settings, "OLLAMA_BASE_URL", "http://127.0.0.1:11434")).rstrip("/")
-    model = getattr(settings, "OLLAMA_MODEL", "gemma3:1b")
-    response = requests.post(
-        f"{base}/api/chat",
-        json={
-            "model": model,
-            "messages": messages,
-            "stream": False,
-            "keep_alive": "1h",
-            "options": {"num_ctx": 16384, "temperature": 0.7, "num_predict": -1},
-        },
-        timeout=600,
-    )
-    response.raise_for_status()
-    content = ((response.json() or {}).get("message") or {}).get("content") or ""
-    content = content.strip()
+    content = chat_completion(messages, timeout=180, reasoning_effort="low").strip()
     if not content:
-        raise ValueError("Ollama returned an empty response.")
+        raise ValueError("Model returned an empty response.")
     return content
 
 
@@ -95,24 +81,13 @@ def _should_skip_planning(content: str) -> bool:
 
 
 def _tool_plan(messages: list[dict]) -> str:
-    base = str(getattr(settings, "OLLAMA_BASE_URL", "http://127.0.0.1:11434")).rstrip("/")
-    model = getattr(settings, "OLLAMA_MODEL", "gemma3:1b")
-    response = requests.post(
-        f"{base}/api/chat",
-        json={
-            "model": model,
-            "messages": messages,
-            "stream": False,
-            "keep_alive": "1h",
-            "format": "json",
-            # Match the final answer's num_ctx so Ollama keeps one model load per turn
-            # instead of reloading, and force a tiny JSON reply.
-            "options": {"num_ctx": 16384, "temperature": 0.0, "num_predict": 64},
-        },
-        timeout=120,
+    return chat_completion(
+        messages,
+        timeout=60,
+        json_mode=True,
+        max_tokens=120,
+        reasoning_effort="low",
     )
-    response.raise_for_status()
-    return ((response.json() or {}).get("message") or {}).get("content") or ""
 
 
 def _resolve_tool_results(user, session: ChatSession, content: str, active_module: str | None) -> list[dict]:
@@ -266,48 +241,18 @@ def chat_send(request, session_id: int):
     )
 
 
-def _ollama_stream_payload(messages: list[dict]) -> dict:
-    return {
-        "model": getattr(settings, "OLLAMA_MODEL", "gemma3:1b"),
-        "messages": messages,
-        "stream": True,
-        "keep_alive": "1h",
-        "options": {"num_ctx": 16384, "temperature": 0.7, "num_predict": -1},
-    }
-
-
 def _stream_reply(messages: list[dict], session_id: int, user_id: int, content: str, module_code: str | None):
-    base = str(getattr(settings, "OLLAMA_BASE_URL", "http://127.0.0.1:11434")).rstrip("/")
     reply_parts: list[str] = []
 
     try:
-        upstream = requests.post(
-            f"{base}/api/chat",
-            json=_ollama_stream_payload(messages),
-            stream=True,
-            timeout=(10, 600),
-        )
-        upstream.raise_for_status()
-        try:
-            for raw in upstream.iter_lines():
-                if not raw:
-                    continue
-                try:
-                    data = json.loads(raw)
-                except (ValueError, TypeError):
-                    continue
-                chunk = ((data.get("message") or {}).get("content")) or ""
-                if chunk:
-                    reply_parts.append(chunk)
-                    yield json.dumps({"type": "chunk", "content": chunk}, ensure_ascii=False) + "\n"
-                if data.get("done"):
-                    break
-        finally:
-            upstream.close()
+        for chunk in stream_chat_completion(messages, timeout=(10, 300), reasoning_effort="low"):
+            if chunk:
+                reply_parts.append(chunk)
+                yield json.dumps({"type": "chunk", "content": chunk}, ensure_ascii=False) + "\n"
     except Exception:
         logger.exception("TraitenceAI stream failed")
         yield json.dumps(
-            {"type": "error", "detail": "TraitenceAI is unavailable right now. Make sure Ollama is running."},
+            {"type": "error", "detail": "TraitenceAI is unavailable right now. Please try again."},
             ensure_ascii=False,
         ) + "\n"
         return

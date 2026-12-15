@@ -1,6 +1,6 @@
 [
   {
-    "question": "Over the past four weeks, how often did you remove a predictable distraction before beginning focused work?",
+    "question": "When you promise a friend you'll help them move on Saturday, you make sure it happens. Over the past four weeks, how often did you follow through on a commitment you made, even when it was inconvenient?",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you begin an established routine at approximately its planned time?",
+    "question": "You set a goal to exercise three times a week but a busy day makes you want to skip. Over the past four weeks, how often did you keep working toward a goal after the initial excitement faded?",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -54,7 +54,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you overlook repeated departures from your own plan?",
+    "question": "You're trying to save money but see something you want on sale. Over the past four weeks, how often did you gave in to an impulse that conflicted with an important goal?",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -81,7 +81,7 @@
     ]
   },
   {
-    "question": "I prefer an immediate convenience even when waiting briefly would better serve my goal.",
+    "question": "You know you should prepare for a meeting but scrolling your phone feels easier. Over the past four weeks, how often did you chose a short-term comfort over a longer-term benefit?",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -106,7 +106,7 @@
     ]
   },
   {
-    "question": "I can continue following a realistic plan when its novelty wears off.",
+    "question": "When you decide to cut back on late-night snacking, you stick with it. Over the past four weeks, how often did you maintained a routine even when you did not feel like doing it?",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -131,7 +131,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you create a short delay between noticing an impulse and deciding whether to act on it?",
+    "question": "You start a personal project but drop it when something more fun comes along. Over the past four weeks, how often did you stopped working on a task because it became boring?",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -158,7 +158,7 @@
     ]
   },
   {
-    "question": "I can decline a distraction that conflicts with a priority I have chosen.",
+    "question": "Before starting a study session, you clear distractions and set up your materials. Over the past four weeks, how often did you prepared in advance to make a good habit easier to follow?",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -183,7 +183,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you rely entirely on willpower in a situation where a simple environmental change would help?",
+    "question": "You meant to limit social media to 20 minutes but end up scrolling much longer. Over the past four weeks, how often did you did something you later regretted because you acted on impulse?",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -210,7 +210,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you act on an immediate urge despite recognizing a conflicting commitment?",
+    "question": "When studying for an exam, you put your phone in another room to avoid temptation. Over the past four weeks, how often did you removed a temptation before it could distract you?",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -237,7 +237,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you check whether your actions matched a commitment you made to yourself?",
+    "question": "Even when no one is checking, you complete the work you said you'd do. I complete what I said I would do even when no one is checking.",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -264,7 +264,7 @@
     ]
   },
   {
-    "question": "I can tolerate ordinary discomfort while completing a worthwhile responsibility.",
+    "question": "When angry in a conversation, you pause before responding. I pause before reacting when I feel a strong emotion.",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -289,7 +289,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you allow a small schedule disruption to cancel an entire useful routine?",
+    "question": "I find it easy to stick to a new habit after the first week. I find it easy to stick with a new habit after the first week.",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -316,7 +316,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you make the materials for a desired habit easy to access?",
+    "question": "When someone cuts you off in traffic or in conversation, you react immediately. I say or do things in the moment that I later wish I had handled differently.",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -343,7 +343,7 @@
     ]
   },
   {
-    "question": "I repeatedly sacrifice a future benefit for an avoidable short-term pleasure.",
+    "question": "I use reminders or schedules to keep myself on track with important tasks. I use reminders or routines to help me stay on track.",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -368,7 +368,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you switch to an appealing activity immediately when a necessary task becomes dull?",
+    "question": "When a task gets frustrating, like a difficult form or a bug in code, I want to quit. I give up on tasks when they become frustrating.",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -395,7 +395,7 @@
     ]
   },
   {
-    "question": "I keep longer-term priorities in mind when choosing how to spend my time.",
+    "question": "I can resist an immediate reward, like a treat, when it conflicts with a bigger goal. I can delay an immediate reward to reach a more important goal.",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -420,7 +420,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you return to a routine after an unavoidable interruption?",
+    "question": "I often start tasks without thinking about the consequences. I act without thinking through the consequences.",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -447,7 +447,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you adjust a goal that consistently exceeds your actual capacity?",
+    "question": "I keep promises to myself, like waking up at the time I planned. I keep promises that I make to myself.",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -474,7 +474,7 @@
     ]
   },
   {
-    "question": "I can wait for a more useful outcome instead of taking a smaller immediate reward.",
+    "question": "When I'm upset, it's hard to keep my behavior under control. I find it difficult to control my behaviour when I am upset.",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -499,7 +499,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you record progress toward a chosen habit when recording would be useful?",
+    "question": "I plan my day to make sure important things get done first. I plan ahead to avoid last-minute problems.",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -526,7 +526,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you use a reminder or cue to support a commitment?",
+    "question": "When working on something important, I get sidetracked by whatever is interesting nearby. I get sidetracked by distractions when I need to stay focused.",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -553,7 +553,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you wait until you have considered the consequences before responding to a provocation?",
+    "question": "I finish tasks I start, even routine ones like paperwork or cleaning. I finish tasks that I start, even when they feel routine.",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -580,7 +580,7 @@
     ]
   },
   {
-    "question": "I repeatedly replace an established goal with a new one before making meaningful progress.",
+    "question": "I make choices based on how I feel in the moment rather than my plans. I make choices based on the moment rather than on my plans.",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -605,7 +605,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you repeatedly change a realistic routine without a practical reason?",
+    "question": "I can focus on a boring but necessary task until it's done. I can work on a boring but necessary task until it is finished.",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -632,7 +632,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you treat one lapse as a reason to stop tracking your behaviour altogether?",
+    "question": "When I set a personal rule, like no phone at dinner, I break it when it's inconvenient. I break my own rules when following them becomes inconvenient.",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -659,7 +659,7 @@
     ]
   },
   {
-    "question": "I abandon my intentions whenever an easier alternative is available.",
+    "question": "I take a moment to think before making decisions that matter. I think before making decisions that could have negative consequences.",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -684,7 +684,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you prepare in advance for a recurring obligation?",
+    "question": "I wait until the last minute to start things I need to do. I leave important tasks until the last minute.",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -711,7 +711,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you pause before making an unplanned nonessential purchase?",
+    "question": "I can stop myself from checking my phone when I need to concentrate. I can stop myself from doing something tempting when I need to concentrate.",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -738,7 +738,7 @@
     ]
   },
   {
-    "question": "Over the past four weeks, how often did you leave tempting interruptions within reach during an important task despite knowing their effect?",
+    "question": "I rely on motivation alone rather than building a routine. I rely on willpower alone instead of setting up helpful routines.",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -765,7 +765,7 @@
     ]
   },
   {
-    "question": "I can save a planned reward until a meaningful milestone is reached.",
+    "question": "I hold myself to the standards I set, even on hard days. I hold myself to the standards I set for my behaviour.",
     "number": 30,
     "type": "mcq",
     "options": [

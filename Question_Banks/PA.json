@@ -1,6 +1,6 @@
 [
   {
-    "question": "I tend to feel uneasy when I am unsure what others think of my work.",
+    "question": "When you submit work and don't hear back, you start worrying about what others think. I tend to feel uneasy when I am unsure what others think of my work.",
     "number": 1,
     "type": "mcq",
     "options": [
@@ -25,7 +25,7 @@
     ]
   },
   {
-    "question": "I avoid abstract discussions because I find them unrewarding.",
+    "question": "In a conversation, people start discussing an abstract theory and you lose interest. I avoid abstract discussions because I find them unrewarding.",
     "number": 2,
     "type": "mcq",
     "options": [
@@ -50,7 +50,7 @@
     ]
   },
   {
-    "question": "I often express my enthusiasm openly around other people.",
+    "question": "You'd rather spend a quiet evening alone than go to a big social gathering. I feel more comfortable in low-key settings than in lively social gatherings.",
     "number": 3,
     "type": "mcq",
     "options": [
@@ -75,7 +75,7 @@
     ]
   },
   {
-    "question": "I find it difficult to overlook small inconveniences caused by others.",
+    "question": "When working on a group assignment, you do your part carefully and on time. I follow through on tasks even when they require sustained effort.",
     "number": 4,
     "type": "mcq",
     "options": [
@@ -100,7 +100,7 @@
     ]
   },
   {
-    "question": "I frequently start tasks without considering how I will finish them.",
+    "question": "When a friend is stressed about something that seems small to you, you still listen. I make an effort to understand situations from another person's perspective.",
     "number": 5,
     "type": "mcq",
     "options": [
@@ -125,7 +125,7 @@
     ]
   },
   {
-    "question": "I feel more comfortable staying in the background at gatherings.",
+    "question": "When plans change at the last minute, you feel irritated or thrown off. I become irritated when plans change unexpectedly.",
     "number": 6,
     "type": "mcq",
     "options": [
@@ -150,7 +150,7 @@
     ]
   },
   {
-    "question": "I prefer established routines to experimenting with new experiences.",
+    "question": "When someone proposes an unusual way to solve a problem, you're interested. I enjoy exploring unfamiliar ideas.",
     "number": 7,
     "type": "mcq",
     "options": [
@@ -175,7 +175,7 @@
     ]
   },
   {
-    "question": "I usually regain my composure quickly after an upsetting conversation.",
+    "question": "In a group setting, you naturally start conversations and introduce people. I find it easy to start conversations in group settings.",
     "number": 8,
     "type": "mcq",
     "options": [
@@ -200,7 +200,7 @@
     ]
   },
   {
-    "question": "I prefer to prepare in advance for significant responsibilities.",
+    "question": "Before a trip or deadline, you make a list and prepare in advance. I like to have things planned in advance.",
     "number": 9,
     "type": "mcq",
     "options": [
@@ -225,7 +225,7 @@
     ]
   },
   {
-    "question": "I readily offer help when someone has a reasonable need.",
+    "question": "In a negotiation or disagreement, you push hard for your own outcome. I push hard for my own interests even when it creates tension.",
     "number": 10,
     "type": "mcq",
     "options": [
@@ -250,7 +250,7 @@
     ]
   },
   {
-    "question": "I readily initiate conversations with unfamiliar people.",
+    "question": "After a small mistake, you keep thinking about what could go wrong next. I spend time worrying about things that might go wrong.",
     "number": 11,
     "type": "mcq",
     "options": [
@@ -275,7 +275,7 @@
     ]
   },
   {
-    "question": "I try to speak with consideration when giving criticism.",
+    "question": "You enjoy creative activities like writing, drawing, or imagining new possibilities. I am drawn to creative or imaginative activities.",
     "number": 12,
     "type": "mcq",
     "options": [
@@ -300,7 +300,7 @@
     ]
   },
   {
-    "question": "My mood can shift noticeably in response to small setbacks.",
+    "question": "At a party or networking event, you feel energized by talking to many people. I feel energized after spending time with many people.",
     "number": 13,
     "type": "mcq",
     "options": [
@@ -325,7 +325,7 @@
     ]
   },
   {
-    "question": "I notice and appreciate unusual patterns or details in my surroundings.",
+    "question": "You sometimes leave tasks half-done and move on to something else. I leave tasks unfinished when something else catches my attention.",
     "number": 14,
     "type": "mcq",
     "options": [
@@ -350,7 +350,7 @@
     ]
   },
   {
-    "question": "I follow through on commitments even when they are inconvenient.",
+    "question": "When someone asks for a small favor, you're happy to help even if it's inconvenient. I am willing to adjust my plans to help someone else.",
     "number": 15,
     "type": "mcq",
     "options": [
@@ -375,7 +375,7 @@
     ]
   },
   {
-    "question": "I prefer listening to speaking when a group is discussing a topic.",
+    "question": "When facing a difficult situation, you stay calm and steady. I remain calm under pressure.",
     "number": 16,
     "type": "mcq",
     "options": [
@@ -400,7 +400,7 @@
     ]
   },
   {
-    "question": "I organize materials so I can find them when needed.",
+    "question": "You prefer practical, concrete tasks over open-ended imaginative ones. I prefer practical tasks over imaginative ones.",
     "number": 17,
     "type": "mcq",
     "options": [
@@ -425,7 +425,7 @@
     ]
   },
   {
-    "question": "I experience strong tension when several ordinary demands arrive together.",
+    "question": "You tend to stay quiet and let others lead the conversation. I tend to stay in the background in social situations.",
     "number": 18,
     "type": "mcq",
     "options": [
@@ -450,7 +450,7 @@
     ]
   },
   {
-    "question": "I enjoy imagining possibilities that have not yet become reality.",
+    "question": "You keep your belongings and workspace organized. I keep my belongings and workspace organized.",
     "number": 19,
     "type": "mcq",
     "options": [
@@ -475,7 +475,7 @@
     ]
   },
   {
-    "question": "I enjoy contributing to an outcome that benefits the whole group.",
+    "question": "You sometimes doubt other people's intentions when they are being nice. I question whether people are being sincere.",
     "number": 20,
     "type": "mcq",
     "options": [
@@ -500,7 +500,7 @@
     ]
   },
   {
-    "question": "I enjoy taking an active role in group conversations.",
+    "question": "Small frustrations, like a slow internet connection, can ruin your mood. I find it difficult to let go of minor frustrations.",
     "number": 21,
     "type": "mcq",
     "options": [
@@ -525,7 +525,7 @@
     ]
   },
   {
-    "question": "I give people a chance to explain themselves before judging their actions.",
+    "question": "You're curious about topics you know little about and like learning new things. I am curious about topics I know little about.",
     "number": 22,
     "type": "mcq",
     "options": [
@@ -550,7 +550,7 @@
     ]
   },
   {
-    "question": "I leave important obligations until the last moment.",
+    "question": "You enjoy being the center of attention at gatherings. I enjoy being the centre of attention.",
     "number": 23,
     "type": "mcq",
     "options": [
@@ -575,7 +575,7 @@
     ]
   },
   {
-    "question": "I am curious about how people in different settings understand the world.",
+    "question": "You double-check your work before submitting it. I pay close attention to details in my work.",
     "number": 24,
     "type": "mcq",
     "options": [
@@ -600,7 +600,7 @@
     ]
   },
   {
-    "question": "I generally feel at ease when facing everyday uncertainty.",
+    "question": "When someone hurts your feelings, you hold onto the resentment. I find it hard to forgive people who have wronged me.",
     "number": 25,
     "type": "mcq",
     "options": [
@@ -625,7 +625,7 @@
     ]
   },
   {
-    "question": "I check the details of work before considering it finished.",
+    "question": "Your mood can shift quickly depending on what's happening around you. My mood changes frequently.",
     "number": 26,
     "type": "mcq",
     "options": [
@@ -650,7 +650,7 @@
     ]
   },
   {
-    "question": "I remain emotionally steady when an ordinary plan goes wrong.",
+    "question": "You prefer routine and familiar ways of doing things over trying new methods. I prefer familiar routines over trying new approaches.",
     "number": 27,
     "type": "mcq",
     "options": [
@@ -675,7 +675,7 @@
     ]
   },
   {
-    "question": "I need substantial quiet time after extended social interaction.",
+    "question": "You feel comfortable meeting new people and making small talk. I feel comfortable introducing myself to strangers.",
     "number": 28,
     "type": "mcq",
     "options": [
@@ -700,7 +700,7 @@
     ]
   },
   {
-    "question": "I enjoy learning about ideas outside my usual interests.",
+    "question": "When you set a goal, you work steadily toward it without needing reminders. I work steadily toward goals without needing reminders.",
     "number": 29,
     "type": "mcq",
     "options": [
@@ -725,7 +725,7 @@
     ]
   },
   {
-    "question": "I try to resolve disagreements in a way that respects both sides.",
+    "question": "You're patient with people even when they're slow or make mistakes. I am patient with people, even when they make mistakes.",
     "number": 30,
     "type": "mcq",
     "options": [
@@ -750,7 +750,7 @@
     ]
   },
   {
-    "question": "I allow minor distractions to repeatedly derail important tasks.",
+    "question": "You often feel tense or on edge, even when nothing specific is wrong. I often feel tense for no clear reason.",
     "number": 31,
     "type": "mcq",
     "options": [
@@ -775,7 +775,7 @@
     ]
   },
   {
-    "question": "I enjoy being actively involved in social events.",
+    "question": "Art, music, or nature can move you emotionally. I appreciate art, music, or beauty more than most people seem to.",
     "number": 32,
     "type": "mcq",
     "options": [
@@ -800,7 +800,7 @@
     ]
   },
   {
-    "question": "I enjoy considering a question with no obvious answer.",
+    "question": "You prefer one-on-one conversations over group activities. I prefer working alone rather than with a group.",
     "number": 33,
     "type": "mcq",
     "options": [
@@ -825,7 +825,7 @@
     ]
   },
   {
-    "question": "I can usually set aside a minor concern when another task needs attention.",
+    "question": "You sometimes act without thinking through the consequences. I act on impulse without considering the consequences.",
     "number": 34,
     "type": "mcq",
     "options": [
@@ -850,7 +850,7 @@
     ]
   },
   {
-    "question": "I consider other people's needs when making shared arrangements.",
+    "question": "You can be blunt or critical when you think someone is wrong. I can be blunt when I think someone is wrong.",
     "number": 35,
     "type": "mcq",
     "options": [
@@ -875,7 +875,7 @@
     ]
   },
   {
-    "question": "I often neglect routine tasks until they cause problems.",
+    "question": "You tend to expect the worst outcome in uncertain situations. I often expect the worst in uncertain situations.",
     "number": 36,
     "type": "mcq",
     "options": [
@@ -900,7 +900,7 @@
     ]
   },
   {
-    "question": "I tend to respond sharply when someone makes a minor mistake.",
+    "question": "You like to think through complex problems and explore different angles. I like thinking through complex problems.",
     "number": 37,
     "type": "mcq",
     "options": [
@@ -925,7 +925,7 @@
     ]
   },
   {
-    "question": "I generally prefer working by myself to working in a busy social setting.",
+    "question": "People describe you as outgoing and full of energy. People describe me as outgoing and lively.",
     "number": 38,
     "type": "mcq",
     "options": [
@@ -950,7 +950,7 @@
     ]
   },
   {
-    "question": "I appreciate art or experiences that invite multiple interpretations.",
+    "question": "You set high standards for yourself and feel bad when you don't meet them. I set high standards for myself.",
     "number": 39,
     "type": "mcq",
     "options": [
@@ -975,7 +975,7 @@
     ]
   },
   {
-    "question": "I replay unpleasant interactions in my mind after they have ended.",
+    "question": "You trust people easily and assume they have good intentions. I assume most people have good intentions.",
     "number": 40,
     "type": "mcq",
     "options": [
@@ -1000,7 +1000,7 @@
     ]
   },
   {
-    "question": "I usually prefer a quiet evening alone to a lively gathering.",
+    "question": "You get stressed easily when multiple things demand your attention. I feel overwhelmed when too many things happen at once.",
     "number": 41,
     "type": "mcq",
     "options": [
@@ -1025,7 +1025,7 @@
     ]
   },
   {
-    "question": "I rarely seek out perspectives that differ from those I already know.",
+    "question": "You prefer familiar, predictable experiences over new adventures. I prefer sticking to what I know rather than experimenting.",
     "number": 42,
     "type": "mcq",
     "options": [
@@ -1050,7 +1050,7 @@
     ]
   },
   {
-    "question": "I prefer winning an argument to preserving cooperation.",
+    "question": "You take initiative in group situations rather than waiting for others. I take charge when a group needs direction.",
     "number": 43,
     "type": "mcq",
     "options": [
@@ -1075,7 +1075,7 @@
     ]
   },
   {
-    "question": "I keep track of deadlines that matter to me.",
+    "question": "You can be careless with small details when you're in a hurry. I sometimes overlook important details.",
     "number": 44,
     "type": "mcq",
     "options": [
@@ -1100,7 +1100,7 @@
     ]
   },
   {
-    "question": "I find minor frustrations affecting my mood for longer than I would like.",
+    "question": "You care about other people's feelings and try not to hurt them. I try to avoid hurting other people's feelings.",
     "number": 45,
     "type": "mcq",
     "options": [
@@ -1125,7 +1125,7 @@
     ]
   },
   {
-    "question": "I prefer familiar activities to unfamiliar ones even when both are accessible.",
+    "question": "You recover quickly from setbacks and don't dwell on them. I bounce back quickly after disappointments.",
     "number": 46,
     "type": "mcq",
     "options": [
@@ -1150,7 +1150,7 @@
     ]
   },
   {
-    "question": "I work steadily toward goals that require sustained effort.",
+    "question": "You're open to changing your mind when you hear a good argument. I am willing to change my opinion when presented with new evidence.",
     "number": 47,
     "type": "mcq",
     "options": [
@@ -1175,7 +1175,7 @@
     ]
   },
   {
-    "question": "I gain energy from spending time with groups of people.",
+    "question": "You prefer quiet activities like reading or watching a movie over going out. I would rather spend a weekend quietly than at a busy social event.",
     "number": 48,
     "type": "mcq",
     "options": [
@@ -1200,7 +1200,7 @@
     ]
   },
   {
-    "question": "I am reluctant to compromise even when the issue is minor.",
+    "question": "You're reliable and people can count on you to do what you promise. People can rely on me to keep my commitments.",
     "number": 49,
     "type": "mcq",
     "options": [
@@ -1225,7 +1225,7 @@
     ]
   },
   {
-    "question": "I become worried about possible problems even when their likelihood is low.",
+    "question": "You find it easy to cooperate with others even when you disagree. I cooperate with others even when I disagree with them.",
     "number": 50,
     "type": "mcq",
     "options": [
