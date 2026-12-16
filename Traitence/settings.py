@@ -171,15 +171,15 @@ TEMPLATES = [
 WSGI_APPLICATION = 'Traitence.wsgi.application'
 
 
-# Database
-# Cloudflare D1 (traitence_production)
-# https://pypi.org/project/django-d1db/
+# Database (Supabase Postgres)
 DATABASES = {
     'default': {
-        'ENGINE': 'django_d1',
-        'CLOUDFLARE_DATABASE_ID': os.environ.get('CLOUDFLARE_DATABASE_ID', 'b8457e08-98b5-4b4e-a3e8-7ea26a817d8a'),
-        'CLOUDFLARE_ACCOUNT_ID': os.environ.get('CLOUDFLARE_ACCOUNT_ID', ''),
-        'CLOUDFLARE_TOKEN': os.environ.get('CLOUDFLARE_D1_TOKEN', '') or os.environ.get('CLOUDFLARE_TOKEN', ''),
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.environ.get('DB_NAME', 'postgres'),
+        'USER': os.environ.get('DB_USER', 'postgres'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
+        'HOST': os.environ.get('DB_HOST', ''),
+        'PORT': os.environ.get('DB_PORT', '5432'),
     }
 }
 

@@ -3,13 +3,13 @@ attrs==26.1.0
 certifi==2026.11.20
 charset-normalizer==3.5.3
 Django==6.1.4
-django-d1db==0.0.10
 djangorestframework==3.18.3
 drf-spectacular==0.30.0
 idna==3.21
 inflection==0.5.1
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
+psycopg[binary]>=3.2.10
 PyYAML==6.0.4
 razorpay==2.0.1
 referencing==0.37.0
