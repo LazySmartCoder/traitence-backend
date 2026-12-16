@@ -40,6 +40,7 @@ class ModuleReport(models.Model):
     historical_figure = models.JSONField(default=dict, blank=True)
     media_urls = models.JSONField(default=dict, blank=True)
     overall_score = models.FloatField(null=True, blank=True)
+    upvotes = models.PositiveIntegerField(default=0)
     completed_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

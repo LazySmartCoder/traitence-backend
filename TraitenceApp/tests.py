@@ -71,7 +71,7 @@ class ModuleAssessmentSubmissionTests(APITestCase):
         self.assertTrue(any(item["module_id"] == "IQ" for item in profile.data["completed"]))
 
 
-@override_settings(REPORT_PRICE_PAISE=2500, RAZORPAY_KEY_ID="test_key")
+@override_settings(REPORT_PRICE_PAISE=2900, RAZORPAY_KEY_ID="test_key")
 class PaymentFlowTests(APITestCase):
     @patch("TraitenceApp.views_payments.payments.create_report_order")
     def test_create_order_returns_razorpay_order_without_persisting(self, create_report_order):
@@ -89,7 +89,7 @@ class PaymentFlowTests(APITestCase):
 
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response.data["order_id"], "order_eq_1")
-        self.assertEqual(response.data["amount"], 2500)
+        self.assertEqual(response.data["amount"], 2900)
         create_report_order.assert_called_once()
 
     @patch("TraitenceApp.views_payments.payments.fetch_payment")
@@ -98,7 +98,7 @@ class PaymentFlowTests(APITestCase):
         fetch_payment.return_value = {
             "id": "pay_eq_verify",
             "order_id": "order_eq_verify",
-            "amount": 2500,
+            "amount": 2900,
             "currency": "INR",
             "status": "captured",
             "method": "card",

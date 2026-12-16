@@ -21,9 +21,11 @@ from .views_question_bank import module_questions, module_questions_variant
 from .views_scoring import (
     me_view,
     module_report_history,
+    module_upvotes,
     profile_view,
-    regenerate_report_insights,
     public_profile,
+    rate_report,
+    regenerate_report_insights,
     submit_iq_assessment,
     submit_module_assessment,
 )
@@ -44,8 +46,10 @@ urlpatterns = [
     path("razorpay/webhook/", razorpay_webhook, name="razorpay-webhook"),
     path("assessments/iq/submit/", submit_iq_assessment, name="iq-submit"),
     path("assessments/submit/<str:module_name>/", submit_module_assessment, name="module-submit"),
+    path("assessments/upvotes/", module_upvotes, name="module-upvotes"),
     path("assessments/reports/<str:module_name>/history/", module_report_history, name="module-report-history"),
     path("assessments/reports/<int:report_id>/insights/", regenerate_report_insights, name="regenerate-report-insights"),
+    path("assessments/reports/<int:report_id>/rate/", rate_report, name="rate-report"),
     path("profile/", profile_view, name="profile"),
     path("u/<str:username>/", public_profile, name="public-profile"),
     path("chat/sessions/", chat_sessions, name="chat-sessions"),

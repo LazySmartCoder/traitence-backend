@@ -7,6 +7,7 @@ from pathlib import Path
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db import models
+from django.db.models import F
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
@@ -482,6 +483,7 @@ def module_report_history(request, module_name: str):
         "report",
         "timing",
         "overall_score",
+        "upvotes",
         "completed_at",
         "created_at",
         "updated_at",
@@ -508,6 +510,7 @@ def module_report_history(request, module_name: str):
                 "report_id": record.id,
                 "completed_at": record.completed_at,
                 "overall_score": record.overall_score,
+                "upvotes": record.upvotes,
                 "domains": domains,
             }
         )
@@ -563,6 +566,45 @@ def regenerate_report_insights(request, report_id: int):
         },
         status=status.HTTP_200_OK,
     )
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def rate_report(request, report_id: int):
+    user = get_authenticated_user(request)
+    if user is None:
+        return Response({"detail": "Authentication required."}, status=status.HTTP_401_UNAUTHORIZED)
+
+    request_data = request.data if hasattr(request, "data") else {}
+    requested_code = str(request_data.get("module_id") or request_data.get("module_name") or "").strip().upper()
+    try:
+        rating = int(request_data.get("rating"))
+    except (TypeError, ValueError):
+        rating = 0
+    if rating < 1 or rating > 5:
+        return Response({"detail": "Rating must be between 1 and 5."}, status=status.HTTP_400_BAD_REQUEST)
+
+    candidates = (
+        [(requested_code, MODULE_REPORT_MODELS[requested_code])]
+        if requested_code in MODULE_REPORT_MODELS
+        else MODULE_REPORT_MODELS.items()
+    )
+    record = None
+    model = None
+    for code, candidate_model in candidates:
+        candidate = candidate_model.objects.filter(id=report_id, user_profile__user=user).first()
+        if candidate is not None:
+            record = candidate
+            model = candidate_model
+            break
+    if record is None or model is None:
+        return Response({"detail": "Report not found."}, status=status.HTTP_404_NOT_FOUND)
+
+    previous = model.objects.exclude(id=record.id).order_by("-completed_at", "-created_at").first()
+    base = int(previous.upvotes or 0) if previous else 0
+    model.objects.filter(id=record.id).update(upvotes=base + rating)
+    record.refresh_from_db(fields=["upvotes"])
+    return Response({"success": True, "report_id": record.id, "upvotes": record.upvotes}, status=status.HTTP_200_OK)
 
 
 USERNAME_RE = re.compile(r"^[a-z0-9](?:[a-z0-9_-]{1,28}[a-z0-9])$")
@@ -712,6 +754,7 @@ def _completed_reports(user) -> list[dict]:
                     "module_id": code,
                     "module_name": report.get("module_name") or code,
                     "overall_score": record.overall_score,
+                    "upvotes": record.upvotes,
                     "completed_at": record.completed_at,
                     "report_id": record.id,
                     "top_dimension": top_dimension,
@@ -725,6 +768,17 @@ def _completed_reports(user) -> list[dict]:
         reverse=True,
     )
     return items
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def module_upvotes(request):
+    user_count = User.objects.count() or 1
+    data = {}
+    for code, model in MODULE_REPORT_MODELS.items():
+        latest = model.objects.order_by("-completed_at", "-created_at").values_list("upvotes", flat=True).first()
+        data[code] = int((latest or 0) // user_count)
+    return Response({"upvotes": data})
 
 
 @api_view(["GET"])
