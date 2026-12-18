@@ -1,7 +1,7 @@
 {
   "module": "IQ",
   "theme": "Architecture of thought",
-  "disclaimer": "A symbolic narrative based on assessment responses; not a certified IQ score, clinical evaluation, or validated intelligence type.",
+  "disclaimer": "A symbolic narrative reflecting the relative pattern in this attempt; not a standardized IQ score, clinical evaluation, fixed type or validated intelligence classification.",
   "dimensions": [
     "logical_reasoning",
     "numerical_reasoning",
@@ -15,7 +15,7 @@
       "id": "the_logician",
       "name": "The Logician",
       "tagline": "Follow the reasoning, one step at a time.",
-      "description": "Your responses emphasize identifying rules, evaluating relationships, and reaching conclusions through structured reasoning.",
+      "description": "In this attempt, your responses emphasize identifying rules, evaluating relationships, and reaching conclusions through structured reasoning.",
       "profile": {
         "logical_reasoning": 75,
         "numerical_reasoning": 50,
@@ -32,7 +32,7 @@
       "id": "the_numerist",
       "name": "The Numerist",
       "tagline": "Find meaning in numbers and relationships.",
-      "description": "Your responses emphasize working with quantities, numerical relationships, and mathematical reasoning.",
+      "description": "In this attempt, your responses emphasize working with quantities, numerical relationships, and mathematical reasoning.",
       "profile": {
         "logical_reasoning": 50,
         "numerical_reasoning": 75,
@@ -49,7 +49,7 @@
       "id": "the_pattern_weaver",
       "name": "The Pattern Weaver",
       "tagline": "Notice the structure others may overlook.",
-      "description": "Your responses emphasize detecting sequences, visual or conceptual regularities, and relationships between patterns.",
+      "description": "In this attempt, your responses emphasize detecting sequences, visual or conceptual regularities, and relationships between patterns.",
       "profile": {
         "logical_reasoning": 50,
         "numerical_reasoning": 50,
@@ -66,7 +66,7 @@
       "id": "the_problem_solver",
       "name": "The Problem Solver",
       "tagline": "Turn complexity into a workable path.",
-      "description": "Your responses emphasize applying information, testing possible approaches, and working through unfamiliar challenges.",
+      "description": "In this attempt, your responses emphasize applying information, testing possible approaches, and working through unfamiliar challenges.",
       "profile": {
         "logical_reasoning": 50,
         "numerical_reasoning": 50,
@@ -83,7 +83,7 @@
       "id": "the_memory_architect",
       "name": "The Memory Architect",
       "tagline": "Hold information, then bring it back into focus.",
-      "description": "Your responses emphasize retaining information temporarily and retrieving it when required.",
+      "description": "In this attempt, your responses emphasize retaining characters and keeping them in position across the three short recall exercises in this attempt.",
       "profile": {
         "logical_reasoning": 50,
         "numerical_reasoning": 50,
@@ -100,7 +100,7 @@
       "id": "the_wordsmith",
       "name": "The Wordsmith",
       "tagline": "Use language to clarify complex ideas.",
-      "description": "Your responses emphasize understanding verbal relationships, interpreting meaning, and reasoning with language.",
+      "description": "In this attempt, your responses emphasize understanding verbal relationships, interpreting meaning, and reasoning with language.",
       "profile": {
         "logical_reasoning": 50,
         "numerical_reasoning": 50,

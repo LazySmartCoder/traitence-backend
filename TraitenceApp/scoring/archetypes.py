@@ -64,8 +64,40 @@ def _scores(result: dict[str, Any]) -> dict[str, float]:
     return out
 
 
+ARCHETYPE_DOMAIN_LABELS = {
+    "logical_reasoning": "logical reasoning",
+    "numerical_reasoning": "numerical reasoning",
+    "abstract_reasoning": "abstract pattern reasoning",
+    "verbal_reasoning": "verbal reasoning",
+    "problem_solving": "moderate and hard problem solving",
+    "memory_recall": "the three recall exercises",
+}
+
+
+def _relative_pattern_note(scores: dict[str, float]) -> str:
+    reasoning = {
+        key: value
+        for key, value in scores.items()
+        if key in ("logical_reasoning", "numerical_reasoning", "abstract_reasoning", "verbal_reasoning")
+    }
+    if not reasoning:
+        return "No domain data was available, so this archetype is only a neutral symbolic prompt."
+
+    ranked = sorted(reasoning.items(), key=lambda item: item[1], reverse=True)
+    spread = ranked[0][1] - ranked[-1][1]
+    if spread <= 5:
+        return "Your measured domains were closely matched in this attempt, so this archetype reflects a broadly even pattern rather than a clear standout."
+
+    top_label = ARCHETYPE_DOMAIN_LABELS.get(ranked[0][0], ranked[0][0])
+    bottom_label = ARCHETYPE_DOMAIN_LABELS.get(ranked[-1][0], ranked[-1][0])
+    return (
+        f"Within this attempt, {top_label} was the relatively higher area and {bottom_label} was comparatively lower. "
+        "This is a symbolic reflection of the recorded pattern, not a fixed classification."
+    )
+
 
 def _nearest_archetype(archetypes: list[dict[str, Any]], scores: dict[str, float]) -> dict[str, Any] | None:
+
     best = None
     best_key = None
     for item in archetypes:
@@ -185,18 +217,32 @@ def select_archetype_and_figure(
             for f in figures
         ]
         prompt_lines = [
-            "You are selecting a symbolic archetype and a historical illustration for a Traitence assessment result.",
+            "You are selecting a symbolic archetype and a historical reflection lens for a Traitence assessment result.",
             f"Module: {module_name} ({module_code}).",
             "Rules:",
-            "- Use ONLY the provided scores and answers. Do NOT diagnose, rank, or claim clinical facts.",
+            "- Treat the archetype as a metaphor for the relative pattern in this attempt, not as a scientific type, fixed trait, diagnosis or ranking of intelligence.",
+            "- Use ONLY the provided scores and answers. Do NOT invent scores, diagnoses, clinical facts or population comparisons.",
             "- Pick exactly one archetype_id from the archetype options and one historical_figure_id from the figure options.",
-            "- Choose the archetype whose profile best matches the person's domain scores and answer patterns.",
-            "- Choose a historical figure whose domain/story is a useful reflective lens for this person's pattern (not a claim they are similar).",
-            "- Write a personalized_connection: 2-3 sentences, warm and specific, referencing the person's actual answer patterns/scores. Must include a clear disclaimer that this is a reflective lens, not evidence of similarity to the historical figure.",
+            "- Choose the archetype whose profile best matches the person's relative domain pattern and recorded answer outcomes in this attempt.",
+            "- If domain scores are close, prefer the even-profile archetype and say the areas were closely matched rather than naming a standout.",
+            "- Choose a historical figure whose domain/story is a useful reflective prompt for this pattern. Never claim the person is similar to, equivalent to or in the lineage of that figure.",
+            "- Write personalized_connection: 2-3 sentences that name the relative pattern, offer one concrete reflection question, and include one concise caveat that this is symbolic only.",
+            "- Do not mention IQ-style scores, percentiles, giftedness, superiority or future success. Do not say the figure's abilities are shared or inferred.",
             "- Return ONLY JSON: {\"archetype_id\": \"...\", \"historical_figure_id\": \"...\", \"personalized_connection\": \"...\"}",
             "",
             "Domain scores (0-100):",
             json.dumps(scores, ensure_ascii=False),
+            "",
+            "Calculation notes:",
+            json.dumps(
+                {
+                    "domain_scores": "Weighted points earned divided by weighted points available in each domain.",
+                    "problem_solving": "Weighted accuracy on moderate and hard cognitive items.",
+                    "consistency": "Descriptive evenness of domain accuracy percentages.",
+                    "memory_recall": "Combined recall score from three short exercises only.",
+                },
+                ensure_ascii=False,
+            ),
             "",
             "Archetype options:",
             json.dumps(arch_options, ensure_ascii=False),
@@ -206,6 +252,7 @@ def select_archetype_and_figure(
             "",
             "Raw answers (sample):",
         ]
+
         prompt_lines.extend(_answer_lines(questions, answers, limit=60))
         prompt_lines.append("")
         prompt_lines.append("Return JSON only.")
@@ -237,7 +284,9 @@ def select_archetype_and_figure(
 
             "disclaimer": arch_data.get("disclaimer"),
             "profile": chosen_arch.get("profile") or {},
+            "relative_note": _relative_pattern_note(scores),
         }
+
     if chosen_fig:
         out["historical_figure"] = {
             "id": chosen_fig.get("id"),
@@ -246,7 +295,9 @@ def select_archetype_and_figure(
             "role": chosen_fig.get("role"),
             "domain": chosen_fig.get("domain"),
             "story": chosen_fig.get("story"),
-            "connection": chosen_fig.get("personalized_connection") or chosen_fig.get("connection"),
+            "connection": chosen_fig.get("personalized_connection")
+            or f"{chosen_fig.get('connection') or ''} {_relative_pattern_note(scores)}".strip(),
+
             "reflection": chosen_fig.get("reflection"),
             "image_path": chosen_fig.get("image_path"),
             "source_url": chosen_fig.get("source_url"),

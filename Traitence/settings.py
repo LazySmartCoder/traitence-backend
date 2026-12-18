@@ -171,13 +171,15 @@ TEMPLATES = [
 WSGI_APPLICATION = 'Traitence.wsgi.application'
 
 
-# Database (Supabase Postgres)
-# Prefer DATABASE_URL (Supabase pooler URI, IPv4-safe for Vercel). Falls back to DB_* vars.
+# Database (Neon Postgres)
+# Prefer DATABASE_URL. Falls back to DB_* vars.
 _DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
 if _DATABASE_URL:
     import urllib.parse as _urlparse
 
     _db = _urlparse.urlparse(_DATABASE_URL)
+    _query = _urlparse.parse_qs(_db.query)
+    _options = {k: v[-1] for k, v in _query.items()} or {'sslmode': 'require'}
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
@@ -186,19 +188,19 @@ if _DATABASE_URL:
             'PASSWORD': _urlparse.unquote(_db.password or ''),
             'HOST': _db.hostname or '',
             'PORT': str(_db.port or 5432),
-            'OPTIONS': {'sslmode': 'require'},
+            'OPTIONS': _options,
         }
     }
 else:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
-            'NAME': os.environ.get('DB_NAME', 'postgres'),
-            'USER': os.environ.get('DB_USER', 'postgres'),
+            'NAME': os.environ.get('DB_NAME', 'neondb'),
+            'USER': os.environ.get('DB_USER', ''),
             'PASSWORD': os.environ.get('DB_PASSWORD', ''),
             'HOST': os.environ.get('DB_HOST', ''),
             'PORT': os.environ.get('DB_PORT', '5432'),
-            'OPTIONS': {'sslmode': 'require'},
+            'OPTIONS': {'sslmode': os.environ.get('DB_SSLMODE', 'require')},
         }
     }
 
@@ -250,7 +252,7 @@ _EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 _EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'true').strip().lower() in {'1', 'true', 'yes', 'on'}
 _EMAIL_TIMEOUT = int(os.environ.get('EMAIL_TIMEOUT', '10'))
 
-DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Traitence <traitence@gmail.com>')
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Traitence <no-reply@traitence.me>')
 
 if django.VERSION >= (6, 1):
     MAILERS = {

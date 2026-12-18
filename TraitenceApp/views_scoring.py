@@ -40,7 +40,12 @@ from .models import (
 from .scoring.iq import compute_iq_scores
 from .scoring.generic import compute_generic_scores
 from .scoring.explanations import generate_preference_insights, generate_question_explanations
-from .scoring.reports import generate_module_report, generate_short_description
+from .scoring.reports import (
+    build_iq_interpretation,
+    generate_iq_report,
+    generate_module_report,
+    generate_short_description,
+)
 from .scoring.archetypes import select_archetype_and_figure
 
 from .auth_views import get_authenticated_user
@@ -249,15 +254,17 @@ def submit_iq_assessment(request):
 
     questions = _apply_question_overrides(_load_iq_bank(), data.get("questions"))
     result = compute_iq_scores(questions, merged_answers, response_times)
+    module_id = str(data.get("module_id") or "IQ").upper()
+    module_name = str(data.get("module_name") or "Intelligence & Cognitive Ability")
     try:
-        explanations = generate_question_explanations(result.get("per_question", []))
+        explanations = generate_question_explanations(
+            result.get("per_question", []), module_id, module_name
+        )
     except Exception:
         explanations = {}
     for item in result.get("per_question", []):
         item["explanation"] = explanations.get(str(item.get("number")), "") or ""
 
-    module_id = str(data.get("module_id") or "IQ").upper()
-    module_name = str(data.get("module_name") or "Intelligence & Cognitive Ability")
     domains = result.get("domains") or {}
     dimensions = [
         {"label": (value or {}).get("label") or key.replace("_", " ").title(), "score": (value or {}).get("score") or 0}
@@ -268,34 +275,72 @@ def submit_iq_assessment(request):
         overall_score = float((result.get("overall") or {}).get("weighted_cognitive_score") or 0)
     except (TypeError, ValueError):
         overall_score = 0.0
+    try:
+        traitence_iq = float((result.get("traitence_iq") or {}).get("score"))
+    except (TypeError, ValueError):
+        traitence_iq = None
     archetype_payload = {}
     try:
         archetype_payload = select_archetype_and_figure(
             module_id, module_name, questions, merged_answers, result,
-            use_ai=False, fetch_media=False,
+            use_ai=True, fetch_media=False,
         )
     except Exception:
         archetype_payload = {}
     strongest = dimensions[0]["label"] if dimensions else "your cognitive profile"
-    growth = dimensions[-1]["label"] if dimensions else "your cognitive profile"
-    summary = (
-        f"Weighted cognitive score: {overall_score:.1f}/100. "
-        f"Strongest area: {strongest}. Growth area: {growth}. "
-        "This is a descriptive performance report, not a standardized IQ or percentile."
+    growth = dimensions[-1]["label"] if dimensions else strongest
+    overall_data = result.get("overall") or {}
+    total_questions = int(overall_data.get("total_questions") or 0)
+    answered = int(overall_data.get("answered") or 0)
+    correct = int(overall_data.get("correct") or 0)
+    answered_not_correct = max(0, answered - correct)
+    unanswered = int(overall_data.get("unanswered") or max(0, total_questions - answered))
+    fallback_summary = (
+        f"On this assessment, your weighted cognitive score was {overall_score:.1f}/100. "
+        f"You answered {answered} of {total_questions} items: {correct} correct, "
+        f"{answered_not_correct} answered but not correct and {unanswered} unanswered. "
+        f"The relatively higher domain was {strongest}; {growth} showed comparatively lower performance "
+        "on this attempt."
     )
-    report_payload = {
-        "module": module_id,
-        "module_name": module_name,
-        "summary": summary,
-        "short_description": summary,
-        "dimensions": dimensions,
-        "insights": [],
-        "timing": result.get("timing") or {},
-        "parameters": [],
-        "insights_definition": [],
-        "model": "template-fallback",
-        "result": result,
-    }
+    question_insights = [
+        {
+            "number": item.get("number"),
+            "question": item.get("question"),
+            "answer": item.get("user_answer"),
+            "correct": bool(item.get("correct")),
+            "insight": item.get("explanation") or "",
+        }
+        for item in (result.get("per_question") or [])
+        if isinstance(item, dict)
+    ]
+    try:
+        report_payload = generate_iq_report(
+            module_id, module_name, questions, merged_answers, response_times, result
+        )
+    except Exception:
+        report_payload = {
+            "module": module_id,
+            "module_name": module_name,
+            "summary": fallback_summary,
+            "short_description": fallback_summary,
+            "timing_note": "",
+            "dimensions": dimensions,
+            "insights": [],
+            "timing": result.get("timing") or {},
+            "parameters": [],
+            "insights_definition": [],
+            "model": "template-fallback",
+            "traitence_iq": result.get("traitence_iq") or {},
+            "result": result,
+            "interpretation": build_iq_interpretation(module_name, result, result.get("timing") or {}),
+        }
+    report_payload.setdefault(
+        "interpretation",
+        build_iq_interpretation(module_name, result, result.get("timing") or {}),
+    )
+    report_payload.setdefault("traitence_iq", result.get("traitence_iq") or {})
+    report_payload["question_insights"] = question_insights
+    summary = report_payload.get("summary") or fallback_summary
     if archetype_payload:
         report_payload["archetype"] = archetype_payload.get("archetype")
         report_payload["historical_figure"] = archetype_payload.get("historical_figure")
@@ -321,10 +366,12 @@ def submit_iq_assessment(request):
             timing=report_payload["timing"],
             questions=questions,
             answers=merged_answers,
+            question_insights=question_insights,
             archetype=archetype_payload.get("archetype") or {},
             historical_figure=archetype_payload.get("historical_figure") or {},
             media_urls=archetype_payload.get("media_urls") or {},
             overall_score=overall_score,
+            traitence_iq=traitence_iq,
             completed_at=timezone.now(),
             **domain_kwargs,
         )
@@ -483,6 +530,7 @@ def module_report_history(request, module_name: str):
         "report",
         "timing",
         "overall_score",
+        "traitence_iq",
         "upvotes",
         "completed_at",
         "created_at",
@@ -510,6 +558,7 @@ def module_report_history(request, module_name: str):
                 "report_id": record.id,
                 "completed_at": record.completed_at,
                 "overall_score": record.overall_score,
+                "traitence_iq": getattr(record, "traitence_iq", None),
                 "upvotes": record.upvotes,
                 "domains": domains,
             }
@@ -635,6 +684,20 @@ def _clean_username(value: object) -> tuple[str | None, str | None]:
     return raw, None
 
 
+def _clean_mobile(value: object) -> str:
+    raw = str(value or "").strip()
+    if not raw:
+        return ""
+    out = "".join(ch for ch in raw if ch.isdigit() or ch == "+")
+    if out.count("+") > 1 or ("+" in out and not out.startswith("+")):
+        out = "+" + out.replace("+", "") if raw.startswith("+") else out.replace("+", "")
+    return out
+
+
+def _mobile_digits(value: str) -> str:
+    return "".join(ch for ch in (value or "") if ch.isdigit())
+
+
 @api_view(["GET", "POST"])
 @permission_classes([AllowAny])
 def profile_view(request):
@@ -644,7 +707,7 @@ def profile_view(request):
 
     profile, _ = UserProfile.objects.get_or_create(
         user=user,
-        defaults={"email": (user.email or "").lower(), "name": (user.email or "").split("@")[0]},
+        defaults={"email": (user.email or "").lower(), "name": ""},
     )
     if request.method == "POST":
         data = request.data
@@ -660,9 +723,26 @@ def profile_view(request):
             ):
                 return Response({"detail": "That username is already taken."}, status=status.HTTP_400_BAD_REQUEST)
             profile.username = username
-        for field in ("name", "mobile", "avatar"):
-            if field in data:
-                setattr(profile, field, str(data.get(field) or ""))
+        if "name" in data:
+            name = str(data.get("name") or "").strip()
+            if not name:
+                return Response({"detail": "Enter your name."}, status=status.HTTP_400_BAD_REQUEST)
+            profile.name = name
+        if "mobile" in data:
+            mobile = _clean_mobile(data.get("mobile"))
+            digits = _mobile_digits(mobile)
+            if len(digits) < 7:
+                return Response({"detail": "Enter a valid phone number."}, status=status.HTTP_400_BAD_REQUEST)
+            taken = False
+            for other in UserProfile.objects.exclude(pk=profile.pk).exclude(mobile="").only("id", "mobile"):
+                if _mobile_digits(other.mobile) == digits:
+                    taken = True
+                    break
+            if taken:
+                return Response({"detail": "That phone number is already in use."}, status=status.HTTP_400_BAD_REQUEST)
+            profile.mobile = mobile
+        if "avatar" in data:
+            profile.avatar = str(data.get("avatar") or "")
         if "show_public_details" in data:
             value = data.get("show_public_details")
             profile.show_public_details = (
@@ -754,6 +834,7 @@ def _completed_reports(user) -> list[dict]:
                     "module_id": code,
                     "module_name": report.get("module_name") or code,
                     "overall_score": record.overall_score,
+                    "traitence_iq": getattr(record, "traitence_iq", None),
                     "upvotes": record.upvotes,
                     "completed_at": record.completed_at,
                     "report_id": record.id,

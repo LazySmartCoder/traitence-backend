@@ -2,12 +2,234 @@ from datetime import timedelta
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
-from django.test import override_settings
+from django.test import SimpleTestCase, override_settings
 from django.utils import timezone
 from rest_framework.test import APITestCase
 
 from . import chat_context, chat_tools
 from .models import ChatSession, EQReport, IQReport, RIReport, UserProfile
+from .scoring.explanations import generate_question_explanations
+from .scoring.iq import compute_iq_scores, score_memory
+from .scoring.reports import build_iq_interpretation, generate_iq_report, IQ_INTERPRETATION_SCHEMA
+
+
+class IQScoringTests(SimpleTestCase):
+    def test_scoring_uses_traitence_iq_without_iq_style_fields(self):
+        questions = [
+            {
+                "number": 1,
+                "domain": "numerical_reasoning",
+                "difficulty": "easy",
+                "weightage": 1,
+                "answer": "2",
+                "estimated_seconds": 20,
+            }
+        ]
+        result = compute_iq_scores(questions, {"1": "2"})
+        traitence_iq = result["traitence_iq"]
+
+        self.assertNotIn("iq_estimate", result)
+        self.assertTrue(all("iq_style_score" not in item for item in result["domains"].values()))
+        self.assertEqual(result["overall"]["weighted_cognitive_score"], 100.0)
+        self.assertEqual(traitence_iq["name"], "IQ by Traitence")
+        self.assertEqual(traitence_iq["score"], 145.0)
+        self.assertEqual(traitence_iq["scale_min"], 70.0)
+        self.assertEqual(traitence_iq["scale_max"], 145.0)
+
+    def test_memory_scoring_separates_retention_from_position(self):
+        scored = score_memory("583714", "538714")
+
+        self.assertEqual(scored["ordered_characters_retained"], 5)
+        self.assertEqual(scored["correct_positions"], 4)
+        self.assertEqual(scored["character_retention"], 83.33)
+        self.assertEqual(scored["positional_accuracy"], 66.67)
+        self.assertFalse(scored["exact_match"])
+
+    def test_difficulty_denominator_includes_unanswered_items(self):
+        questions = [
+            {
+                "number": 1,
+                "domain": "numerical_reasoning",
+                "difficulty": "easy",
+                "weightage": 1,
+                "answer": "2",
+                "estimated_seconds": 20,
+            },
+            {
+                "number": 2,
+                "domain": "numerical_reasoning",
+                "difficulty": "hard",
+                "weightage": 2,
+                "answer": "4",
+                "estimated_seconds": 40,
+            },
+            {
+                "number": 23,
+                "domain": "memory_recall",
+                "difficulty": "moderate",
+                "weightage": 1,
+                "answer": "583714",
+                "question": "Recall the sequence shown before question 1",
+                "memorize_before": {"text": "583714"},
+            },
+        ]
+        result = compute_iq_scores(questions, {"1": "2", "23": "538714"})
+
+        self.assertEqual(result["overall"]["answered"], 2)
+        self.assertEqual(result["overall"]["correct"], 1)
+        self.assertEqual(result["overall"]["answered_but_not_correct"], 1)
+        self.assertEqual(result["overall"]["unanswered"], 1)
+        hard = result["accuracy"]["difficulty_wise_accuracy"]["hard"]
+        self.assertEqual(hard["correct"], 0)
+        self.assertEqual(hard["unanswered"], 1)
+        self.assertEqual(hard["accuracy_percent"], 0.0)
+
+
+class IQAnalysisTests(SimpleTestCase):
+    @patch("TraitenceApp.scoring.reports.chat_completion_json")
+    def test_iq_report_ai_text_keeps_deterministic_scores(self, chat_completion_json):
+        chat_completion_json.return_value = {
+            "summary": "AI summary for this attempt.",
+            "dimensions": [
+                {
+                    "domain": "logical_reasoning",
+                    "meaning": "This domain reflects how you handled the item rules.",
+                }
+            ],
+            "insights": [],
+        }
+        result = {
+            "overall": {"weighted_cognitive_score": 72.5},
+            "domains": {"logical_reasoning": {"label": "Logical reasoning", "score": 80}},
+            "consistency": {"score": 70, "label": "Even profile across domains"},
+            "memory": {"sequential_memory_score": 60},
+            "per_question": [],
+            "timing": {},
+        }
+        report = generate_iq_report("IQ", "Intelligence", [], {}, {}, result)
+        self.assertEqual(report["summary"], "AI summary for this attempt.")
+        self.assertEqual(report["dimensions"][0]["score"], 80.0)
+        self.assertEqual(
+            report["dimensions"][0]["meaning"],
+            "This domain reflects how you handled the item rules.",
+        )
+        self.assertTrue(report["insights"])
+
+    @patch("TraitenceApp.scoring.reports.chat_completion_json")
+    def test_iq_interpretation_uses_ai_text_within_required_schema(self, chat_completion_json):
+        def respond(messages, **_kwargs):
+            prompt = messages[0]["content"]
+            if "TRAITENCE — IQ ASSESSMENT RESULT INTERPRETATION ENGINE" in prompt:
+                return {
+                    "executive_summary": "AI interpretation of this attempt.",
+                    "domain_analysis": {
+                        "logical_reasoning": {
+                            "interpretation": "AI domain interpretation.",
+                            "relative_position": "Relative strength in this attempt.",
+                        }
+                    },
+                    "cognitive_strengths": ["AI-derived strength"],
+                }
+            return {"summary": "AI report summary."}
+
+        chat_completion_json.side_effect = respond
+        result = {
+            "engine": "traitence-iq-v1",
+            "overall": {
+                "weighted_cognitive_score": 72.5,
+                "total_questions": 4,
+                "cognitive_questions": 4,
+                "answered": 4,
+                "unanswered": 0,
+                "correct": 3,
+                "cognitive_correct": 3,
+            },
+            "domains": {
+                "logical_reasoning": {
+                    "label": "Logical reasoning",
+                    "score": 80,
+                    "earned_weight": 8,
+                    "total_weight": 10,
+                    "correct": 3,
+                    "total_questions": 4,
+                    "answered": 4,
+                    "accuracy_percent": 75,
+                }
+            },
+            "memory": {"exercises": [], "note": "Descriptive recall metrics."},
+            "accuracy": {"difficulty_wise_accuracy": {}},
+            "timing": {},
+            "per_question": [],
+        }
+        report = generate_iq_report("IQ", "Intelligence", [], {}, {}, result)
+        interpretation = report["interpretation"]
+
+        self.assertEqual(set(interpretation), set(IQ_INTERPRETATION_SCHEMA))
+        self.assertEqual(interpretation["report_title"], "Your Cognitive Performance Profile")
+        self.assertEqual(interpretation["executive_summary"], "AI interpretation of this attempt.")
+        self.assertEqual(
+            interpretation["domain_analysis"]["logical_reasoning"]["interpretation"],
+            "AI domain interpretation.",
+        )
+        self.assertEqual(interpretation["cognitive_strengths"], ["AI-derived strength"])
+        self.assertIn("three recall tasks", interpretation["memory_analysis"].lower())
+        self.assertEqual(report["dimensions"][0]["score"], 80.0)
+
+    def test_iq_interpretation_fallback_stays_cautious_without_timing(self):
+        interpretation = build_iq_interpretation(
+            "Intelligence",
+            {
+                "overall": {"total_questions": 0, "answered": 0, "correct": 0, "unanswered": 0},
+                "domains": {},
+                "memory": {},
+                "accuracy": {},
+            },
+            {},
+        )
+
+        self.assertEqual(set(interpretation), set(IQ_INTERPRETATION_SCHEMA))
+        self.assertIn("no usable response-time data", interpretation["response_time_analysis"].lower())
+        self.assertIn("three recall tasks", interpretation["memory_analysis"].lower())
+        self.assertTrue(interpretation["interpretation_limitations"])
+
+    @patch("TraitenceApp.scoring.explanations.chat_completion_json")
+    def test_iq_explanations_use_ai_with_deterministic_fallback(self, chat_completion_json):
+        chat_completion_json.return_value = {
+            "explanations": [
+                {
+                    "number": 1,
+                    "explanation": (
+                        "The rule rewards tracking each step in the sequence and checking how "
+                        "neighbouring terms relate before committing to an answer."
+                    ),
+                }
+            ]
+        }
+        per_question = [
+            {
+                "number": 1,
+                "question": "Which number comes next?",
+                "user_answer": "5",
+                "correct_answer": "7",
+                "correct": True,
+                "answered": True,
+                "domain": "numerical_reasoning",
+                "difficulty": "moderate",
+            },
+            {
+                "number": 2,
+                "question": "Which figure completes the pattern?",
+                "user_answer": "A",
+                "correct_answer": "B",
+                "correct": False,
+                "answered": True,
+                "domain": "abstract_reasoning",
+                "difficulty": "hard",
+            },
+        ]
+        explanations = generate_question_explanations(per_question, "IQ", "Intelligence")
+        self.assertIn("tracking each step", explanations["1"])
+        self.assertIn("The correct answer is B", explanations["2"])
 
 
 class ModuleAssessmentSubmissionTests(APITestCase):
@@ -20,8 +242,13 @@ class ModuleAssessmentSubmissionTests(APITestCase):
 
         self.assertEqual(response.status_code, 400)
 
+    @patch("TraitenceApp.views_scoring.generate_short_description", return_value="")
+    @patch("TraitenceApp.views_scoring.select_archetype_and_figure", return_value={})
+    @patch("TraitenceApp.views_scoring.generate_preference_insights", return_value=[])
     @patch("TraitenceApp.views_scoring.generate_module_report")
-    def test_module_submission_returns_result_without_storing_scores(self, generate_module_report):
+    def test_module_submission_returns_result_without_storing_scores(
+        self, generate_module_report, _insights, _archetype, _short_description
+    ):
         generate_module_report.return_value = {}
         response = self.client.post(
             "/api/assessments/submit/EQ/",
@@ -40,8 +267,26 @@ class ModuleAssessmentSubmissionTests(APITestCase):
         self.assertIn("result", response.data)
         self.assertIn("report_id", response.data)
 
+    @patch("TraitenceApp.scoring.archetypes.chat_completion_json", return_value=None)
     @patch("TraitenceApp.views_scoring.generate_question_explanations", return_value={})
-    def test_iq_submission_is_listed_on_profile(self, _generate_explanations):
+    @patch("TraitenceApp.views_scoring.generate_iq_report")
+    def test_iq_submission_is_listed_on_profile(
+        self, generate_iq_report, _generate_explanations, _archetype_chat
+    ):
+        generate_iq_report.return_value = {
+            "module": "IQ",
+            "module_name": "Intelligence Quotient",
+            "summary": "AI summary",
+            "short_description": "AI summary",
+            "timing_note": "",
+            "dimensions": [],
+            "insights": [],
+            "timing": {},
+            "parameters": [],
+            "insights_definition": [],
+            "model": "test-model",
+            "result": {},
+        }
         response = self.client.post(
             "/api/assessments/iq/submit/",
             {
@@ -64,6 +309,7 @@ class ModuleAssessmentSubmissionTests(APITestCase):
         report = IQReport.objects.first()
         self.assertTrue(report.archetype)
         self.assertTrue(report.historical_figure)
+        self.assertIsNotNone(report.traitence_iq)
 
         self.client.force_authenticate(user=get_user_model().objects.get(email="iq@example.com"))
         profile = self.client.get("/api/auth/me/")

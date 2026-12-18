@@ -359,6 +359,7 @@ class SQReport(ModuleReport):
 
 
 class IQReport(ModuleReport):
+    traitence_iq = models.FloatField(null=True, blank=True)
     numerical_reasoning = models.FloatField(null=True, blank=True)
     logical_reasoning = models.FloatField(null=True, blank=True)
     verbal_reasoning = models.FloatField(null=True, blank=True)

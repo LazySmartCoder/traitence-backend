@@ -45,8 +45,15 @@ def _get_or_create_user(email: str):
             updates.append("email")
         if updates:
             user.save(update_fields=updates)
-    profile, _ = UserProfile.objects.get_or_create(user=user, defaults={"email": email, "name": email.split("@")[0]})
-    if (profile.email or "").lower() != email:
+    profile = UserProfile.objects.filter(user=user).first()
+    if profile is None:
+        profile = UserProfile.objects.filter(email__iexact=email).first()
+        if profile and profile.user_id != user.id:
+            profile = None
+    if profile is None:
+        profile = UserProfile(user=user, email=email, name="")
+        profile.save()
+    elif (profile.email or "").lower() != email:
         profile.email = email
         profile.save(update_fields=["email"])
     return user, profile
@@ -55,7 +62,7 @@ def _get_or_create_user(email: str):
 def _registered(email: str) -> bool:
     if not email:
         return False
-    return UserProfile.objects.filter(email__iexact=email).exists() or get_user_model().objects.filter(email__iexact=email).exists()
+    return UserProfile.objects.filter(email__iexact=email).exclude(name="").exists()
 
 
 def _email_in_use(email: str, exclude_user_id: int | None = None) -> bool:
