@@ -1,39 +1,49 @@
 ﻿from __future__ import annotations
 
 import json
-import math
-import zlib
-from pathlib import Path
+import re
 from typing import Any
-
-from django.conf import settings
+from urllib.parse import quote
 
 from ..llm import chat_completion_json
-from .wiki_images import build_media_urls
+from .wiki_images import verify_wikipedia_page
 
 
-def _load_json(path: Path) -> dict[str, Any]:
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
-        return {}
-    return data if isinstance(data, dict) else {}
+ARCHETYPE_DOMAIN_LABELS = {
+    "logical_reasoning": "logical reasoning",
+    "numerical_reasoning": "numerical reasoning",
+    "abstract_reasoning": "abstract pattern reasoning",
+    "verbal_reasoning": "verbal reasoning",
+    "problem_solving": "problem solving",
+    "memory_recall": "the recall exercises",
+}
+
+ARCHETYPE_DISCLAIMER = "A symbolic reflection of this attempt's pattern; not a standardized IQ score, clinical evaluation, fixed type, or validated intelligence classification."
+HISTORICAL_DISCLAIMER = "Historical illustration only. This figure was not assessed by Traitence, and no score or profile is attributed to them. A reflection lens, not evidence of similarity, diagnosis, equivalence, or endorsement."
+MAX_NAME_ATTEMPTS = 4
+
+POPULAR_ARCHETYPES = [
+    {"name": "The Logician", "search": "Logic", "domains": ["logical_reasoning"], "tagline": "One clear step at a time"},
+    {"name": "The Numerist", "search": "Mathematics", "domains": ["numerical_reasoning"], "tagline": "Comfortable with numbers"},
+    {"name": "The Pattern Weaver", "search": "Pattern", "domains": ["abstract_reasoning"], "tagline": "Spots the shape behind the details"},
+    {"name": "The Wordsmith", "search": "Language", "domains": ["verbal_reasoning"], "tagline": "Thinks in precise language"},
+    {"name": "The Memory Architect", "search": "Memory", "domains": ["memory_recall"], "tagline": "Builds structures for recall"},
+]
+
+POPULAR_FIGURES = [
+    {"name": "Srinivasa Ramanujan", "search": "Srinivasa Ramanujan", "role": "Mathematics", "domains": ["numerical_reasoning"]},
+    {"name": "Alan Turing", "search": "Alan Turing", "role": "Logic & computing", "domains": ["logical_reasoning"]},
+    {"name": "Leonardo da Vinci", "search": "Leonardo da Vinci", "role": "Art & invention", "domains": ["abstract_reasoning"]},
+    {"name": "Jane Austen", "search": "Jane Austen", "role": "Literature", "domains": ["verbal_reasoning"]},
+    {"name": "Hermann Ebbinghaus", "search": "Hermann Ebbinghaus", "role": "Memory research", "domains": ["memory_recall"]},
+    {"name": "Albert Einstein", "search": "Albert Einstein", "role": "Physics", "domains": []},
+    {"name": "Ada Lovelace", "search": "Ada Lovelace", "role": "Computing", "domains": []},
+]
 
 
-def load_module_archetypes(module_code: str) -> dict[str, Any]:
-    key = (module_code or "").strip().upper()
-    if not key:
-        return {}
-    base = Path(settings.BASE_DIR) / "Archetypes_and_Historical" / key
-    return _load_json(base / "archetype.json")
-
-
-def load_module_historical(module_code: str) -> dict[str, Any]:
-    key = (module_code or "").strip().upper()
-    if not key:
-        return {}
-    base = Path(settings.BASE_DIR) / "Archetypes_and_Historical" / key
-    return _load_json(base / "historical.json")
+def _slug(text: str) -> str:
+    value = re.sub(r"[^a-z0-9]+", "_", str(text or "").strip().lower()).strip("_")
+    return value or "reflection"
 
 
 def _scores(result: dict[str, Any]) -> dict[str, float]:
@@ -64,16 +74,6 @@ def _scores(result: dict[str, Any]) -> dict[str, float]:
     return out
 
 
-ARCHETYPE_DOMAIN_LABELS = {
-    "logical_reasoning": "logical reasoning",
-    "numerical_reasoning": "numerical reasoning",
-    "abstract_reasoning": "abstract pattern reasoning",
-    "verbal_reasoning": "verbal reasoning",
-    "problem_solving": "moderate and hard problem solving",
-    "memory_recall": "the three recall exercises",
-}
-
-
 def _relative_pattern_note(scores: dict[str, float]) -> str:
     reasoning = {
         key: value
@@ -81,107 +81,313 @@ def _relative_pattern_note(scores: dict[str, float]) -> str:
         if key in ("logical_reasoning", "numerical_reasoning", "abstract_reasoning", "verbal_reasoning")
     }
     if not reasoning:
-        return "No domain data was available, so this archetype is only a neutral symbolic prompt."
+        return "I couldn't see enough domain data from this attempt, so take this as a gentle reflection prompt, not a fixed label."
 
     ranked = sorted(reasoning.items(), key=lambda item: item[1], reverse=True)
     spread = ranked[0][1] - ranked[-1][1]
+    top_label = ARCHETYPE_DOMAIN_LABELS.get(ranked[0][0], ranked[0][0].replace("_", " "))
+    bottom_label = ARCHETYPE_DOMAIN_LABELS.get(ranked[-1][0], ranked[-1][0].replace("_", " "))
+
+    if spread <= 2:
+        return (
+            f"Your thinking areas came through pretty evenly this time, with {top_label} and {bottom_label} sitting close together. "
+            "That balance is a real strength - it means you have more than one way to approach a problem."
+        )
     if spread <= 5:
-        return "Your measured domains were closely matched in this attempt, so this archetype reflects a broadly even pattern rather than a clear standout."
-
-    top_label = ARCHETYPE_DOMAIN_LABELS.get(ranked[0][0], ranked[0][0])
-    bottom_label = ARCHETYPE_DOMAIN_LABELS.get(ranked[-1][0], ranked[-1][0])
+        return (
+            f"Your scores were fairly close overall, with {top_label} showing up a bit more naturally and {bottom_label} being a good place to build confidence. "
+            "Nothing here boxes you in; it's just a snapshot of how this attempt felt."
+        )
     return (
-        f"Within this attempt, {top_label} was the relatively higher area and {bottom_label} was comparatively lower. "
-        "This is a symbolic reflection of the recorded pattern, not a fixed classification."
+        f"What really showed up for you this time was {top_label} - that felt like your natural gear. "
+        f"{bottom_label.capitalize()} didn't shine as brightly here, but that's not a weakness; it's just an area you can grow into at your own pace. "
+        "This is only a snapshot of this attempt, not a label on who you are."
     )
-
-
-def _nearest_archetype(archetypes: list[dict[str, Any]], scores: dict[str, float]) -> dict[str, Any] | None:
-
-    best = None
-    best_key = None
-    for item in archetypes:
-        profile = item.get("profile") or {}
-        keys = [k for k in profile.keys() if k in scores]
-        if not keys:
-            continue
-        dist = sum((float(scores[k]) - float(profile.get(k, 50))) ** 2 for k in keys) / len(keys)
-        is_fallback = 0 if item.get("fallback") else 1
-        stable = str(item.get("id") or "")
-        key = (dist, is_fallback, stable)
-        if best_key is None or key < best_key:
-            best_key = key
-            best = item
-    if best is None:
-        for item in archetypes:
-            if item.get("fallback"):
-                return item
-        return archetypes[0] if archetypes else None
-    return best
-
-
-def _pick_historical(figures: list[dict[str, Any]], scores: dict[str, float], archetype: dict[str, Any] | None) -> dict[str, Any] | None:
-    if not figures:
-        return None
-    # Prefer a domain the archetype emphasizes / highest score domain, rotate stably.
-    domain = None
-    if scores:
-        domain = max(scores.items(), key=lambda kv: kv[1])[0]
-    if archetype:
-        profile = archetype.get("profile") or {}
-        if profile:
-            top = max(profile.items(), key=lambda kv: float(kv[1]) if isinstance(kv[1], (int, float)) else 0)[0]
-            # prefer top archetype domain if scores missing/tied
-            if not domain or scores.get(domain, 0) == scores.get(top, -1):
-                domain = top
-    eligible = [f for f in figures if f.get("domain") == domain] if domain else []
-    pool = eligible or figures
-    seed = f"{domain}|{(archetype or {}).get('id','')}|{len(scores)}"
-    idx = zlib.crc32(seed.encode("utf-8")) % len(pool)
-    return pool[idx]
 
 
 def _answer_lines(questions: list[dict[str, Any]], answers: dict[str, Any], limit: int = 60) -> list[str]:
     answer_map = {str(k): v for k, v in (answers or {}).items()}
     lines: list[str] = []
     for q in questions[:limit]:
-        num = str(q.get("number"))
-        if num not in answer_map:
+        number = str(q.get("number"))
+        if number not in answer_map:
             continue
-        sel = answer_map[num]
+        selected = answer_map[number]
         text = q.get("question") or q.get("text") or q.get("prompt") or ""
-        # resolve option text when possible
-        sel_text = sel
-        opts = q.get("options")
-        if isinstance(opts, list):
-            # options can be list of strings or dicts
+        selected_text = selected
+        options = q.get("options")
+        if isinstance(options, list):
             try:
-                if isinstance(sel, int) or (isinstance(sel, str) and sel.isdigit()):
-                    idx = int(sel)
-                    if 0 <= idx < len(opts):
-                        o = opts[idx]
-                        sel_text = o.get("text") if isinstance(o, dict) else o
+                if isinstance(selected, int) or (isinstance(selected, str) and str(selected).isdigit()):
+                    index = int(selected)
+                    if 0 <= index < len(options):
+                        option = options[index]
+                        selected_text = option.get("text") if isinstance(option, dict) else option
             except Exception:
                 pass
-            for o in opts:
-                if isinstance(o, dict):
-                    if str(o.get("value")) == str(sel) or str(o.get("id")) == str(sel):
-                        sel_text = o.get("text") or o.get("label") or sel_text
+            for option in options:
+                if isinstance(option, dict):
+                    if str(option.get("value")) == str(selected) or str(option.get("id")) == str(selected):
+                        selected_text = option.get("text") or option.get("label") or selected_text
         domain = q.get("domain") or ""
-        lines.append(f"- [{domain}] Q{num}: {text} | answer: {sel_text}")
+        lines.append(f"- [{domain}] Q{number}: {text} | answer: {selected_text}")
     return lines
 
 
-def _call_ollama(prompt: str) -> dict[str, Any] | None:
+def _clean_text(value: Any, fallback: str = "") -> str:
+    if isinstance(value, str) and value.strip():
+        return " ".join(value.strip().split())
+    return fallback
+
+
+def _result_trace(result: dict[str, Any]) -> dict[str, Any]:
+    overall = result.get("overall") or {}
+    accuracy = result.get("accuracy") or {}
+    memory = result.get("memory") or {}
+    trace: dict[str, Any] = {
+        "overall_weighted_cognitive_score": overall.get("weighted_cognitive_score"),
+        "overall_score": overall.get("score"),
+        "total_questions": overall.get("total_questions"),
+        "answered": overall.get("answered"),
+        "correct": overall.get("correct"),
+        "accuracy_percent": accuracy.get("overall_accuracy_percent"),
+        "cognitive_accuracy_percent": accuracy.get("cognitive_accuracy_percent"),
+        "problem_solving_score": (result.get("problem_solving") or {}).get("score"),
+        "consistency_score": (result.get("consistency") or {}).get("score"),
+        "memory_recall": {
+            "score": memory.get("sequential_memory_score"),
+            "retention_percent": memory.get("memory_retention_percent"),
+            "positional_accuracy_percent": memory.get("average_positional_accuracy_percent"),
+        },
+    }
+    traitence_iq = result.get("traitence_iq")
+    if isinstance(traitence_iq, dict) and traitence_iq.get("score") is not None:
+        trace["traitence_iq"] = {
+            "name": traitence_iq.get("name") or "IQ by Traitence",
+            "score": traitence_iq.get("score"),
+            "scale_min": traitence_iq.get("scale_min"),
+            "scale_max": traitence_iq.get("scale_max"),
+            "note": "Traitence assessment score for this attempt; not a standardized clinical IQ score.",
+        }
+    return trace
+
+
+def _call_ai(prompt: str) -> dict[str, Any] | None:
     try:
         return chat_completion_json(
             [{"role": "user", "content": prompt}],
-            timeout=90,
-            max_tokens=600,
+            timeout=120,
+            max_tokens=1400,
             reasoning_effort="low",
         )
     except Exception:
         return None
+
+
+def _resolve_identity(query: str, name: str = "") -> dict[str, Any]:
+    for candidate in (query, name):
+        if not candidate:
+            continue
+        page = verify_wikipedia_page(candidate)
+        if page:
+            return page
+    search = quote((query or name or "thinking").strip())
+    return {
+        "title": name or query,
+        "image_url": None,
+        "page_url": f"https://en.wikipedia.org/w/index.php?search={search}",
+    }
+
+
+def _pick_popular(items: list[dict[str, Any]], scores: dict[str, float]) -> dict[str, Any]:
+    ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
+    for domain, _ in ranked:
+        for item in items:
+            if domain in item.get("domains", []):
+                return item
+    return items[int(sum(scores.values())) % len(items)]
+
+
+def _fallback_archetype(scores: dict[str, float], relative_note: str) -> dict[str, Any]:
+    entry = _pick_popular(POPULAR_ARCHETYPES, scores)
+    wikipedia = _resolve_identity(str(entry["search"]), str(entry["name"]))
+    domain_label = ARCHETYPE_DOMAIN_LABELS.get(str(entry["domains"][0]), "thinking")
+    candidate = {
+        "name": entry["name"],
+        "tagline": entry["tagline"],
+        "description": f"{entry['name']} is a symbolic reflection of this attempt's pattern.",
+        "what": f"This archetype reflects how this attempt leaned on {domain_label}.",
+        "why": relative_note,
+        "how": "Use this as a mirror, not a box. Notice where this pattern shows up this week, then compare it with your domain scores.",
+    }
+    item = _pack_archetype(candidate, wikipedia, relative_note)
+    item["name"] = str(entry["name"])
+    item["id"] = _slug(str(entry["name"]))
+    item["image_query"] = entry["search"]
+    item["image_search"] = entry["search"]
+    item["source_status"] = "wikipedia_verified" if wikipedia.get("image_url") else "traitence_fallback"
+    return item
+
+
+def _fallback_figure(scores: dict[str, float], relative_note: str) -> dict[str, Any]:
+    entry = _pick_popular(POPULAR_FIGURES, scores)
+    wikipedia = _resolve_identity(str(entry["search"]), str(entry["name"]))
+    candidate = {
+        "name": entry["name"],
+        "role": entry["role"],
+        "story": f"{entry['name']} is known for work in {str(entry['role']).lower()}.",
+        "what": f"A respectful look at {entry['name']}'s work in {str(entry['role']).lower()}.",
+        "why": f"{relative_note} Treat this figure as a spark of inspiration, not proof you're alike.",
+        "how": "Pick one small habit from this lens and try it out in something real this week.",
+    }
+    item = _pack_figure(candidate, wikipedia, relative_note, scores)
+    item["image_query"] = entry["search"]
+    item["image_search"] = entry["search"]
+    item["source_status"] = "wikipedia_verified" if wikipedia.get("image_url") else "traitence_fallback"
+    return item
+
+
+def _selection_prompt(
+    module_name: str,
+    module_code: str,
+    scores: dict[str, float],
+    trace: dict[str, Any],
+    relative_note: str,
+    answer_lines: list[str],
+    rejected_archetype: list[str],
+    rejected_figure: list[str],
+) -> str:
+    lines = [
+        "You are a warm, emotionally intelligent older-brother voice writing for a Traitence assessment result.",
+        f"Module: {module_name} ({module_code}).",
+        "Task: identify one symbolic archetype name AND one real historical figure name for this person, based only on this attempt.",
+        "Do NOT pick from a fixed preset list. Choose freely; the names below are only examples of a good Wikipedia search query.",
+        "WIKIPEDIA SEARCH RULE:",
+        "- Give each identity a display name and an image_search: a short query that Wikipedia's own search would find. It does not have to be an exact page title; we resolve it through the Wikipedia API and use the first matching page with a lead photo.",
+        "- Good archetype queries: 'Logic', 'Mathematics', 'Pattern', 'Memory', 'Language', 'Chess', 'Cartographer', 'Architecture'. A warm display name such as 'The Logician' or 'The Pattern Weaver' is welcome.",
+        "- Good historical-figure queries: 'Albert Einstein', 'Ada Lovelace', 'Alan Turing', 'Srinivasa Ramanujan', 'Leonardo da Vinci', 'Marie Curie', 'Hypatia', 'Jane Austen'. Use the person's full name for both name and image_search.",
+        "- Popular figures are reflection lenses only: never state or imply their IQ, giftedness, superiority, or that the user is similar to them.",
+        "- If you cannot think of a real, well-known query, return an empty string for that name instead of inventing one.",
+        "- Never reuse a rejected name or search query.",
+        "Tone rules:",
+        "- Sound like a caring big brother: honest, encouraging, grounded, human. No clinical tone, no hype, no generic filler.",
+        "- Celebrate what came naturally; be gentle about what was quieter. Never shame, never call weak/poor.",
+        "- Be specific to THESE scores and answer patterns.",
+        "Safety rules:",
+        "- Archetype is a metaphor for this attempt's pattern, not a scientific type, diagnosis, fixed trait, or ranking of intelligence.",
+        "- Historical figure is a reflection lens only. NEVER claim the person is similar to, equivalent to, or shares abilities with that figure.",
+        "- Do not say standardized IQ, giftedness, superiority, percentiles, or future success. If using the Traitence score, call it 'your Traitence result' and use only the supplied number.",
+        "Writing rules:",
+        "- archetype.tagline/description: short and warm.",
+        "- archetype.what: 1-2 sentences on what this represents in this attempt.",
+        "- archetype.why: 1-2 sentences tracing it to the real evidence: name the relatively higher area and the relatively quieter area (or the evenness), refer to the Traitence result/score, and how the raw answers leaned. End with a gentle reminder that it is a snapshot, not a fixed label.",
+        "- archetype.how: 1-2 sentences with one small practical real-life step.",
+        "- historical_figure.role/story: factual, respectful, 1-2 sentences.",
+        "- historical_figure.what/why/how: same structure; connect the figure's lens to this attempt's pattern without claiming similarity.",
+        '- Return ONLY JSON: {"archetype":{"name":"","image_search":"","tagline":"","description":"","what":"","why":"","how":""},"historical_figure":{"name":"","image_search":"","role":"","story":"","domain":"","what":"","why":"","how":""}}',
+        "",
+        "Domain scores (0-100):",
+        json.dumps(scores, ensure_ascii=False),
+        "",
+        "Traitence result trace (use this, do not invent numbers):",
+        json.dumps(trace, ensure_ascii=False),
+        "",
+        "Deterministic pattern note (for grounding):",
+        relative_note,
+        "",
+        "Raw answers (sample; trace your reasoning to these):",
+        *(answer_lines or ["- (no answers provided)"]),
+    ]
+    if rejected_archetype:
+        lines.extend(["", "Rejected archetype names (never suggest these again):", ", ".join(rejected_archetype)])
+    if rejected_figure:
+        lines.extend(["", "Rejected historical figure names (never suggest these again):", ", ".join(rejected_figure)])
+    lines.extend(["", "Return JSON only."])
+    return "\n".join(lines)
+
+
+def _remember_rejected(items: list[str], name: str) -> None:
+    value = name.strip()
+    if value and value not in items:
+        items.append(value)
+
+
+def _pack_archetype(
+    candidate: dict[str, Any],
+    wikipedia: dict[str, Any],
+    relative_note: str,
+) -> dict[str, Any]:
+    name = _clean_text(candidate.get("name")) or _clean_text(wikipedia.get("title"), "Reflective thinker")
+    description = _clean_text(
+        candidate.get("description"),
+        f"{name} is a symbolic reflection of the pattern in this attempt.",
+    )
+    item = {
+        "id": _slug(name),
+        "name": name,
+        "tagline": _clean_text(candidate.get("tagline")),
+        "description": description,
+        "theme": "Architecture of thought",
+        "disclaimer": ARCHETYPE_DISCLAIMER,
+        "relative_note": relative_note,
+        "image_path": "",
+        "image_query": name,
+        "image_search": name,
+        "image_url": wikipedia.get("image_url"),
+        "wikipedia_title": wikipedia.get("title") or name,
+        "source_url": wikipedia.get("page_url"),
+        "source_status": "wikipedia_verified",
+        "profile": {},
+    }
+    item["guide_what"] = _clean_text(candidate.get("what"), description)
+    item["guide_why"] = _clean_text(candidate.get("why"), relative_note)
+    item["guide_how"] = _clean_text(
+        candidate.get("how"),
+        "Use this as a mirror, not a box. Notice where this pattern shows up in your day-to-day, then look at your domain scores for the full picture.",
+    )
+    return item
+
+
+def _pack_figure(
+    candidate: dict[str, Any],
+    wikipedia: dict[str, Any],
+    relative_note: str,
+    scores: dict[str, float],
+) -> dict[str, Any]:
+    name = _clean_text(wikipedia.get("title"), _clean_text(candidate.get("name")))
+    ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
+    default_domain = ranked[0][0] if ranked else "logical_reasoning"
+    story = _clean_text(
+        candidate.get("story"),
+        f"{name} is used here as a respectful historical reflection lens, not as a comparison.",
+    )
+    item = {
+        "id": _slug(name),
+        "name": name,
+        "role": _clean_text(candidate.get("role"), "Historical figure"),
+        "domain": _clean_text(candidate.get("domain"), default_domain),
+        "story": story,
+        "image_path": "",
+        "image_query": name,
+        "image_search": name,
+        "image_url": wikipedia.get("image_url"),
+        "wikipedia_title": wikipedia.get("title") or name,
+        "source_url": wikipedia.get("page_url"),
+        "source_status": "wikipedia_verified",
+        "disclaimer": HISTORICAL_DISCLAIMER,
+    }
+    item["guide_what"] = _clean_text(candidate.get("what"), story)
+    item["guide_why"] = _clean_text(
+        candidate.get("why"),
+        f"{relative_note} Think of this figure as a spark of inspiration, not proof you're like this person.",
+    )
+    item["guide_how"] = _clean_text(
+        candidate.get("how"),
+        "Pick one small habit from this lens and try it out in something real this week.",
+    )
+    item["connection"] = item["guide_why"]
+    item["reflection"] = item["guide_how"]
+    return item
 
 
 def select_archetype_and_figure(
@@ -193,123 +399,92 @@ def select_archetype_and_figure(
     use_ai: bool = True,
     fetch_media: bool = True,
 ) -> dict[str, Any]:
-
     scores = _scores(result)
-    arch_data = load_module_archetypes(module_code)
-    hist_data = load_module_historical(module_code)
-    archetypes = [a for a in (arch_data.get("archetypes") or []) if isinstance(a, dict)]
-    figures = [f for f in (hist_data.get("figures") or []) if isinstance(f, dict)]
-    if not archetypes and not figures:
+    relative_note = _relative_pattern_note(scores)
+    trace = _result_trace(result)
+    answer_lines = _answer_lines(questions, answers, limit=60)
+
+    if not use_ai:
         return {}
 
-    chosen_arch = _nearest_archetype(archetypes, scores)
-    chosen_fig = _pick_historical(figures, scores, chosen_arch)
+    selected_arch: dict[str, Any] | None = None
+    selected_figure: dict[str, Any] | None = None
+    rejected_arch: list[str] = []
+    rejected_figure: list[str] = []
 
-    # Ask Ollama to pick best match using scores + raw answers; fall back to deterministic.
-    if use_ai and (archetypes or figures):
+    for _ in range(MAX_NAME_ATTEMPTS):
+        prompt = _selection_prompt(
+            module_name,
+            module_code,
+            scores,
+            trace,
+            relative_note,
+            answer_lines,
+            rejected_arch,
+            rejected_figure,
+        )
+        parsed = _call_ai(prompt)
+        if not isinstance(parsed, dict):
+            continue
 
-        arch_options = [
-            {"id": a.get("id"), "name": a.get("name"), "tagline": a.get("tagline"), "description": a.get("description"), "profile": a.get("profile")}
-            for a in archetypes
-        ]
-        fig_options = [
-            {"id": f.get("id"), "name": f.get("name"), "role": f.get("role"), "domain": f.get("domain"), "story": f.get("story"), "connection": f.get("connection"), "reflection": f.get("reflection")}
-            for f in figures
-        ]
-        prompt_lines = [
-            "You are selecting a symbolic archetype and a historical reflection lens for a Traitence assessment result.",
-            f"Module: {module_name} ({module_code}).",
-            "Rules:",
-            "- Treat the archetype as a metaphor for the relative pattern in this attempt, not as a scientific type, fixed trait, diagnosis or ranking of intelligence.",
-            "- Use ONLY the provided scores and answers. Do NOT invent scores, diagnoses, clinical facts or population comparisons.",
-            "- Pick exactly one archetype_id from the archetype options and one historical_figure_id from the figure options.",
-            "- Choose the archetype whose profile best matches the person's relative domain pattern and recorded answer outcomes in this attempt.",
-            "- If domain scores are close, prefer the even-profile archetype and say the areas were closely matched rather than naming a standout.",
-            "- Choose a historical figure whose domain/story is a useful reflective prompt for this pattern. Never claim the person is similar to, equivalent to or in the lineage of that figure.",
-            "- Write personalized_connection: 2-3 sentences that name the relative pattern, offer one concrete reflection question, and include one concise caveat that this is symbolic only.",
-            "- Do not mention IQ-style scores, percentiles, giftedness, superiority or future success. Do not say the figure's abilities are shared or inferred.",
-            "- Return ONLY JSON: {\"archetype_id\": \"...\", \"historical_figure_id\": \"...\", \"personalized_connection\": \"...\"}",
-            "",
-            "Domain scores (0-100):",
-            json.dumps(scores, ensure_ascii=False),
-            "",
-            "Calculation notes:",
-            json.dumps(
-                {
-                    "domain_scores": "Weighted points earned divided by weighted points available in each domain.",
-                    "problem_solving": "Weighted accuracy on moderate and hard cognitive items.",
-                    "consistency": "Descriptive evenness of domain accuracy percentages.",
-                    "memory_recall": "Combined recall score from three short exercises only.",
-                },
-                ensure_ascii=False,
-            ),
-            "",
-            "Archetype options:",
-            json.dumps(arch_options, ensure_ascii=False),
-            "",
-            "Historical figure options:",
-            json.dumps(fig_options, ensure_ascii=False),
-            "",
-            "Raw answers (sample):",
-        ]
+        if selected_arch is None:
+            candidate = parsed.get("archetype")
+            if isinstance(candidate, dict):
+                name = _clean_text(candidate.get("name"))
+                query = _clean_text(candidate.get("image_search") or candidate.get("image_query")) or name
+                if name or query:
+                    wikipedia = verify_wikipedia_page(query) or verify_wikipedia_page(name)
+                    if wikipedia:
+                        selected_arch = _pack_archetype(candidate, wikipedia, relative_note)
+                        selected_arch["image_query"] = query
+                        selected_arch["image_search"] = query
+                    else:
+                        _remember_rejected(rejected_arch, name)
+                        _remember_rejected(rejected_arch, query)
 
-        prompt_lines.extend(_answer_lines(questions, answers, limit=60))
-        prompt_lines.append("")
-        prompt_lines.append("Return JSON only.")
-        parsed = _call_ollama("\n".join(prompt_lines))
-        if isinstance(parsed, dict):
-            aid = str(parsed.get("archetype_id") or "")
-            hid = str(parsed.get("historical_figure_id") or "")
-            by_a = {str(a.get("id")): a for a in archetypes}
-            by_h = {str(f.get("id")): f for f in figures}
-            if aid in by_a:
-                chosen_arch = by_a[aid]
-            if hid in by_h:
-                chosen_fig = by_h[hid]
-            if isinstance(parsed.get("personalized_connection"), str) and parsed.get("personalized_connection").strip():
-                if chosen_fig:
-                    chosen_fig = dict(chosen_fig)
-                    chosen_fig["personalized_connection"] = parsed["personalized_connection"].strip()
+        if selected_figure is None:
+            candidate = parsed.get("historical_figure")
+            if isinstance(candidate, dict):
+                name = _clean_text(candidate.get("name"))
+                query = _clean_text(candidate.get("image_search") or candidate.get("image_query")) or name
+                if name or query:
+                    wikipedia = verify_wikipedia_page(query) or verify_wikipedia_page(name)
+                    if wikipedia:
+                        selected_figure = _pack_figure(candidate, wikipedia, relative_note, scores)
+                        selected_figure["image_query"] = query
+                        selected_figure["image_search"] = query
+                    else:
+                        _remember_rejected(rejected_figure, name)
+                        _remember_rejected(rejected_figure, query)
+
+        if selected_arch and selected_figure:
+            break
+
+    if selected_arch is None:
+        selected_arch = _fallback_archetype(scores, relative_note)
+    if selected_figure is None:
+        selected_figure = _fallback_figure(scores, relative_note)
 
     out: dict[str, Any] = {}
-    if chosen_arch:
-        out["archetype"] = {
-            "id": chosen_arch.get("id"),
-            "name": chosen_arch.get("name"),
-            "tagline": chosen_arch.get("tagline"),
-            "description": chosen_arch.get("description"),
-            "image_path": chosen_arch.get("image_path"),
-            "image_query": chosen_arch.get("image_query"),
-            "theme": arch_data.get("theme"),
-
-            "disclaimer": arch_data.get("disclaimer"),
-            "profile": chosen_arch.get("profile") or {},
-            "relative_note": _relative_pattern_note(scores),
+    media_urls: dict[str, Any] = {}
+    if selected_arch:
+        out["archetype"] = selected_arch
+        media_urls["archetype"] = {
+            "id": selected_arch["id"],
+            "name": selected_arch["name"],
+            "image_url": selected_arch.get("image_url"),
+            "image_query": selected_arch.get("image_query"),
+            "source_url": selected_arch.get("source_url"),
         }
-
-    if chosen_fig:
-        out["historical_figure"] = {
-            "id": chosen_fig.get("id"),
-            "name": chosen_fig.get("name"),
-            "gender": chosen_fig.get("gender"),
-            "role": chosen_fig.get("role"),
-            "domain": chosen_fig.get("domain"),
-            "story": chosen_fig.get("story"),
-            "connection": chosen_fig.get("personalized_connection")
-            or f"{chosen_fig.get('connection') or ''} {_relative_pattern_note(scores)}".strip(),
-
-            "reflection": chosen_fig.get("reflection"),
-            "image_path": chosen_fig.get("image_path"),
-            "source_url": chosen_fig.get("source_url"),
-            "source_status": chosen_fig.get("source_status"),
-            "disclaimer": hist_data.get("disclaimer"),
+    if selected_figure:
+        out["historical_figure"] = selected_figure
+        media_urls["historical_figure"] = {
+            "id": selected_figure["id"],
+            "name": selected_figure["name"],
+            "image_url": selected_figure.get("image_url"),
+            "image_query": selected_figure.get("image_query"),
+            "source_url": selected_figure.get("source_url"),
         }
-
-    media_urls = build_media_urls(chosen_arch, chosen_fig) if fetch_media else {}
     if media_urls:
-        if "archetype" in out:
-            out["archetype"]["image_url"] = media_urls["archetype"].get("image_url")
-        if "historical_figure" in out:
-            out["historical_figure"]["image_url"] = media_urls["historical_figure"].get("image_url")
         out["media_urls"] = media_urls
     return out

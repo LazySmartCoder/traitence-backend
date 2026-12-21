@@ -48,7 +48,7 @@ Rules:
 - Do not start with phrases like "You selected", "Your answer was", or "For this question". The reader can already see the question and answer above.
 - Sound like a thoughtful human reading the answer, not a template. Avoid repeating the same opener for every item.
 - Use suggestive language: "you may", "this points to", "it seems", "you appear inclined to".
-- Never call an answer right, wrong, correct, or incorrect. Never mention diagnosis, IQ, personality type, ability, or superiority.
+- Use friendly outcome wording: 'got it right', 'good try', or 'skipped'. Never call an answer right, wrong, correct, or incorrect. Never mention diagnosis, IQ, personality type, ability, or superiority.
 - Do not mention scores or numeric levels.
 - Avoid generic filler such as "this suggests a preference" unless it is immediately followed by a concrete, question-specific meaning.
 - Return one entry for every provided question number.
@@ -221,19 +221,20 @@ def generate_question_explanations(
     for start in range(0, len(selected), chunk_size):
         chunk = selected[start : start + chunk_size]
         prompt = f"""
-You write structured solution explanations for Traitence's {module_name} ({module_code}) assessment.
+You write friendly, easy-to-follow solution explanations for Traitence's {module_name} ({module_code}) assessment.
 Return JSON only: {{"explanations":[{{"number":<number>,"concept":"<1 sentence>","steps":["<step 1>","<step 2>","<step 3>"],"takeaway":"<1-2 sentences>"}}]}}.
 
 Rules:
-- Use the supplied correctness flag as the source of truth. Do not decide whether the answer is correct yourself.
-- Address the reader as "you". Use plain, specific, non-judgemental language.
-- concept: name the rule, skill or principle this item tests, grounded in the question and domain. One sentence, not a restatement of the question.
-- steps: give 2-4 ordered actions that lead to the recorded correct answer. Start each step with a verb. Include the check that confirms the answer.
-- takeaway: state one reusable strategy for similar future items. For missed items, name the reasoning step to revisit, not a fixed weakness.
-- For correct items, explain why the recorded correct answer works. For incorrect or unanswered items, explain the gap without judgement.
-- Do not write a separate answer line; the deterministic answer check is added for you.
+- Be warm, encouraging, and clear — like a kind tutor. Never rude, harsh, or judgmental.
+- Use the supplied correctness flag as the source of truth. Do not decide correctness yourself.
+- Address the reader as "you". Use plain, simple language.
+- concept: in one friendly sentence, name the idea/skill this question is about (not a restatement of the question).
+- steps: give 2-4 short ordered actions that lead to the best answer. Start each step with a verb.
+- takeaway: one friendly, reusable tip for similar questions. For missed/skipped items, frame it as something to try next time (never a weakness).
+- For correct items, celebrate what worked. For missed or skipped items, be gentle and encouraging.
+- Do not write a separate answer line; the answer check is added for you.
 - Never mention IQ scores, percentiles, rankings, diagnoses, ability, superiority or fixed labels.
-- Do not quote the selected answer or the correct answer verbatim; focus on the reasoning pattern.
+- Do not quote the selected answer or the correct answer verbatim; focus on the reasoning.
 - Do not start with "You selected", "Your answer was", or "For this question".
 - Return one entry for every provided question number.
 
@@ -288,58 +289,58 @@ def _domain_explanation_parts(q: dict) -> tuple[str, list[str], str]:
     domain = str(q.get("domain") or "general")
     difficulty = str(q.get("difficulty") or "moderate").lower()
     if domain == "memory_recall":
-        concept = "Recall accuracy depends on preserving the target characters and keeping them in their original positions."
+        concept = "This one is about remembering a sequence — keeping the characters and their order in mind."
         steps = [
-            "rehearse the target in short chunks and note its order",
-            "reconstruct the sequence from memory",
-            "compare your sequence with the target position by position, noting characters retained in order and characters in the correct slot",
+            "Break the sequence into small chunks and say them in order",
+            "Try to rebuild the sequence from memory",
+            "Check your version against the original, spot which characters and positions you kept",
         ]
-        takeaway = "Use chunking and a delayed check, then separate character retention from positional accuracy when reviewing recall errors."
+        takeaway = "Chunking the sequence and doing a quick mental replay after a short pause can make recall feel much easier."
     elif domain == "logical_reasoning":
-        concept = "Logical reasoning asks which conclusion follows from the stated conditions without adding extra assumptions."
+        concept = "This question asks which answer fits all the given clues, without adding extra assumptions."
         steps = [
-            "list each condition given in the item",
-            "test every option against those conditions one at a time",
-            "keep only the option that satisfies every condition and reject options needing an extra assumption",
+            "Read each clue and note what it tells you",
+            "Test each option against those clues one by one",
+            "Keep the option that fits every clue and let go of the ones that don't quite match",
         ]
-        takeaway = "Writing the conditions before comparing options makes it easier to spot a plausible choice that breaks one rule."
+        takeaway = "Writing the clues down first makes it easier to spot which option truly fits."
     elif domain == "numerical_reasoning":
-        concept = "Numerical reasoning asks you to select the operation that fits the quantities and verify the result against the item's units."
+        concept = "This question is about picking the right calculation for the numbers and units in front of you."
         steps = [
-            "identify the known quantities, units and the relationship being asked for",
-            "choose the operation and calculate in small checked stages",
-            "check the result with an estimate or inverse operation",
+            "Spot the numbers, units, and what the question is asking for",
+            "Choose the operation that fits and work it out step by step",
+            "Do a quick sense-check (an estimate or reverse calculation) to see if it feels right",
         ]
-        takeaway = "Estimate the expected size first, then check units and the operation direction to catch calculation slips."
+        takeaway = "A quick estimate first helps you catch small slips before they happen."
     elif domain == "verbal_reasoning":
-        concept = "Verbal reasoning asks which statement is supported by the exact meaning of the wording, not by a related but unstated idea."
+        concept = "This question is about what the words actually say — not what we might guess beyond them."
         steps = [
-            "identify the premise stated in the item",
-            "paraphrase what must follow from that premise",
-            "reject options that change a qualifier or add information not present",
+            "Read the statement and note exactly what it says",
+            "Put the key idea in your own words",
+            "Choose the option that matches that idea, and skip ones that add extra assumptions",
         ]
-        takeaway = "Anchor your answer in the exact premise; a tempting option that needs an extra assumption is not supported."
+        takeaway = "Sticking closely to the exact wording helps you avoid tempting but unsupported options."
     elif domain == "abstract_reasoning":
-        concept = "Abstract reasoning asks you to infer the rule that connects items in a sequence or figure set."
+        concept = "This question is about spotting the pattern or rule that connects the shapes/items."
         steps = [
-            "describe what changes between the known items",
-            "state the rule in one sentence",
-            "apply the rule to the missing item and check it against every known example",
+            "Look at how things change from one item to the next",
+            "Say the rule in one simple sentence",
+            "Apply that rule to pick the missing piece and double-check it fits the whole set",
         ]
-        takeaway = "Name the transformation before choosing an option, then test the rule across the whole set."
+        takeaway = "Naming the pattern out loud before choosing often makes the answer pop out."
     else:
-        concept = "This item tests how accurately you apply the information given to reach the recorded answer."
+        concept = "This question checks how you use the information given to reach the answer."
         steps = [
-            "identify the information supplied in the question",
-            "apply the relevant rule or relationship",
-            "check that your result matches what the question asks for",
+            "Pick out the key information in the question",
+            "Apply the rule or relationship it points to",
+            "Do a quick check that your result matches what was asked",
         ]
-        takeaway = "Work from the supplied information and verify the final step before moving on."
+        takeaway = "Working from what's given and double-checking the last step is a great habit."
 
     difficulty_note = {
-        "easy": "Use the explicitly stated information before relying on a shortcut.",
-        "moderate": "Combine more than one piece of information before choosing.",
-        "hard": "Break the item into smaller constraints and verify each one separately.",
+        "easy": "The clues you need are right there — take it one piece at a time.",
+        "moderate": "It helps to combine a couple of clues before choosing.",
+        "hard": "Breaking it into smaller parts and checking each one makes it manageable.",
     }.get(difficulty)
     if difficulty_note:
         steps.append(difficulty_note)
@@ -349,10 +350,10 @@ def _domain_explanation_parts(q: dict) -> tuple[str, list[str], str]:
 def _answer_check(q: dict) -> str:
     ca = q.get("correct_answer")
     if q.get("correct"):
-        return "Correct. Your answer matched the recorded key."
+        return "Nice work — your answer matched the best answer for this one."
     if q.get("user_answer") in (None, ""):
-        return f"The correct answer is {ca}. No answer was entered, so this item was marked incorrect."
-    return f"The correct answer is {ca}. Your answer did not match the recorded key for this item."
+        return f"The best answer here is {ca}. You skipped this one, so it didn't add points — totally okay."
+    return f"The best answer is {ca}. Yours was a good try — the steps above show a path that works."
 
 
 def _format_structured_explanation(item: dict[str, Any], q: dict[str, Any]) -> str:
@@ -396,9 +397,9 @@ def _format_iq_question_chunk(chunk: list[dict[str, Any]]) -> str:
                     f"   domain: {item.get('domain')}",
                     f"   difficulty: {item.get('difficulty')}",
                     f"   question: {item.get('question')}",
-                    f"   recorded outcome: {'correct' if item.get('correct') else 'incorrect or unanswered'}",
-                    f"   user answer: {item.get('user_answer') if item.get('answered') else 'unanswered'}",
-                    f"   correct answer: {item.get('correct_answer')}",
+                    f"   recorded outcome: {'got it right' if item.get('correct') else 'a good try or skipped'}",
+                    f"   what you entered: {item.get('user_answer') if item.get('answered') else 'skipped this one'}",
+                    f"   best answer: {item.get('correct_answer')}",
                 ]
             )
         )
@@ -422,3 +423,4 @@ def _is_usable_iq_explanation(text: Any, item: dict[str, Any]) -> bool:
         if len(raw) >= 3 and raw in lowered:
             return False
     return True
+

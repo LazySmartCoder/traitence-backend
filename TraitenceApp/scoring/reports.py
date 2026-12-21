@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 import re
@@ -898,13 +898,13 @@ def _iq_base_summary(module_name: str, result: dict[str, Any], dimensions: list[
     correct = int(_num(overall_data.get("correct")))
     unanswered = int(_num(overall_data.get("unanswered"), max(0, total - answered)))
     answered_but_not_correct = max(0, answered - correct)
-    strongest = dimensions[0]["label"] if dimensions else "your reasoning domains"
+    strongest = dimensions[0]["label"] if dimensions else "your reasoning areas"
     growth = dimensions[-1]["label"] if len(dimensions) > 1 else strongest
     return (
-        f"Weighted cognitive score: {weighted:.1f}/100. You answered {answered} of {total} items; "
-        f"{correct} were correct, {answered_but_not_correct} were answered but not correct, and {unanswered} were unanswered. "
-        f"{strongest} was the relatively strongest area in this attempt, while {growth} is the main development focus. "
-        "Scores describe performance on this item bank, not standardized IQ or a percentile."
+        f"You scored {weighted:.1f}/100 on this attempt. You answered {answered} of {total} questions — "
+        f"{correct} you got right, {answered_but_not_correct} were good tries to learn from, and {unanswered} were skipped. "
+        f"{strongest} came through as a nice strength this time, and {growth} is a great area to keep practicing. "
+        "This is just a friendly snapshot of this attempt, not a fixed label or a clinical score."
     )
 
 
@@ -917,19 +917,19 @@ def _iq_base_insights(result: dict[str, Any], dimensions: list[dict[str, Any]]) 
         insights.append(
             {
                 "key": "strongest_area",
-                "label": "Strongest area",
-                "title": "Strongest area",
+                "label": "Where you shined",
+                "title": "Where you shined",
                 "domains": [strongest.get("domain")],
-                "insight": (
-                    f"{strongest.get('label')} had the highest weighted domain score in this attempt "
-                    f"({float(strongest.get('score') or 0):.1f}/100), with "
-                    f"{int(_num(stats.get('correct')))} of {int(_num(stats.get('total_questions')))} items correct. "
-                    "This is a relative signal within this item set, not a fixed ability label."
-                ),
-                "action": (
-                    f"Review the {str(strongest.get('label') or '').lower()} items you answered correctly and write down "
-                    "the rule you used, so you can repeat the same approach on unfamiliar items."
-                ),
+                    "insight": (
+                        f"{strongest.get('label')} was a real bright spot in this attempt "
+                        f"({float(strongest.get('score') or 0):.1f}/100), with "
+                        f"{int(_num(stats.get('correct')))} of {int(_num(stats.get('total_questions')))} questions you got right. "
+                        "It is a lovely strength to build on in this set."
+                    ),
+                    "action": (
+                        f"Look back at the {str(strongest.get('label') or '').lower()} questions you got right and write down "
+                        "what worked, so you can try the same approach again."
+                    ),
             }
         )
         if len(dimensions) > 1:
@@ -938,18 +938,18 @@ def _iq_base_insights(result: dict[str, Any], dimensions: list[dict[str, Any]]) 
             insights.append(
                 {
                     "key": "growth_area",
-                    "label": "Development focus",
-                    "title": "Development focus",
+                    "label": "Room to grow",
+                    "title": "Room to grow",
                     "domains": [growth.get("domain")],
                     "insight": (
-                        f"{growth.get('label')} had the lowest weighted domain score in this attempt "
+                        f"{growth.get('label')} is a nice area to keep practicing "
                         f"({float(growth.get('score') or 0):.1f}/100), with "
-                        f"{int(_num(stats.get('correct')))} of {int(_num(stats.get('total_questions')))} items correct. "
-                        "Use the worked solutions to identify the exact step that broke down."
+                        f"{int(_num(stats.get('correct')))} of {int(_num(stats.get('total_questions')))} questions you got right. "
+                        "The friendly walkthroughs can help you spot one small step to try next."
                     ),
                     "action": (
-                        f"Rework two or three {str(growth.get('label') or '').lower()} items using the solution steps, then "
-                        "solve a similar item without looking and compare the two attempts."
+                        f"Try two or three {str(growth.get('label') or '').lower()} questions with the walkthrough, then "
+                        "attempt a similar one on your own and notice how it feels."
                     ),
                 }
             )
@@ -958,15 +958,15 @@ def _iq_base_insights(result: dict[str, Any], dimensions: list[dict[str, Any]]) 
         insights.append(
             {
                 "key": "consistency",
-                "label": "Profile evenness",
-                "title": "Profile evenness",
+                "label": "How balanced your profile is",
+                "title": "How balanced your profile is",
                 "domains": [],
                 "insight": (
                     f"The evenness indicator is {float(consistency.get('score') or 0):.1f}/100. "
                     f"{consistency.get('label') or 'This describes how similar the four domain accuracy percentages were.'} "
                     f"Calculation: {consistency.get('formula') or '100 minus twice the standard deviation of domain accuracy percentages.'}"
                 ),
-                "action": "Compare the same domains after a later attempt to see whether the relative pattern changes.",
+                    "action": "When you try again later, compare the same areas to see how your pattern grows.",
             }
         )
     memory = result.get("memory") or {}
@@ -976,16 +976,16 @@ def _iq_base_insights(result: dict[str, Any], dimensions: list[dict[str, Any]]) 
         insights.append(
             {
                 "key": "recall",
-                "label": "Recall pattern",
-                "title": "Recall pattern",
+                "label": "Memory recall snapshot",
+                "title": "Memory recall snapshot",
                 "domains": ["memory_recall"],
                 "insight": (
-                    f"Across {len(exercises)} short recall tasks, {exact} were reproduced exactly. "
+                    f"Across {len(exercises)} short recall tasks, {exact} matched the target exactly. "
                     f"The combined recall indicator is {float(memory.get('sequential_memory_score') or 0):.1f}/100, "
-                    f"calculated as {memory.get('sequential_memory_formula') or '0.6 × positional accuracy + 0.4 × character retention'}. "
-                    "It describes these three sequences only."
+                    f"based on {memory.get('sequential_memory_formula') or '0.6 × positional accuracy + 0.4 × character retention'}. "
+                    "It is just a snapshot of these three sequences."
                 ),
-                "action": "Compare each attempted sequence with the target position by position, then retry it after a short delay using chunking.",
+                "action": "Compare each sequence with the target position by position, then try it again after a short break using chunking.",
             }
         )
     difficulty = ((result.get("accuracy") or {}).get("difficulty_wise_accuracy") or {})
@@ -999,14 +999,14 @@ def _iq_base_insights(result: dict[str, Any], dimensions: list[dict[str, Any]]) 
             insights.append(
                 {
                     "key": "difficulty",
-                    "label": "Difficulty pattern",
-                    "title": "Difficulty pattern",
+                    "title": "How difficulty felt",
+                    "title": "How difficulty felt",
                     "domains": [],
                     "insight": (
-                        "Correct answers by item difficulty: " + ", ".join(rows) + ". "
-                        "Accuracy uses all items at each level, so unanswered items count as not correct."
+                        "How you did by difficulty: " + ", ".join(rows) + ". "
+                        "This shows how many you got right at each level (skipped ones just don't add points)."
                     ),
-                    "action": "Use the step-by-step review for missed items at the level where accuracy drops, then try a similar item without hints.",
+                    "action": "Try the friendly walkthroughs for the level you found trickiest, then have a go at a similar question on your own.",
                 }
             )
     return insights
@@ -1021,10 +1021,10 @@ def _iq_question_digest(result: dict[str, Any], limit: int = 50) -> str:
             "- "
             f"Q{item.get('number')} "
             f"[{item.get('domain') or 'general'}/{item.get('difficulty') or 'moderate'}] "
-            f"outcome={'correct' if item.get('correct') else 'incorrect or unanswered'} | "
+            f"outcome={'got it right' if item.get('correct') else 'a good try or skipped'} | "
             f"question: {str(item.get('question') or '')[:160]} | "
-            f"user answer: {str(item.get('user_answer')) if item.get('answered') else 'unanswered'} | "
-            f"correct answer: {str(item.get('correct_answer') or '')[:120]}"
+            f"what you entered: {str(item.get('user_answer')) if item.get('answered') else 'skipped'} | "
+            f"best answer: {str(item.get('correct_answer') or '')[:120]}"
         )
     return "\n".join(rows)
 
@@ -1064,21 +1064,26 @@ def _build_iq_prompt(
     }
     return "\n".join(
         [
-            "You are a warm, precise narrative writer for Traitence. You write explanations and guidance only.",
-            f'Write a personalised interpretation for the "{module_name}" cognitive assessment.',
+            "You are a warm, friendly, encouraging narrative writer for Traitence. You write explanations and guidance only.",
+            f'Write a personalised, user-friendly interpretation for the "{module_name}" assessment.',
+            "Tone (very important):",
+            "- Sound like a supportive coach: kind, clear, and human. Never sound rude, harsh, judgmental, or clinical.",
+            "- Celebrate what went well before suggesting improvements. Frame gaps as 'room to grow' or 'things to try next', not failures or weaknesses.",
+            "- Avoid blunt/negative phrasing like 'wrong', 'incorrect', 'poor', 'weak', 'failed', 'deficiency'. Use gentle phrasing like 'a good try', 'not quite this time', 'skipped', 'a chance to practice'.",
+            "- Use plain language; avoid jargon.",
             "Hard rules:",
             "- All numeric values were computed deterministically. Keep them unchanged; never invent, rescale or reinterpret scores.",
             "- Do not mention IQ-style scores, standardized IQ, percentiles, population rankings, diagnoses, superiority, giftedness or fixed ability labels.",
-            "- Describe this as a performance snapshot on this item bank using the answers actually given.",
+            "- Describe this as a friendly snapshot of this attempt using the answers actually given.",
             "- Base every claim only on the supplied counts, scores, per-question outcomes, calculation notes, difficulty data and memory data.",
-            "- Use correct, answered-but-not-correct and unanswered counts exactly as supplied. Do not derive new performance categories.",
-            "- Explain each reasoning domain: what it measures, what the recorded item outcomes show, and one evidence-informed practice step.",
-            "- Difficulty accuracy uses correct divided by all items at that level; unanswered items are not correct. State this when discussing difficulty.",
-            "- Memory has only three short recall tasks. Explain character retention and positional accuracy from the supplied task data; do not make broad memory claims.",
-            "- Timing is context only. Never imply speed equals ability. Separate cognitive timing from recall timing when referring to it.",
-            "- Recommendations must be concrete and evidence-informed, such as worked examples, self-explanation, retrieval practice, chunking, spaced review or checking calculations. Avoid generic motivation.",
-            "- Keep disclaimers concise; do not repeat the same caution in multiple fields.",
-            '- Address the reader as "you". Be specific, supportive and non-judgemental.',
+            "- Use the supplied counts exactly, but phrase them kindly (e.g. 'got right', 'to learn from', 'skipped').",
+            "- Explain each reasoning domain: what it measures in simple words, what went nicely, and one friendly, practical tip to grow.",
+            "- When discussing difficulty, gently note that skipped questions don't add points. Keep it reassuring.",
+            "- Memory has only three short recall tasks. Explain character retention and positional accuracy in simple, friendly words; do not make broad memory claims.",
+            "- Timing is just context. Never imply speed equals ability. Keep it light and reassuring.",
+            "- Recommendations must be concrete and easy to try (worked examples, saying the rule out loud, chunking, quick review, checking calculations). Avoid generic motivation.",
+            "- Keep any notes/caveats short and friendly; do not repeat the same caution in multiple fields.",
+            '- Address the reader as "you". Be specific, warm and encouraging.',
             "- Do not quote raw answers verbatim. Do not repeat the same sentence structure across dimensions.",
             "- Return ONLY JSON matching the schema. No markdown, no code fences.",
             "",
@@ -1116,7 +1121,7 @@ def _build_iq_prompt(
                 ensure_ascii=False,
             ),
             "",
-            "Per-question outcomes (recorded correctness is the source of truth):",
+            "Per-question outcomes (got right / good try / skipped are the source of truth):",
             _iq_question_digest(result) or "- none",
             "",
             "Return JSON only.",
@@ -1133,7 +1138,7 @@ IQ_INTERPRETATION_DOMAINS = (
 )
 
 IQ_INTERPRETATION_SCHEMA = {
-    "report_title": "Your Cognitive Performance Profile",
+    "report_title": "Your Thinking Snapshot",
     "executive_summary": "",
     "overall_interpretation": "",
     "domain_analysis": {
@@ -1267,7 +1272,7 @@ def build_iq_interpretation(
         if top_score - score <= 5:
             return "Among the relatively higher-scoring domains in this attempt."
         if score - bottom_score <= 5:
-            return "Comparatively lower within this attempt."
+            return "A nice area to keep growing in this attempt."
         return "Mid-range within this attempt."
 
     domain_meanings = {
@@ -1331,17 +1336,17 @@ def build_iq_interpretation(
         observed = [
             f"Weighted domain score: {_num(data.get('score')):.1f}/100 from "
             f"{_num(data.get('earned_weight')):.1f} of {_num(data.get('total_weight')):.1f} weighted points.",
-            f"Items: {domain_correct} correct, {domain_not_correct} answered but not correct, {domain_unanswered} unanswered out of {domain_total}.",
-            f"Item accuracy: {_num(data.get('accuracy_percent')):.1f}% (correct divided by all items in this domain).",
+            f"In this area: {domain_correct} got right, {domain_not_correct} to learn from, and {domain_unanswered} skipped (out of {domain_total}).",
+            f"How you did here: {_num(data.get('accuracy_percent')):.1f}% of the questions in this area you got right.",
         ]
         opportunities = []
         if domain_unanswered:
             opportunities.append(
-                f"{domain_unanswered} item(s) were unanswered; make a considered first-pass choice on every item before returning to hard ones."
+                f"You skipped {domain_unanswered} question(s) here — next time, try a quick first answer and come back to the tricky ones."
             )
         if domain_not_correct:
             opportunities.append(
-                f"{domain_not_correct} answered item(s) did not match the key; use the step-by-step solution to locate the exact reasoning step to revisit."
+                f"{domain_not_correct} answer(s) didn't match the best answer this time — the step-by-step walkthrough can help you spot one idea to try next."
             )
         opportunities.append(IQ_DOMAIN_PRACTICE[key])
         if domain_total < 5:
@@ -1349,8 +1354,8 @@ def build_iq_interpretation(
 
         domain_analysis[key] = {
             "interpretation": (
-                f"{domain_meanings[key]} On this attempt, {domain_correct} of {domain_total} items were correct, "
-                f"{domain_not_correct} were answered but not correct and {domain_unanswered} were unanswered."
+                f"{domain_meanings[key]} On this attempt, you got {domain_correct} of {domain_total} questions right, "
+                f"{domain_not_correct} were good tries to learn from and {domain_unanswered} were skipped."
             ),
             "relative_position": relative_position(key),
             "observed_strengths": observed,
@@ -1359,22 +1364,22 @@ def build_iq_interpretation(
 
     if not ranked:
         strengths = [
-            "No reasoning domain data was available for this attempt, so no domain strength can be identified."
+            "There isn't enough domain data from this attempt to highlight a strength yet."
         ]
         development_areas = [
-            "No reasoning domain data was available, so no development area can be identified from domain scores."
+            "There isn't enough domain data from this attempt to suggest one area to focus on yet."
         ]
     elif spread <= 5:
         strengths = [
-            "Domain scores were closely matched in this attempt, so no single domain can be separated as a clear strongest area."
+            "Your domain scores were nicely matched this time, so there isn't one standout area to highlight."
         ]
         development_areas = [
-            "There is no reliable single development focus because the domain scores were close; use the practice steps as optional next steps."
+            "Your domain scores were close, so there isn't one clear area to focus on — the practice steps are simply ideas to try."
         ]
     else:
         strengths = [
             f"{_iq_domain_label(domains, key)}: {scores[key]:.1f}/100 "
-            f"({int(_num((domains.get(key) or {}).get('correct')))}/{int(_num((domains.get(key) or {}).get('total_questions')))} correct)."
+            f"({int(_num((domains.get(key) or {}).get('correct')))}/{int(_num((domains.get(key) or {}).get('total_questions')))} you got right)."
             for key in top_keys
         ]
         development_areas = [
@@ -1389,28 +1394,28 @@ def build_iq_interpretation(
     for level in ("easy", "moderate", "hard"):
         item = difficulty.get(level) or {}
         difficulty_rows.append(
-            f"{level.title()}: {int(_num(item.get('correct')))}/{int(_num(item.get('total')))} correct "
+            f"{level.title()}: {int(_num(item.get('correct')))}/{int(_num(item.get('total')))} you got right "
             f"({_num(item.get('accuracy_percent')):.1f}%), from {int(_num(item.get('answered')))} answered and "
-            f"{int(_num(item.get('unanswered')))} unanswered items"
+            f"{int(_num(item.get('unanswered')))} skipped"
         )
     easy_pct = _num((difficulty.get("easy") or {}).get("accuracy_percent"))
     hard_pct = _num((difficulty.get("hard") or {}).get("accuracy_percent"))
     trend = "held fairly steady"
     if easy_pct - hard_pct > 5:
-        trend = "became lower on harder items"
+        trend = "felt trickier on harder items"
     elif hard_pct - easy_pct > 5:
-        trend = "was higher on harder items"
+        trend = "went nicely on harder items"
     small_difficulty = any(int(_num((difficulty.get(level) or {}).get("total"))) < 5 for level in ("easy", "moderate", "hard"))
     no_difficulty_data = all(int(_num((difficulty.get(level) or {}).get("total"))) == 0 for level in ("easy", "moderate", "hard"))
     difficulty_analysis = (
-        "No difficulty-level data was available, so no comparison across easy, moderate and hard items is made."
+            "There isn't enough difficulty-level data to compare easy, moderate and hard questions yet."
         if no_difficulty_data
         else (
-            "Difficulty accuracy uses correct answers divided by all items at that level, so unanswered items count as not correct. "
+            "For each level, this looks at how many you got right out of all the questions (skipped ones just do not add points). "
             + ", ".join(difficulty_rows)
             + ". Accuracy " + trend + " as item complexity increased. "
             + ("Some difficulty levels contained very few items, so that comparison is provisional. " if small_difficulty else "")
-            + "A lower result on hard items does not prove poor reasoning; item complexity and unanswered items both affect this calculation."
+            + "If the harder ones felt tricky, that is completely normal — tougher questions and skipped ones can both play a part."
         )
     )
 
@@ -1439,9 +1444,9 @@ def build_iq_interpretation(
         )
     else:
         memory_analysis = (
-            "No usable recall metrics were available. The assessment contains only three recall tasks, so even complete "
-            "data would describe only those tasks. Character retention measures ordered characters preserved; positional "
-            "accuracy measures characters kept in their original position."
+            "Recall details weren't available this time. This assessment has just three short recall tasks, so even full "
+            "data would only describe those tasks. Character retention looks at characters kept in order; positional "
+            "accuracy looks at characters kept in the same spot."
         )
 
     avg_time = timing.get("average_response_time_seconds", timing.get("average_seconds"))
@@ -1454,11 +1459,11 @@ def build_iq_interpretation(
             f"{_num(avg_time):.1f} seconds per question"
             + (f", with {_num(correct_time):.1f} seconds on correct cognitive answers" if correct_time is not None else "")
             + (f" and {_num(cognitive_time):.1f} seconds on cognitive items overall" if cognitive_time is not None else "")
-            + ". These figures describe pacing in this attempt only; faster answers are not automatically better and slower answers do not imply weaker reasoning."
+            + ". This is just a pace snapshot for this attempt — going faster or slower does not mean better or worse."
         )
     else:
         response_time_analysis = (
-            "No usable response-time data was provided, so no conclusion is drawn about processing speed or thinking pace."
+            "Timing details weren't available, so there's nothing to say about pace this time."
         )
 
     recommendations = []
@@ -1468,11 +1473,11 @@ def build_iq_interpretation(
         recommendations.append(f"For {label.lower()}: {IQ_DOMAIN_PRACTICE[key].strip()}")
     if easy_pct - hard_pct > 5:
         recommendations.append(
-            "Use the step-by-step review on missed hard items first; write the rule in one sentence, then solve a similar item without the solution."
+            "Start with the harder questions you'd like to revisit: write the rule in one sentence, then try a similar question on your own."
         )
     if unanswered:
         recommendations.append(
-            f"You left {unanswered} of {total} item(s) unanswered; use a two-pass approach and record a considered answer on the first pass."
+            f"You skipped {unanswered} of {total} question(s) this time — try a quick first answer next time, then come back to the tricky ones."
         )
     if exercises and not all(bool(item.get("exact_match")) for item in exercises if isinstance(item, dict)):
         recommendations.append(
@@ -1494,27 +1499,26 @@ def build_iq_interpretation(
         else "recall data was not available"
     )
     relative_phrase = (
-        "The reasoning domains were closely matched, so this attempt does not support a precise strongest-weakest ranking."
+        "Your reasoning areas were pretty closely matched this time, so there is no need to force a strongest-to-growth ranking."
         if spread <= 5
-        else f"The relatively higher reasoning areas were {', '.join(_iq_domain_label(domains, key) for key in top_keys)}, while {', '.join(_iq_domain_label(domains, key) for key in bottom_keys)} were comparatively lower."
+        else f"The areas that stood out most this time were {', '.join(_iq_domain_label(domains, key) for key in top_keys)}, and {', '.join(_iq_domain_label(domains, key) for key in bottom_keys)} are great areas to keep practicing."
     )
 
     return {
-        "report_title": "Your Cognitive Performance Profile",
+        "report_title": "Your Thinking Snapshot",
         "executive_summary": (
             f"On this assessment, your weighted cognitive score was {weighted:.1f}/100. You answered {answered} of "
-            f"{total} items: {correct} correct, {answered_but_not_correct} answered but not correct and {unanswered} unanswered. "
-            f"Across {cognitive_total} cognitive items, {cognitive_correct} were correct. {relative_phrase} "
+            f"{total} questions: {correct} you got right, {answered_but_not_correct} to learn from, and {unanswered} skipped. "
+            f"Across {cognitive_total} thinking questions, {cognitive_correct} were answered well. {relative_phrase} "
             + (f"Difficulty accuracy was {difficulty_phrase}. " if difficulty_phrase else "")
             + f"For recall, {memory_phrase}. "
-            "Together, these results show where your responses matched the item rules and which reasoning steps are worth revisiting."
+            "Together, these results show what went well and where a little practice could help."
         ),
         "overall_interpretation": (
-            f"The weighted cognitive score is earned weighted points divided by available weighted points on cognitive items ({weighted:.1f}/100). "
-            f"Overall item accuracy is {_num(accuracy.get('overall_accuracy_percent')):.1f}% across all items, while cognitive accuracy is "
-            f"{_num(accuracy.get('cognitive_accuracy_percent')):.1f}%; unanswered items are counted as not correct. "
-            "Domain scores, difficulty accuracy and the three recall metrics are separate descriptive views of the same attempt. "
-            "Read them together rather than reducing the report to one number."
+            f"Your score comes from the points you earned across the thinking and memory-recall questions ({weighted:.1f}/100). "
+            f"Across all questions, you got {_num(accuracy.get('overall_accuracy_percent')):.1f}% right; on thinking questions alone, it was "
+            f"{_num(accuracy.get('cognitive_accuracy_percent')):.1f}%. Skipped questions just don't add points. "
+            "The domain, difficulty and recall views are simply different ways of looking at this same attempt — together they tell a fuller story than one number."
         ),
         "domain_analysis": domain_analysis,
         "cognitive_strengths": strengths,
@@ -1524,21 +1528,20 @@ def build_iq_interpretation(
         "response_time_analysis": response_time_analysis,
         "personalised_recommendations": recommendations,
         "interpretation_limitations": [
-            "This item bank is not a standardized intelligence test, and its scores are not IQ scores, percentiles or clinical classifications.",
-            "One attempt cannot separate a stable ability from item familiarity, guessing, fatigue or unanswered questions.",
-            "The memory component contains only three short recall tasks and cannot support broad memory claims.",
-            "Timing, efficiency, evenness and difficulty comparisons are descriptive calculations defined in this report, not validated psychological measures.",
-            "These results do not support inferences about education, occupation, personality, socioeconomic status or future success.",
+            "This is a friendly snapshot from this set of questions — not a clinical test or a fixed measure of who you are.",
+            "One attempt is just one moment; things like familiarity, tiredness, or guessing can all play a part.",
+            "The memory part includes only three short recall tasks, so it is just a small glimpse.",
+            "Timing and the other indicators are simple, descriptive numbers for this attempt, not deep psychological measures.",
         ],
         "closing_note": (
-            "Use this report as a structured starting point: compare your results across attempts rather than treating "
-            "one result as a permanent label."
+            "Use this as a friendly starting point: compare how you do across attempts rather than treating "
+            "one result as a fixed label."
             if not ranked
             else (
-                f"Use this report as a structured starting point: keep what worked in "
+                f"Use this as a friendly starting point: keep what worked in "
                 f"{', '.join(_iq_domain_label(domains, key).lower() for key in top_keys)}, "
-                "work through the recorded steps for the comparatively lower areas, and look for changes across attempts "
-                "rather than treating one result as a permanent label."
+                "try the friendly tips for the areas to grow, and notice how things change across attempts "
+                "rather than treating one result as a fixed label."
             )
         ),
     }
@@ -1563,7 +1566,7 @@ def _build_iq_interpretation_prompt(
                 "question": str(item.get("question") or "")[:160],
                 "domain": item.get("domain"),
                 "difficulty": item.get("difficulty"),
-                "outcome": "correct" if item.get("correct") else "not correct or unanswered",
+                "outcome": "got it right" if item.get("correct") else "a good try or skipped",
                 "answered": bool(item.get("answered")),
                 "response_time_seconds": item.get("response_time_seconds"),
             }
@@ -1578,7 +1581,7 @@ def _build_iq_interpretation_prompt(
             "answered_but_not_correct": max(0, answered - correct),
             "unanswered": overall.get("unanswered"),
             "completion_percent": round(100.0 * answered / total, 2) if total else 0.0,
-            "validity_note": "Scores were computed deterministically from these answers; unanswered items are not correct.",
+            "validity_note": "Scores are based on the answers you gave; skipped questions simply don't add points.",
         },
         "weighted_overall_performance": overall,
         "calculation_notes": {
@@ -1634,27 +1637,31 @@ def _build_iq_interpretation_prompt(
     }
     return "\n".join(
         [
-            "# TRAITENCE — IQ ASSESSMENT RESULT INTERPRETATION ENGINE",
+            "# TRAITENCE - ASSESSMENT RESULT NARRATIVE (FRIENDLY)",
             "## Role",
-            "You are Traitence's Cognitive Assessment Narrative Writer. Transform the deterministic results into a "
-            "personalised, balanced and understandable performance report. You write explanations and next steps only; "
-            "you do not diagnose or test psychological constructs. Interpret only the structured results provided. "
-            "Never independently calculate, modify or invent scores, counts or percentages.",
+            "You are Traitence's friendly, encouraging Narrative Writer. Turn the deterministic results into a warm, easy-to-read, personalised report.",
+            "You write explanations and next steps only. You do not diagnose or test psychological constructs. Use ONLY the structured results provided.",
+            "Never calculate, change, or invent scores, counts, or percentages.",
+            "",
+            "## Tone (very important)",
+            "- Warm, supportive, human, and clear — like a kind coach. Celebrate effort and what went well.",
+            "- Never rude, harsh, blunt, judgmental, or clinical. No jargon.",
+            "- Frame gaps kindly as 'room to grow' or 'something to try next time' (not weaknesses/deficits/failures).",
+            "- Avoid words like wrong, incorrect, poor, weak, failed, deficiency. Prefer: got right, a good try, to learn from, skipped.",
+            "- Keep any caveats short, gentle, and reassuring (not scary/legal).",
             "",
             "## Rules",
-            "- Do not mention IQ-style scores, standardized IQ, percentiles, population rankings, clinical classifications, giftedness or intellectual impairment.",
-            "- Describe this as a performance snapshot on this item bank using the answers actually given. Do not generalise one domain into a claim about intelligence.",
-            "- Use the supplied counts exactly: correct, answered-but-not-correct and unanswered. Unanswered items are not correct.",
-            "- Difficulty accuracy is correct divided by all items at that difficulty level. Say this when discussing difficulty and note small item counts.",
-            "- The memory component has only three short recall tasks. Explain character retention and positional accuracy from the supplied task data. Make no broad claims about working memory, long-term memory or neurological functioning.",
-            "- Timing is descriptive context only. Separate cognitive timing from recall timing when data supports it. Faster is not smarter and slower is not weaker; never infer processing speed or ability.",
-            "- Identify relative strengths from domain scores and item evidence. When scores are close, say they are closely matched instead of creating a precise ranking.",
-            "- Describe lower areas as specific reasoning steps to revisit, not as deficiencies or fixed limits. Note domains with very few items.",
-            "- Recommendations must be concrete and evidence-informed: worked examples, self-explanation, retrieval practice, chunking, spaced review, checking units or inverse operations. Avoid generic motivation.",
-            "- Keep limitations concise and consolidate them in interpretation_limitations; do not repeat the same caution in every field.",
-            "- If evidence is insufficient, say so explicitly. Never infer education, occupation, personality, socioeconomic status or future outcomes.",
-            "- Use clear, professional, empathetic language. Address the reader as you. Avoid generic motivational wording.",
-            "- Return valid JSON only. No markdown, no commentary, no text before or after the JSON.",
+            "- Do not mention IQ-style scores, standardized IQ, percentiles, population rankings, clinical labels, giftedness, or fixed ability labels.",
+            "- Describe this as a friendly snapshot of this attempt, based on the answers given. Don't generalise one area into a claim about overall intelligence.",
+            "- Use the supplied counts exactly (correct / answered-but-not-correct / unanswered) but phrase them kindly.",
+            "- Difficulty: accuracy is correct divided by all items at that level; skipped items simply don't add points. Mention gently when relevant.",
+            "- Memory recall is a scored area based on 3 short recall tasks. Explain character retention and positional accuracy in simple words; no broad memory/neurological claims.",
+            "- Timing is just context. Separate cognitive vs recall timing when helpful. Never imply speed equals ability; keep it light.",
+            "- Point out relative strengths from the scores. If scores are close, say they're closely matched (no forced ranking).",
+            "- For lower areas, suggest friendly, specific steps to try (worked examples, say the rule out loud, chunking, spaced review, quick checks). No generic motivation.",
+            "- Keep limitations brief and kind; don't repeat the same caution in every field.",
+            "- If evidence is limited, say so gently. Never infer education, occupation, personality, or future outcomes.",
+            "- Return valid JSON only. No markdown, no commentary.",
             "",
             "## Required output structure",
             json.dumps(IQ_INTERPRETATION_SCHEMA, ensure_ascii=False, indent=2),
@@ -1669,7 +1676,7 @@ def _build_iq_interpretation_prompt(
 
 def _merge_iq_interpretation(base: dict[str, Any], parsed: dict[str, Any]) -> dict[str, Any]:
     output = dict(base)
-    output["report_title"] = _text(base.get("report_title")) or "Your Cognitive Performance Profile"
+    output["report_title"] = _text(base.get("report_title")) or "Your Thinking Snapshot"
 
     for key in (
         "executive_summary",
@@ -1886,3 +1893,7 @@ def generate_module_report(
     report["parameters"] = module_def.get("parameters") or []
     report["insights_definition"] = module_def.get("insights") or []
     return report
+
+
+
+

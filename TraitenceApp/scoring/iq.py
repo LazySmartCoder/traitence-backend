@@ -8,6 +8,7 @@ DOMAIN_LABELS = {
     "logical_reasoning": "Logical reasoning",
     "verbal_reasoning": "Verbal reasoning",
     "abstract_reasoning": "Abstract / pattern reasoning",
+    "memory_recall": "Memory recall",
 }
 
 MEMORY_STIMULI = {
@@ -185,6 +186,33 @@ def compute_iq_scores(
                 "difficulty": difficulty,
             })
             memory_items.append(mem_score)
+
+            recall_score = round(_clamp100(0.6 * float(mem_score["positional_accuracy"]) + 0.4 * float(mem_score["character_retention"])), 2)
+            correct = bool(mem_score["exact_match"])
+            earned = weight * (recall_score / 100.0)
+
+            total_weight += weight
+            if difficulty not in difficulty_stats:
+                difficulty_stats[difficulty] = {"total": 0, "correct": 0, "answered": 0, "unanswered": 0}
+            difficulty_stats[difficulty]["total"] += 1
+            if answered:
+                difficulty_stats[difficulty]["answered"] += 1
+            else:
+                difficulty_stats[difficulty]["unanswered"] += 1
+            if correct:
+                difficulty_stats[difficulty]["correct"] += 1
+                correct_count += 1
+            earned_weight += earned
+
+            ds = domain_stats.setdefault(domain, {"earned": 0.0, "total": 0.0, "correct": 0, "count": 0, "answered": 0})
+            ds["earned"] += earned
+            ds["total"] += weight
+            ds["count"] += 1
+            if answered:
+                ds["answered"] += 1
+            if correct:
+                ds["correct"] += 1
+
             per_question.append({
                 "number": question_number,
                 "question": q.get("question"),
@@ -194,13 +222,13 @@ def compute_iq_scores(
                 "domain": domain,
                 "difficulty": difficulty,
                 "answered": answered,
-                "correct": bool(mem_score["exact_match"]),
+                "correct": correct,
                 "weightage": weight,
                 "response_time_seconds": rt if has_rt else None,
                 "memory": mem_score,
+                "recall_score": recall_score,
+                "earned_weight": round(earned, 3),
             })
-            if answered and mem_score["exact_match"]:
-                correct_count += 1
             continue
 
         if has_rt and rt is not None:
@@ -287,8 +315,8 @@ def compute_iq_scores(
             "answered_accuracy_percent": round(100.0 * st["correct"] / answered, 2) if answered else 0.0,
         }
 
-    cognitive_total = sum(int(domain_stats.get(d, {}).get("count", 0)) for d in DOMAIN_LABELS)
-    cognitive_correct = sum(int(domain_stats.get(d, {}).get("correct", 0)) for d in DOMAIN_LABELS)
+    cognitive_total = sum(int(domain_stats.get(d, {}).get("count", 0)) for d in DOMAIN_LABELS if d != "memory_recall")
+    cognitive_correct = sum(int(domain_stats.get(d, {}).get("correct", 0)) for d in DOMAIN_LABELS if d != "memory_recall")
     memory_total = len(memory_items)
     memory_exact = sum(1 for m in memory_items if m["exact_match"])
     overall_accuracy = (100.0 * correct_count / total_questions) if total_questions else 0.0
@@ -316,14 +344,21 @@ def compute_iq_scores(
     ps_earned = ps_total = 0.0
     ps_correct = ps_count = 0
     for q in questions:
-        if q.get("domain") == "memory_recall":
-            continue
         if (q.get("difficulty") or "").lower() not in ("moderate", "hard"):
             continue
         w = float(q.get("weightage") or 1)
         ps_total += w
         ps_count += 1
         num = str(q.get("number"))
+        if (q.get("domain") or "") == "memory_recall":
+            # Memory recall uses partial-credit recall score (not exact string match).
+            mem = next((m for m in memory_items if int(m.get("question") or 0) == int(q.get("number") or -1)), None)
+            if mem is not None:
+                recall_score = 0.6 * float(mem.get("positional_accuracy") or 0) + 0.4 * float(mem.get("character_retention") or 0)
+                ps_earned += w * (_clamp100(recall_score) / 100.0)
+                if mem.get("exact_match"):
+                    ps_correct += 1
+            continue
         ans = ans_by_num.get(num)
         if ans is not None and str(ans).strip() != "" and _is_correct(ans, q.get("answer")):
             ps_earned += w
@@ -333,7 +368,7 @@ def compute_iq_scores(
     domain_accs = [domain_scores[d]["accuracy_percent"] for d in DOMAIN_LABELS if d in domain_scores]
     consistency_score = None
     consistency_label = None
-    consistency_formula = "100 minus twice the standard deviation of the four domain accuracy percentages."
+    consistency_formula = "100 minus twice the standard deviation of the domain accuracy percentages."
     if len(domain_accs) >= 2:
         mean_acc = sum(domain_accs) / len(domain_accs)
         variance = sum((x - mean_acc) ** 2 for x in domain_accs) / len(domain_accs)
@@ -383,24 +418,20 @@ def compute_iq_scores(
 
     return {
         "engine": "traitence-iq-v1",
-        "disclaimer": (
-            "Scores are deterministic weighted accuracy measures for this item bank. They are not standardized IQ "
-            "scores, percentiles or clinical measures. Timing and consistency are descriptive context only, and the "
-            "three recall tasks support only task-specific conclusions."
-        ),
+        "disclaimer": "This is a friendly snapshot of how you did on this set of questions — not a clinical score or a fixed measure of your abilities.",
         "traitence_iq": {
             "name": TRAITENCE_IQ_NAME,
             "score": traitence_iq_score,
             "scale_min": TRAITENCE_IQ_SCALE_MIN,
             "scale_max": TRAITENCE_IQ_SCALE_MAX,
             "formula": TRAITENCE_IQ_FORMULA,
-            "basis": "Derived from the weighted cognitive score on this item bank.",
-            "note": "Traitence display scale; not a standardized clinical IQ or percentile.",
+            "basis": "Based on your weighted score across this set, including memory recall.",
+            "note": "A personal Traitence score — a friendly snapshot, not a clinical measure.",
         },
         "overall": {
             "weighted_cognitive_score": round(_clamp100(overall_weighted), 2),
             "scale": "0-100",
-            "score_basis": "Weighted points earned on cognitive items divided by weighted points available.",
+            "score_basis": "Your score across the thinking and memory-recall questions (harder ones count a bit more).",
             "total_questions": total_questions,
             "cognitive_questions": cognitive_total,
             "memory_questions": memory_total,
@@ -422,15 +453,15 @@ def compute_iq_scores(
             "character_retention_basis": "Longest ordered run of target characters preserved, divided by target length.",
             "positional_accuracy_basis": "Characters entered in their original position, divided by target length.",
             "exercises": memory_exercises,
-            "note": "Descriptive recall metrics for three short exercises only; not a working-memory or clinical index.",
+            "note": "A small snapshot from three short recall exercises — just for this attempt.",
         },
         "accuracy": {
             "overall_accuracy_percent": round(_clamp100(overall_accuracy), 2),
-            "overall_accuracy_basis": "All exactly correct items, including exact recall matches, divided by all items.",
+            "overall_accuracy_basis": "How many you got right out of all the questions (including memory recall).",
             "cognitive_accuracy_percent": round(_clamp100(cognitive_accuracy), 2),
-            "cognitive_accuracy_basis": "Correct cognitive items divided by cognitive items; unanswered items are not correct.",
+            "cognitive_accuracy_basis": "How many thinking questions you got right (skipped ones just don't add points).",
             "difficulty_wise_accuracy": difficulty_accuracy,
-            "difficulty_accuracy_basis": "Correct items divided by all items at that difficulty; answered-only accuracy is shown separately.",
+            "difficulty_accuracy_basis": "How you did at each difficulty level (skipped ones don't add points).",
         },
         "timing": {
             "average_response_time_seconds": round(avg_all, 2) if avg_all is not None else None,
@@ -443,7 +474,7 @@ def compute_iq_scores(
             "questions_with_timing": len(all_time_values),
             "cognitive_questions_with_timing": len(cognitive_time_values),
             "memory_questions_with_timing": len(memory_time_values),
-            "note": "Recorded seconds per question. Timing is descriptive pacing context and is analysed separately for cognitive and recall items.",
+            "note": "A simple note on your pace for this attempt (thinking and memory timed separately). Going faster or slower doesn't mean better or worse.",
         },
         "cognitive_efficiency": {
             "efficiency_index": efficiency_index,
@@ -451,8 +482,8 @@ def compute_iq_scores(
             "timed_cognitive_accuracy_percent": round(timed_accuracy, 2) if timed_accuracy is not None else None,
             "pace_ratio": round(pace_ratio, 3) if pace_ratio is not None else None,
             "formula": EFFICIENCY_FORMULA,
-            "correct_per_minute_basis": "Correct cognitive answers among timed items divided by recorded cognitive minutes.",
-            "note": "Descriptive indicator combining timed accuracy and pace; not a processing-speed or ability measure.",
+            "correct_per_minute_basis": "How many thinking questions you got right per minute (just a pace snapshot).",
+            "note": "A gentle snapshot of pace and accuracy together — not a measure of ability or speed.",
         },
         "problem_solving": {
             "score": problem_solving,
@@ -460,7 +491,7 @@ def compute_iq_scores(
             "total_questions": ps_count,
             "earned_weight": round(ps_earned, 3),
             "total_weight": round(ps_total, 3),
-            "basis": "Weighted accuracy on moderate and hard cognitive items (0-100).",
+            "basis": "Weighted performance on moderate and hard items, including memory-recall items (0-100).",
         },
         "consistency": {
             "score": consistency_score,
@@ -472,3 +503,4 @@ def compute_iq_scores(
         "areas_for_improvement": improvements,
         "per_question": per_question,
     }
+

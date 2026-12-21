@@ -8,9 +8,30 @@ from rest_framework.test import APITestCase
 
 from . import chat_context, chat_tools
 from .models import ChatSession, EQReport, IQReport, RIReport, UserProfile
+from .scoring.archetypes import select_archetype_and_figure
 from .scoring.explanations import generate_question_explanations
 from .scoring.iq import compute_iq_scores, score_memory
 from .scoring.reports import build_iq_interpretation, generate_iq_report, IQ_INTERPRETATION_SCHEMA
+
+
+class ArchetypeIdentityTests(SimpleTestCase):
+    @patch("TraitenceApp.scoring.archetypes.verify_wikipedia_page", return_value=None)
+    @patch("TraitenceApp.scoring.archetypes._call_ai", return_value=None)
+    def test_identities_always_returned_when_wikipedia_lookup_fails(self, _call_ai, _verify):
+        result = {
+            "domains": {
+                "logical_reasoning": {"score": 80},
+                "numerical_reasoning": {"score": 60},
+            },
+            "overall": {"weighted_cognitive_score": 75},
+        }
+        payload = select_archetype_and_figure("IQ", "Intelligence", [], {}, result)
+
+        self.assertEqual(payload["archetype"]["name"], "The Logician")
+        self.assertEqual(payload["archetype"]["image_query"], "Logic")
+        self.assertEqual(payload["historical_figure"]["name"], "Alan Turing")
+        self.assertEqual(payload["media_urls"]["archetype"]["name"], "The Logician")
+        self.assertEqual(payload["media_urls"]["historical_figure"]["name"], "Alan Turing")
 
 
 class IQScoringTests(SimpleTestCase):

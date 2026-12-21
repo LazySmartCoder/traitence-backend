@@ -283,7 +283,7 @@ def submit_iq_assessment(request):
     try:
         archetype_payload = select_archetype_and_figure(
             module_id, module_name, questions, merged_answers, result,
-            use_ai=True, fetch_media=False,
+            use_ai=True, fetch_media=True,
         )
     except Exception:
         archetype_payload = {}
@@ -479,7 +479,7 @@ def submit_module_assessment(request, module_name: str):
         report_record = report_model.objects.create(
             user_profile=profile,
             parameters=report_payload.get("parameters") or [],
-            insights=report_payload.get("insights_definition") or [],
+            insights=report_payload.get("insights") or report_payload.get("insights_definition") or [],
             summary=report_payload.get("summary") or "",
             report=report_payload,
             timing=report_payload.get("timing") or {},
@@ -489,8 +489,8 @@ def submit_module_assessment(request, module_name: str):
             archetype=archetype_payload.get("archetype") or {},
             historical_figure=archetype_payload.get("historical_figure") or {},
             media_urls=archetype_payload.get("media_urls") or {},
-            overall_score=(result.get("overall") or {}).get("score"),
-            completed_at=completed_at,
+            overall_score=overall_score,
+            completed_at=timezone.now(),
             **domain_kwargs,
         )
         figure_image_url = _highest_scoring_figure_image(profile)
