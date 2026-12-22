@@ -12,7 +12,7 @@ def generate_preference_insights(
     module_name: str,
     questions: list[dict[str, Any]],
     answers: dict[str, Any],
-    chunk_size: int = 8,
+    chunk_size: int = 30,
 ) -> list[dict[str, Any]]:
     selected: list[dict[str, Any]] = []
     for q in questions:
@@ -26,7 +26,6 @@ def generate_preference_insights(
                 "question": q.get("question"),
                 "answer": answer,
                 "options": q.get("options") or [],
-                "option_scores": q.get("option_scores") or [],
                 "domain": q.get("domain") or "general",
             }
         )
@@ -38,6 +37,7 @@ def generate_preference_insights(
         chunk = selected[start : start + chunk_size]
         prompt = f"""
 You write personal, useful answer interpretations for a Traitence preference assessment.
+Sound like the reader's confident, funky best friend: upbeat, normal, positive, warm, and genuinely on their side, while staying exact and non-judgemental.
 Return JSON only: {{"insights":[{{"number":<number>,"insight":"<paragraph>"}}]}}.
 
 Rules:
@@ -64,7 +64,7 @@ Questions and selected answers:
                     {"role": "user", "content": prompt},
                 ],
                 timeout=120,
-                max_tokens=5000,
+                max_tokens=min(4000, max(1200, len(chunk) * 120)),
                 reasoning_effort="low",
             )
         except Exception:
@@ -99,14 +99,12 @@ Questions and selected answers:
 def _format_question_chunk(chunk: list[dict[str, Any]]) -> str:
     lines = []
     for index, item in enumerate(chunk, 1):
-        options = item.get("options") or []
         lines.append(
             "\n".join(
                 [
                     f"{index}. number: {item.get('number')}",
                     f"   question: {item.get('question')}",
                     f"   chosen option: {item.get('answer')}",
-                    f"   all options: {json.dumps(options, ensure_ascii=False)}",
                     f"   domain: {item.get('domain')}",
                 ]
             )
@@ -196,7 +194,7 @@ def generate_question_explanations(
     per_question: list[dict],
     module_code: str = "IQ",
     module_name: str = "Intelligence & Cognitive Ability",
-    chunk_size: int = 8,
+    chunk_size: int = 30,
 ) -> dict[str, str]:
     results = _deterministic_question_explanations(per_question)
     if not per_question:
@@ -221,11 +219,12 @@ def generate_question_explanations(
     for start in range(0, len(selected), chunk_size):
         chunk = selected[start : start + chunk_size]
         prompt = f"""
-You write friendly, easy-to-follow solution explanations for Traitence's {module_name} ({module_code}) assessment.
+You write funky, easy-to-follow solution explanations for Traitence's {module_name} ({module_code}) assessment.
+Sound like the reader's confident best friend: upbeat, normal, positive, warm, and genuinely on their side.
 Return JSON only: {{"explanations":[{{"number":<number>,"concept":"<1 sentence>","steps":["<step 1>","<step 2>","<step 3>"],"takeaway":"<1-2 sentences>"}}]}}.
 
 Rules:
-- Be warm, encouraging, and clear — like a kind tutor. Never rude, harsh, or judgmental.
+- Be warm, encouraging, and clear — like a funky best friend who believes in them. Never rude, harsh, or judgmental.
 - Use the supplied correctness flag as the source of truth. Do not decide correctness yourself.
 - Address the reader as "you". Use plain, simple language.
 - concept: in one friendly sentence, name the idea/skill this question is about (not a restatement of the question).
@@ -248,7 +247,7 @@ Questions, recorded outcomes and answers:
                     {"role": "user", "content": prompt},
                 ],
                 timeout=120,
-                max_tokens=4000,
+                max_tokens=min(4000, max(1200, len(chunk) * 140)),
                 reasoning_effort="low",
             )
         except Exception:
@@ -353,7 +352,7 @@ def _answer_check(q: dict) -> str:
         return "Nice work — your answer matched the best answer for this one."
     if q.get("user_answer") in (None, ""):
         return f"The best answer here is {ca}. You skipped this one, so it didn't add points — totally okay."
-    return f"The best answer is {ca}. Yours was a good try — the steps above show a path that works."
+    return f"The correct answer is {ca}. Yours was a good try — the steps above show a path that works."
 
 
 def _format_structured_explanation(item: dict[str, Any], q: dict[str, Any]) -> str:

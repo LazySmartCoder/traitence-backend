@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+import requests
+
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db import models
@@ -45,6 +47,7 @@ from .scoring.reports import (
     generate_iq_report,
     generate_module_report,
     generate_short_description,
+    load_module_definition,
 )
 from .scoring.archetypes import select_archetype_and_figure
 
@@ -279,14 +282,6 @@ def submit_iq_assessment(request):
         traitence_iq = float((result.get("traitence_iq") or {}).get("score"))
     except (TypeError, ValueError):
         traitence_iq = None
-    archetype_payload = {}
-    try:
-        archetype_payload = select_archetype_and_figure(
-            module_id, module_name, questions, merged_answers, result,
-            use_ai=True, fetch_media=True,
-        )
-    except Exception:
-        archetype_payload = {}
     strongest = dimensions[0]["label"] if dimensions else "your cognitive profile"
     growth = dimensions[-1]["label"] if dimensions else strongest
     overall_data = result.get("overall") or {}
@@ -341,6 +336,16 @@ def submit_iq_assessment(request):
     report_payload.setdefault("traitence_iq", result.get("traitence_iq") or {})
     report_payload["question_insights"] = question_insights
     summary = report_payload.get("summary") or fallback_summary
+    archetype_payload = {}
+    try:
+        archetype_payload = select_archetype_and_figure(
+            module_id, module_name, questions, merged_answers, result,
+            use_ai=True, fetch_media=True,
+            report=report_payload,
+            module_def=load_module_definition(module_id),
+        )
+    except Exception:
+        archetype_payload = {}
     if archetype_payload:
         report_payload["archetype"] = archetype_payload.get("archetype")
         report_payload["historical_figure"] = archetype_payload.get("historical_figure")
@@ -384,6 +389,7 @@ def submit_iq_assessment(request):
         "score_id": None,
         "result": result,
         "report_id": report_record.id if report_record else None,
+        "report_uid": report_record.report_uid if report_record else None,
         "report": report_payload,
     }, status=status.HTTP_201_CREATED)
 
@@ -423,6 +429,10 @@ def submit_module_assessment(request, module_name: str):
     clean_answers = {str(k): v for k, v in answers.items()}
     clean_times = {str(k): v for k, v in response_times.items()}
     result = compute_generic_scores(questions, clean_answers, clean_times)
+    try:
+        overall_score = float((result.get("overall") or {}).get("score") or 0)
+    except (TypeError, ValueError):
+        overall_score = 0.0
     module_id = str(data.get("module_id") or module_name.upper())
     module_title = str(data.get("module_name") or module_name.upper())
     completed_at = timezone.now()
@@ -440,21 +450,23 @@ def submit_module_assessment(request, module_name: str):
             report_payload = generate_module_report(
                 module_id.upper(), module_title, questions, clean_answers, clean_times, result
             )
+        except requests.HTTPError as exc:
+            detail = "AI rate limit reached. Please try again in a few minutes."
+            status_code = status.HTTP_502_BAD_GATEWAY
+            response = getattr(exc, "response", None)
+            if response is not None and getattr(response, "status_code", None) == 429:
+                status_code = status.HTTP_429_TOO_MANY_REQUESTS
+            return Response({"detail": detail}, status=status_code)
         except Exception:
-            report_payload = {
-                "module": module_id.upper(),
-                "module_name": module_title,
-                "summary": "",
-                "dimensions": [],
-                "insights": [],
-                "timing": {},
-                "parameters": [],
-                "insights_definition": [],
-                "model": "template-fallback",
-            }
+            return Response(
+                {"detail": "Could not generate the AI report. Please try again."},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
         try:
             archetype_payload = select_archetype_and_figure(
-                module_id.upper(), module_title, questions, clean_answers, result
+                module_id.upper(), module_title, questions, clean_answers, result,
+                report=report_payload,
+                module_def=load_module_definition(module_id.upper()),
             )
         except Exception:
             archetype_payload = {}
@@ -506,6 +518,7 @@ def submit_module_assessment(request, module_name: str):
         "score_id": None,
         "result": result,
         "report_id": report_record.id if report_record else None,
+        "report_uid": report_record.report_uid if report_record else None,
         "report": report_payload,
     }, status=status.HTTP_201_CREATED)
 
@@ -556,6 +569,7 @@ def module_report_history(request, module_name: str):
         history.append(
             {
                 "report_id": record.id,
+                "report_uid": record.report_uid,
                 "completed_at": record.completed_at,
                 "overall_score": record.overall_score,
                 "traitence_iq": getattr(record, "traitence_iq", None),
@@ -564,6 +578,77 @@ def module_report_history(request, module_name: str):
             }
         )
     return Response({"module_id": code, "history": history})
+
+
+def _report_detail(request, *, report_id: int | None = None, report_uid: str | None = None):
+    user = get_authenticated_user(request)
+    if user is None:
+        return Response({"detail": "Authentication required."}, status=status.HTTP_401_UNAUTHORIZED)
+
+    record = None
+    code = None
+    for module_code, model in MODULE_REPORT_MODELS.items():
+        records = model.objects.filter(user_profile__user=user)
+        if report_uid is not None:
+            candidate = records.filter(report_uid__iexact=report_uid).first()
+        else:
+            candidate = records.filter(id=report_id).first()
+        if candidate is not None:
+            record, code = candidate, module_code
+            break
+
+    if record is None:
+        return Response({"detail": "Report not found."}, status=status.HTTP_404_NOT_FOUND)
+
+    report = record.report or {}
+    result = report.get("result")
+    if not isinstance(result, dict):
+        result = {"domains": {}, "per_question": []}
+    raw_domains = result.get("domains") or {}
+    dimensions = [
+        {
+            "key": key,
+            "label": (value or {}).get("label") or key.replace("_", " ").title(),
+            "score": (value or {}).get("score") or 0,
+        }
+        for key, value in raw_domains.items()
+        if isinstance(value, dict)
+    ]
+    if not dimensions and isinstance(report.get("dimensions"), list):
+        dimensions = report["dimensions"]
+
+    return Response({
+        "success": True,
+        "module_id": code,
+        "module_name": report.get("module_name") or code,
+        "report_id": record.id,
+        "report_uid": record.report_uid,
+        "completed_at": record.completed_at,
+        "overall_score": record.overall_score,
+        "result": result,
+        "report": report,
+        "dimensions": dimensions,
+        "questions": record.questions or [],
+        "answers": record.answers or {},
+        "question_insights": record.question_insights or [],
+        "timing": record.timing or report.get("timing") or {},
+        "archetype": record.archetype or report.get("archetype") or {},
+        "historical_figure": record.historical_figure or report.get("historical_figure") or {},
+        "media_urls": record.media_urls or {},
+        "score_id": None,
+    })
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def report_detail_by_uid(request, report_uid: str):
+    return _report_detail(request, report_uid=str(report_uid).strip().upper())
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def report_detail_by_id(request, report_id: int):
+    return _report_detail(request, report_id=report_id)
 
 
 @api_view(["POST"])
@@ -838,6 +923,7 @@ def _completed_reports(user) -> list[dict]:
                     "upvotes": record.upvotes,
                     "completed_at": record.completed_at,
                     "report_id": record.id,
+                    "report_uid": record.report_uid,
                     "top_dimension": top_dimension,
                     "short_description": report.get("short_description") or record.summary or report.get("summary") or "",
                     "archetype": archetype_payload,

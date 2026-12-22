@@ -1,5 +1,11 @@
-﻿from django.conf import settings
+﻿import uuid
+
+from django.conf import settings
 from django.db import models
+
+
+def new_report_uid() -> str:
+    return f"TR-{uuid.uuid4().hex[:12].upper()}"
 
 
 class UserProfile(models.Model):
@@ -28,6 +34,12 @@ class ModuleReport(models.Model):
         on_delete=models.CASCADE,
         related_name='%(class)s_reports',
     )
+    report_uid = models.CharField(
+        max_length=20,
+        unique=True,
+        editable=False,
+        default=new_report_uid,
+    )
     parameters = models.JSONField(default=list, blank=True)
     insights = models.JSONField(default=list, blank=True)
     summary = models.TextField(blank=True)
@@ -50,7 +62,7 @@ class ModuleReport(models.Model):
         ordering = ['-created_at']
 
     def __str__(self) -> str:
-        return f'{self.user_profile_id}:{self.overall_score}'
+        return f'{self.report_uid}:{self.user_profile_id}:{self.overall_score}'
 
 
 class AMReport(ModuleReport):

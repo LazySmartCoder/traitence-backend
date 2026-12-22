@@ -18,9 +18,33 @@ ARCHETYPE_DOMAIN_LABELS = {
     "memory_recall": "the recall exercises",
 }
 
+MODULE_THEMES = {
+    "AM": "Cosmic phenomena",
+    "BA": "Forest animals",
+    "CA": "Precious stones",
+    "CLO": "Voyagers and navigation",
+    "CQ": "Creative professions",
+    "CSE": "Wild cats",
+    "DMA": "Chess pieces",
+    "DPT": "Symbolic masks",
+    "DSC": "Historical training and martial roles",
+    "EM": "Enterprise pioneers",
+    "EQ": "Natural elements",
+    "FA": "Optical instruments",
+    "IQ": "Architecture of thought",
+    "LP": "Royal and civic roles",
+    "MR": "Trees",
+    "PA": "Mythic roles",
+    "PSY": "Celestial bodies",
+    "RI": "Flowers",
+    "SM": "Landscapes",
+    "SQ": "Birds",
+}
+
 ARCHETYPE_DISCLAIMER = "A symbolic reflection of this attempt's pattern; not a standardized IQ score, clinical evaluation, fixed type, or validated intelligence classification."
+GENERIC_ARCHETYPE_DISCLAIMER = "A symbolic reflection of this attempt's answers; not a validated personality type, clinical evaluation, fixed label, or measure of your worth."
 HISTORICAL_DISCLAIMER = "Historical illustration only. This figure was not assessed by Traitence, and no score or profile is attributed to them. A reflection lens, not evidence of similarity, diagnosis, equivalence, or endorsement."
-MAX_NAME_ATTEMPTS = 4
+MAX_NAME_ATTEMPTS = 2
 
 POPULAR_ARCHETYPES = [
     {"name": "The Logician", "search": "Logic", "domains": ["logical_reasoning"], "tagline": "One clear step at a time"},
@@ -38,6 +62,26 @@ POPULAR_FIGURES = [
     {"name": "Hermann Ebbinghaus", "search": "Hermann Ebbinghaus", "role": "Memory research", "domains": ["memory_recall"]},
     {"name": "Albert Einstein", "search": "Albert Einstein", "role": "Physics", "domains": []},
     {"name": "Ada Lovelace", "search": "Ada Lovelace", "role": "Computing", "domains": []},
+]
+
+GENERIC_ARCHETYPES = [
+    {"name": "The Compass", "search": "Compass", "tagline": "Finds a direction and keeps checking it"},
+    {"name": "The Lantern", "search": "Lantern", "tagline": "Keeps a steady light going"},
+    {"name": "The Lighthouse", "search": "Lighthouse", "tagline": "Notices what is coming and steadies the course"},
+    {"name": "The Prism", "search": "Prism", "tagline": "Sees the same thing from more than one angle"},
+    {"name": "The Bridge", "search": "Bridge", "tagline": "Connects one idea to the next"},
+    {"name": "The Seed", "search": "Seed", "tagline": "Small, deliberate steps that grow"},
+]
+
+GENERIC_FIGURES = [
+    {"name": "Marie Curie", "search": "Marie Curie", "role": "Physics & chemistry"},
+    {"name": "Charles Darwin", "search": "Charles Darwin", "role": "Natural history"},
+    {"name": "Maya Angelou", "search": "Maya Angelou", "role": "Literature & civil rights"},
+    {"name": "Nikola Tesla", "search": "Nikola Tesla", "role": "Engineering & invention"},
+    {"name": "Florence Nightingale", "search": "Florence Nightingale", "role": "Nursing & statistics"},
+    {"name": "Mahatma Gandhi", "search": "Mahatma Gandhi", "role": "Nonviolent leadership"},
+    {"name": "Richard Feynman", "search": "Richard Feynman", "role": "Physics & teaching"},
+    {"name": "Jane Goodall", "search": "Jane Goodall", "role": "Primatology & observation"},
 ]
 
 
@@ -74,24 +118,36 @@ def _scores(result: dict[str, Any]) -> dict[str, float]:
     return out
 
 
-def _relative_pattern_note(scores: dict[str, float]) -> str:
-    reasoning = {
-        key: value
-        for key, value in scores.items()
-        if key in ("logical_reasoning", "numerical_reasoning", "abstract_reasoning", "verbal_reasoning")
-    }
-    if not reasoning:
+def _label_map(module_def: dict[str, Any] | None) -> dict[str, str]:
+    labels: dict[str, str] = {}
+    for parameter in ((module_def or {}).get("parameters") or []):
+        if not isinstance(parameter, dict):
+            continue
+        domain = parameter.get("domain")
+        label = parameter.get("label")
+        if domain and label:
+            labels[str(domain)] = str(label)
+    return labels
+
+
+def _pretty_label(domain: str, labels: dict[str, str]) -> str:
+    return labels.get(domain) or ARCHETYPE_DOMAIN_LABELS.get(domain) or str(domain).replace("_", " ")
+
+
+def _relative_pattern_note(scores: dict[str, float], labels: dict[str, str] | None = None) -> str:
+    labels = labels or {}
+    if not scores:
         return "I couldn't see enough domain data from this attempt, so take this as a gentle reflection prompt, not a fixed label."
 
-    ranked = sorted(reasoning.items(), key=lambda item: item[1], reverse=True)
+    ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
     spread = ranked[0][1] - ranked[-1][1]
-    top_label = ARCHETYPE_DOMAIN_LABELS.get(ranked[0][0], ranked[0][0].replace("_", " "))
-    bottom_label = ARCHETYPE_DOMAIN_LABELS.get(ranked[-1][0], ranked[-1][0].replace("_", " "))
+    top_label = _pretty_label(ranked[0][0], labels)
+    bottom_label = _pretty_label(ranked[-1][0], labels)
 
     if spread <= 2:
         return (
-            f"Your thinking areas came through pretty evenly this time, with {top_label} and {bottom_label} sitting close together. "
-            "That balance is a real strength - it means you have more than one way to approach a problem."
+            f"Your scores came through pretty evenly this time, with {top_label} and {bottom_label} sitting close together. "
+            "That balance is a real strength - it means you have more than one way to approach this."
         )
     if spread <= 5:
         return (
@@ -105,7 +161,7 @@ def _relative_pattern_note(scores: dict[str, float]) -> str:
     )
 
 
-def _answer_lines(questions: list[dict[str, Any]], answers: dict[str, Any], limit: int = 60) -> list[str]:
+def _answer_lines(questions: list[dict[str, Any]], answers: dict[str, Any], limit: int = 20) -> list[str]:
     answer_map = {str(k): v for k, v in (answers or {}).items()}
     lines: list[str] = []
     for q in questions[:limit]:
@@ -129,6 +185,8 @@ def _answer_lines(questions: list[dict[str, Any]], answers: dict[str, Any], limi
                 if isinstance(option, dict):
                     if str(option.get("value")) == str(selected) or str(option.get("id")) == str(selected):
                         selected_text = option.get("text") or option.get("label") or selected_text
+                elif str(option) == str(selected):
+                    selected_text = option
         domain = q.get("domain") or ""
         lines.append(f"- [{domain}] Q{number}: {text} | answer: {selected_text}")
     return lines
@@ -169,7 +227,44 @@ def _result_trace(result: dict[str, Any]) -> dict[str, Any]:
             "scale_max": traitence_iq.get("scale_max"),
             "note": "Traitence assessment score for this attempt; not a standardized clinical IQ score.",
         }
-    return trace
+    return {key: value for key, value in trace.items() if value is not None and value != {}}
+
+
+def _report_context(report: dict[str, Any] | None) -> dict[str, Any]:
+    if not isinstance(report, dict):
+        return {}
+    dimensions = report.get("dimensions") or []
+    if isinstance(dimensions, list):
+        ranked = sorted(
+            (item for item in dimensions if isinstance(item, dict)),
+            key=lambda item: float(item.get("score") or 0),
+            reverse=True,
+        )
+    else:
+        ranked = []
+    insights = report.get("insights") or []
+    if isinstance(insights, list):
+        insight_lines = [
+            _clean_text((item or {}).get("title"), "") or _clean_text((item or {}).get("text"), "")
+            for item in insights[:8]
+            if isinstance(item, dict)
+        ]
+        insight_lines = [line for line in insight_lines if line]
+    else:
+        insight_lines = []
+    return {
+        "summary": _clean_text(report.get("summary"))[:1200],
+        "friend_note": _clean_text(report.get("friend_note"))[:600],
+        "timing_note": _clean_text(report.get("timing_note"))[:400],
+        "short_description": _clean_text(report.get("short_description"))[:600],
+        "strongest_dimensions": [
+            {"label": item.get("label"), "score": item.get("score")} for item in ranked[:3]
+        ],
+        "quieter_dimensions": [
+            {"label": item.get("label"), "score": item.get("score")} for item in ranked[-2:]
+        ],
+        "insight_themes": insight_lines,
+    }
 
 
 def _call_ai(prompt: str) -> dict[str, Any] | None:
@@ -177,7 +272,7 @@ def _call_ai(prompt: str) -> dict[str, Any] | None:
         return chat_completion_json(
             [{"role": "user", "content": prompt}],
             timeout=120,
-            max_tokens=1400,
+            max_tokens=1100,
             reasoning_effort="low",
         )
     except Exception:
@@ -208,10 +303,23 @@ def _pick_popular(items: list[dict[str, Any]], scores: dict[str, float]) -> dict
     return items[int(sum(scores.values())) % len(items)]
 
 
-def _fallback_archetype(scores: dict[str, float], relative_note: str) -> dict[str, Any]:
-    entry = _pick_popular(POPULAR_ARCHETYPES, scores)
+def _fallback_archetype(
+    scores: dict[str, float],
+    relative_note: str,
+    module_code: str,
+    labels: dict[str, str],
+    theme: str,
+) -> dict[str, Any]:
+    is_iq = module_code.upper() == "IQ"
+    entries = POPULAR_ARCHETYPES if is_iq else GENERIC_ARCHETYPES
+    if is_iq:
+        entry = _pick_popular(entries, scores)
+        domain_label = ARCHETYPE_DOMAIN_LABELS.get(str(entry["domains"][0]), "thinking")
+    else:
+        ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
+        entry = entries[int(sum(scores.values()) + len(module_code)) % len(entries)]
+        domain_label = _pretty_label(ranked[0][0], labels) if ranked else "your answers"
     wikipedia = _resolve_identity(str(entry["search"]), str(entry["name"]))
-    domain_label = ARCHETYPE_DOMAIN_LABELS.get(str(entry["domains"][0]), "thinking")
     candidate = {
         "name": entry["name"],
         "tagline": entry["tagline"],
@@ -220,7 +328,7 @@ def _fallback_archetype(scores: dict[str, float], relative_note: str) -> dict[st
         "why": relative_note,
         "how": "Use this as a mirror, not a box. Notice where this pattern shows up this week, then compare it with your domain scores.",
     }
-    item = _pack_archetype(candidate, wikipedia, relative_note)
+    item = _pack_archetype(candidate, wikipedia, relative_note, theme, module_code)
     item["name"] = str(entry["name"])
     item["id"] = _slug(str(entry["name"]))
     item["image_query"] = entry["search"]
@@ -229,8 +337,14 @@ def _fallback_archetype(scores: dict[str, float], relative_note: str) -> dict[st
     return item
 
 
-def _fallback_figure(scores: dict[str, float], relative_note: str) -> dict[str, Any]:
-    entry = _pick_popular(POPULAR_FIGURES, scores)
+def _fallback_figure(
+    scores: dict[str, float],
+    relative_note: str,
+    module_code: str,
+) -> dict[str, Any]:
+    is_iq = module_code.upper() == "IQ"
+    entries = POPULAR_FIGURES if is_iq else GENERIC_FIGURES
+    entry = _pick_popular(entries, scores) if is_iq else entries[(sum(scores.values()) + len(module_code) * 3) % len(entries)]
     wikipedia = _resolve_identity(str(entry["search"]), str(entry["name"]))
     candidate = {
         "name": entry["name"],
@@ -256,38 +370,62 @@ def _selection_prompt(
     answer_lines: list[str],
     rejected_archetype: list[str],
     rejected_figure: list[str],
+    labels: dict[str, str],
+    theme: str,
+    report_context: dict[str, Any],
+    module_def: dict[str, Any] | None,
 ) -> str:
+    is_iq = module_code.upper() == "IQ"
+    domain_labels = [f"- {key}: {_pretty_label(key, labels)}" for key in scores]
+    parameters = []
+    for parameter in ((module_def or {}).get("parameters") or []):
+        if not isinstance(parameter, dict):
+            continue
+        parameters.append(
+            f"- {parameter.get('label') or parameter.get('domain')}: low = {parameter.get('low')}; high = {parameter.get('high')}"
+        )
     lines = [
-        "You are a warm, emotionally intelligent older-brother voice writing for a Traitence assessment result.",
-        f"Module: {module_name} ({module_code}).",
-        "Task: identify one symbolic archetype name AND one real historical figure name for this person, based only on this attempt.",
-        "Do NOT pick from a fixed preset list. Choose freely; the names below are only examples of a good Wikipedia search query.",
+        "You are the reader's confident, funky best friend writing for a Traitence assessment result.",
+        f"Module: {module_name} ({module_code}). Creative universe for this module: {theme}.",
+        "Task: invent ONE fresh symbolic archetype AND choose ONE real, well-known historical figure for THIS person, based only on the evidence below.",
+        "Make it feel like someone really read their answers and result: specific, surprising, warm, and unmistakably theirs - never a generic horoscope.",
+        "Do NOT pick from a fixed preset list and do NOT copy the example names. Choose freely so the pairing feels genuinely personal.",
         "WIKIPEDIA SEARCH RULE:",
-        "- Give each identity a display name and an image_search: a short query that Wikipedia's own search would find. It does not have to be an exact page title; we resolve it through the Wikipedia API and use the first matching page with a lead photo.",
-        "- Good archetype queries: 'Logic', 'Mathematics', 'Pattern', 'Memory', 'Language', 'Chess', 'Cartographer', 'Architecture'. A warm display name such as 'The Logician' or 'The Pattern Weaver' is welcome.",
-        "- Good historical-figure queries: 'Albert Einstein', 'Ada Lovelace', 'Alan Turing', 'Srinivasa Ramanujan', 'Leonardo da Vinci', 'Marie Curie', 'Hypatia', 'Jane Austen'. Use the person's full name for both name and image_search.",
-        "- Popular figures are reflection lenses only: never state or imply their IQ, giftedness, superiority, or that the user is similar to them.",
+        "- Give each identity a display name and an image_search: a short query that Wikipedia's own search would find with a lead photo. It does not have to be an exact page title; we resolve it through the Wikipedia API and use the first matching page with a lead photo.",
+        f"- For the archetype, draw from the '{theme}' universe (or a concrete, Wikipedia-searchable symbol that fits {module_name}). A warm display name like 'The Telescope', 'The Compass' or 'The Lighthouse' is welcome, but invent one that matches THIS pattern.",
+        "- For the historical figure, use a real, well-known person's full name for both name and image_search, and pick someone whose documented work genuinely echoes this attempt's pattern (try to be fresh, not the same handful of famous names every time).",
+        "- Popular figures are reflection lenses only: never state or imply IQ, giftedness, superiority, or that the user is similar to them.",
         "- If you cannot think of a real, well-known query, return an empty string for that name instead of inventing one.",
         "- Never reuse a rejected name or search query.",
         "Tone rules:",
-        "- Sound like a caring big brother: honest, encouraging, grounded, human. No clinical tone, no hype, no generic filler.",
-        "- Celebrate what came naturally; be gentle about what was quieter. Never shame, never call weak/poor.",
-        "- Be specific to THESE scores and answer patterns.",
+        "- Sound like a funky, loyal best friend: honest, upbeat, normal, positive, assured, grounded, human. No clinical tone, no empty hype, no generic filler.",
+        "- Celebrate what came naturally with real confidence; be casual and kind about what was quieter. Never shame, never call weak/poor.",
+        "- Be specific to THESE scores, THIS narrative, and THESE raw answers. Mention a concrete dimension label and at least one actual answer theme.",
         "Safety rules:",
         "- Archetype is a metaphor for this attempt's pattern, not a scientific type, diagnosis, fixed trait, or ranking of intelligence.",
         "- Historical figure is a reflection lens only. NEVER claim the person is similar to, equivalent to, or shares abilities with that figure.",
-        "- Do not say standardized IQ, giftedness, superiority, percentiles, or future success. If using the Traitence score, call it 'your Traitence result' and use only the supplied number.",
+        "- Do not say standardized IQ, giftedness, superiority, percentiles, or future success, and do not present self-reported answers as a validated ability score. If using the Traitence score, call it 'your Traitence result' and use only the supplied number.",
         "Writing rules:",
-        "- archetype.tagline/description: short and warm.",
+        "- archetype.theme: 2-4 words naming this symbol's world, e.g. 'Optical instruments' or 'Natural elements'.",
+        "- archetype.tagline/description: short and warm, with a little spark.",
         "- archetype.what: 1-2 sentences on what this represents in this attempt.",
-        "- archetype.why: 1-2 sentences tracing it to the real evidence: name the relatively higher area and the relatively quieter area (or the evenness), refer to the Traitence result/score, and how the raw answers leaned. End with a gentle reminder that it is a snapshot, not a fixed label.",
+        "- archetype.why: 2-3 sentences tracing it to the real evidence: name the relatively higher area and the relatively quieter area (or the evenness), refer to the Traitence result/score, and describe how the raw answers leaned. End with a gentle reminder that it is a snapshot, not a fixed label.",
         "- archetype.how: 1-2 sentences with one small practical real-life step.",
         "- historical_figure.role/story: factual, respectful, 1-2 sentences.",
-        "- historical_figure.what/why/how: same structure; connect the figure's lens to this attempt's pattern without claiming similarity.",
-        '- Return ONLY JSON: {"archetype":{"name":"","image_search":"","tagline":"","description":"","what":"","why":"","how":""},"historical_figure":{"name":"","image_search":"","role":"","story":"","domain":"","what":"","why":"","how":""}}',
+        "- historical_figure.what/why/how: same structure; connect the figure's documented lens to this attempt's pattern without claiming similarity.",
+        '- Return ONLY JSON: {"archetype":{"name":"","image_search":"","theme":"","tagline":"","description":"","what":"","why":"","how":""},"historical_figure":{"name":"","image_search":"","role":"","story":"","domain":"","what":"","why":"","how":""}}',
         "",
-        "Domain scores (0-100):",
+        "Dimension scores (0-100) and their labels (use these exact labels):",
         json.dumps(scores, ensure_ascii=False),
+        "",
+        "Dimension label guide:",
+        *domain_labels,
+    ]
+    if parameters:
+        lines.extend(["", "What the dimension poles mean:", *parameters[:8]])
+    if report_context:
+        lines.extend(["", "AI report narrative for this attempt (stay consistent with it):", json.dumps(report_context, ensure_ascii=False)])
+    lines.extend([
         "",
         "Traitence result trace (use this, do not invent numbers):",
         json.dumps(trace, ensure_ascii=False),
@@ -297,7 +435,7 @@ def _selection_prompt(
         "",
         "Raw answers (sample; trace your reasoning to these):",
         *(answer_lines or ["- (no answers provided)"]),
-    ]
+    ])
     if rejected_archetype:
         lines.extend(["", "Rejected archetype names (never suggest these again):", ", ".join(rejected_archetype)])
     if rejected_figure:
@@ -316,6 +454,8 @@ def _pack_archetype(
     candidate: dict[str, Any],
     wikipedia: dict[str, Any],
     relative_note: str,
+    theme: str = "Architecture of thought",
+    module_code: str = "IQ",
 ) -> dict[str, Any]:
     name = _clean_text(candidate.get("name")) or _clean_text(wikipedia.get("title"), "Reflective thinker")
     description = _clean_text(
@@ -327,8 +467,8 @@ def _pack_archetype(
         "name": name,
         "tagline": _clean_text(candidate.get("tagline")),
         "description": description,
-        "theme": "Architecture of thought",
-        "disclaimer": ARCHETYPE_DISCLAIMER,
+        "theme": _clean_text(candidate.get("theme"), theme),
+        "disclaimer": ARCHETYPE_DISCLAIMER if module_code.upper() == "IQ" else GENERIC_ARCHETYPE_DISCLAIMER,
         "relative_note": relative_note,
         "image_path": "",
         "image_query": name,
@@ -356,7 +496,7 @@ def _pack_figure(
 ) -> dict[str, Any]:
     name = _clean_text(wikipedia.get("title"), _clean_text(candidate.get("name")))
     ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
-    default_domain = ranked[0][0] if ranked else "logical_reasoning"
+    default_domain = ranked[0][0] if ranked else "general"
     story = _clean_text(
         candidate.get("story"),
         f"{name} is used here as a respectful historical reflection lens, not as a comparison.",
@@ -398,11 +538,20 @@ def select_archetype_and_figure(
     result: dict[str, Any],
     use_ai: bool = True,
     fetch_media: bool = True,
+    report: dict[str, Any] | None = None,
+    module_def: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    key = str(module_code or "").strip().upper()
+    labels = _label_map(module_def)
+    theme = (
+        _clean_text((module_def or {}).get("theme"))
+        or MODULE_THEMES.get(key, "Symbols of human curiosity")
+    )
     scores = _scores(result)
-    relative_note = _relative_pattern_note(scores)
+    relative_note = _relative_pattern_note(scores, labels)
     trace = _result_trace(result)
-    answer_lines = _answer_lines(questions, answers, limit=60)
+    answer_lines = _answer_lines(questions, answers, limit=20)
+    report_context = _report_context(report)
 
     if not use_ai:
         return {}
@@ -415,13 +564,17 @@ def select_archetype_and_figure(
     for _ in range(MAX_NAME_ATTEMPTS):
         prompt = _selection_prompt(
             module_name,
-            module_code,
+            key,
             scores,
             trace,
             relative_note,
             answer_lines,
             rejected_arch,
             rejected_figure,
+            labels,
+            theme,
+            report_context,
+            module_def,
         )
         parsed = _call_ai(prompt)
         if not isinstance(parsed, dict):
@@ -435,7 +588,7 @@ def select_archetype_and_figure(
                 if name or query:
                     wikipedia = verify_wikipedia_page(query) or verify_wikipedia_page(name)
                     if wikipedia:
-                        selected_arch = _pack_archetype(candidate, wikipedia, relative_note)
+                        selected_arch = _pack_archetype(candidate, wikipedia, relative_note, theme, key)
                         selected_arch["image_query"] = query
                         selected_arch["image_search"] = query
                     else:
@@ -461,9 +614,9 @@ def select_archetype_and_figure(
             break
 
     if selected_arch is None:
-        selected_arch = _fallback_archetype(scores, relative_note)
+        selected_arch = _fallback_archetype(scores, relative_note, key, labels, theme)
     if selected_figure is None:
-        selected_figure = _fallback_figure(scores, relative_note)
+        selected_figure = _fallback_figure(scores, relative_note, key)
 
     out: dict[str, Any] = {}
     media_urls: dict[str, Any] = {}

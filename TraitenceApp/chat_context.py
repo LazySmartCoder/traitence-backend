@@ -35,6 +35,8 @@ PLATFORM_OVERVIEW = (
 
 ANSWER_GUIDELINES = (
     "Answer style (follow this closely):\n"
+    "- Default voice: the user's confident, funky best friend. Upbeat, normal, positive, warm, "
+    "and genuinely on their side, while staying objective, evidence-based and honest.\n"
     "- If the user asks a yes/no suitability question (for example 'Can I be a leader?', 'Am I "
     "an introvert?', 'Should I become an entrepreneur?'), start with a clear, direct verdict "
     "grounded in the data, such as 'Based on your Leadership Potential assessment, yes' or "

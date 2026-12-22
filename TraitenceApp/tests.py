@@ -11,7 +11,14 @@ from .models import ChatSession, EQReport, IQReport, RIReport, UserProfile
 from .scoring.archetypes import select_archetype_and_figure
 from .scoring.explanations import generate_question_explanations
 from .scoring.iq import compute_iq_scores, score_memory
-from .scoring.reports import build_iq_interpretation, generate_iq_report, IQ_INTERPRETATION_SCHEMA
+from .scoring.reports import (
+    IQ_INTERPRETATION_SCHEMA,
+    _clean_friend_note,
+    _friend_note_fallback,
+    build_iq_interpretation,
+    generate_iq_report,
+    generate_module_report,
+)
 
 
 class ArchetypeIdentityTests(SimpleTestCase):
@@ -251,6 +258,115 @@ class IQAnalysisTests(SimpleTestCase):
         explanations = generate_question_explanations(per_question, "IQ", "Intelligence")
         self.assertIn("tracking each step", explanations["1"])
         self.assertIn("The correct answer is B", explanations["2"])
+
+
+class FriendNoteTests(SimpleTestCase):
+    def test_fallback_has_no_figures(self):
+        note = _friend_note_fallback(
+            "Ambition",
+            {
+                "dimensions": [
+                    {"label": "Motivation continuity", "score": 55},
+                    {"label": "Intrinsic motivation", "score": 40},
+                ]
+            },
+        )
+        self.assertNotRegex(note, r"\d")
+        self.assertIn("Motivation continuity", note)
+
+    def test_clean_note_rejects_figures(self):
+        fallback = "A warm note."
+        self.assertEqual(_clean_friend_note("Hello there, friend.", fallback), "Hello there, friend.")
+        self.assertEqual(_clean_friend_note("You scored 55/100.", fallback), fallback)
+        self.assertEqual(_clean_friend_note(None, fallback), fallback)
+
+    @patch("TraitenceApp.scoring.reports.chat_completion_json")
+    @patch("TraitenceApp.scoring.reports.load_module_definition")
+    def test_module_report_uses_complete_ai_narrative(self, load_module_definition, chat_completion_json):
+        note = "I saw how you leaned into what matters to you, and I was rooting for you the whole way."
+        load_module_definition.return_value = {
+            "module": "AM",
+            "name": "Ambition",
+            "parameters": [{"domain": "motivation_continuity", "label": "Motivation continuity"}],
+            "insights": [
+                {
+                    "key": "continuity_pattern",
+                    "label": "Goal continuity",
+                    "domains": ["motivation_continuity"],
+                    "interpretation": "Compare clear goals with continued effort.",
+                }
+            ],
+        }
+        ai_dimension = {
+            "domain": "motivation_continuity",
+            "meaning": "AI meaning.",
+            "behavioral_tendencies": "AI tendencies.",
+            "potential_blind_spots": "AI blind spots.",
+            "professional_personal_implications": "AI implications.",
+            "development_exercises": "AI exercise.",
+        }
+        chat_completion_json.return_value = {
+            "summary": "AI summary.",
+            "friend_note": note,
+            "timing_note": "",
+            "dimensions": [ai_dimension],
+            "insights": [
+                {
+                    "key": "continuity_pattern",
+                    "title": "AI pattern title",
+                    "insight": "AI pattern interpretation.",
+                    "action": "AI pattern action.",
+                }
+            ],
+        }
+        result = {"overall": {"score": 55}, "domains": {"motivation_continuity": {"score": 55}}}
+        report = generate_module_report("AM", "Ambition", [], {}, {}, result)
+        self.assertEqual(report["friend_note"], note)
+        self.assertNotRegex(report["friend_note"], r"\d")
+        self.assertEqual(report["dimensions"][0]["meaning"], "AI meaning.")
+        self.assertEqual(report["dimensions"][0]["potential_blind_spots"], "AI blind spots.")
+        self.assertEqual(report["insights"][0]["title"], "AI pattern title")
+        self.assertEqual(report["insights"][0]["insight"], "AI pattern interpretation.")
+        self.assertEqual(report["insights"][0]["action"], "AI pattern action.")
+        self.assertEqual(report["model"], "gpt-6-luna")
+
+    @patch("TraitenceApp.scoring.reports.chat_completion_json")
+    @patch("TraitenceApp.scoring.reports.load_module_definition")
+    def test_module_report_rejects_incomplete_ai_narrative(self, load_module_definition, chat_completion_json):
+        load_module_definition.return_value = {
+            "module": "AM",
+            "name": "Ambition",
+            "parameters": [{"domain": "motivation_continuity", "label": "Motivation continuity"}],
+            "insights": [],
+        }
+        chat_completion_json.return_value = {
+            "summary": "AI summary.",
+            "friend_note": "You scored 55/100.",
+            "timing_note": "",
+        }
+        result = {"overall": {"score": 55}, "domains": {"motivation_continuity": {"score": 55}}}
+        with self.assertRaisesRegex(ValueError, "valid friend note"):
+            generate_module_report("AM", "Ambition", [], {}, {}, result)
+
+    @patch("TraitenceApp.scoring.reports.chat_completion_json")
+    def test_iq_report_uses_ai_friend_note_without_figures(self, chat_completion_json):
+        note = "I loved how you stayed curious even when the path wasn't obvious. That's a real strength, and you carried it with quiet grace."
+        chat_completion_json.side_effect = [
+            {"summary": "AI summary.", "friend_note": note},
+            {"short_description": "Short."},
+            {},
+        ]
+        result = {
+            "overall": {"weighted_cognitive_score": 72.5},
+            "domains": {"logical_reasoning": {"label": "Logical reasoning", "score": 80}},
+            "consistency": {"score": 70, "label": "Even profile"},
+            "memory": {"sequential_memory_score": 60},
+            "per_question": [],
+            "timing": {},
+        }
+        report = generate_iq_report("IQ", "Intelligence", [], {}, {}, result)
+        self.assertEqual(report["friend_note"], note)
+        self.assertNotRegex(report["friend_note"], r"\d")
 
 
 class ModuleAssessmentSubmissionTests(APITestCase):
@@ -540,6 +656,66 @@ class AuthenticatedProfileAttemptsTests(APITestCase):
             profile_item["historical_figure"]["image_url"],
             "https://example.com/historical.webp",
         )
+        self.assertEqual(
+            [item["report_uid"] for item in completed],
+            [newer.report_uid, older.report_uid],
+        )
+        self.assertNotEqual(older.report_uid, newer.report_uid)
+
+
+class ReportDetailTests(APITestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username="detail@example.com",
+            email="detail@example.com",
+            password="test-password",
+        )
+        self.profile = UserProfile.objects.create(user=self.user, email=self.user.email)
+        self.older = EQReport.objects.create(
+            user_profile=self.profile,
+            report={
+                "module_name": "Emotional Intelligence",
+                "dimensions": [{"key": "empathy", "label": "Empathy", "score": 44}],
+                "result": {"domains": {"empathy": {"label": "Empathy", "score": 44}}, "per_question": []},
+            },
+            overall_score=44,
+            completed_at=timezone.now() - timedelta(days=1),
+        )
+        self.newer = EQReport.objects.create(
+            user_profile=self.profile,
+            report={"module_name": "Emotional Intelligence", "dimensions": [], "result": {}},
+            overall_score=88,
+            completed_at=timezone.now(),
+        )
+        self.client.force_authenticate(user=self.user)
+
+    def test_detail_by_uid_opens_the_clicked_attempt(self):
+        response = self.client.get(f"/api/assessments/reports/uid/{self.older.report_uid}/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["report_uid"], self.older.report_uid)
+        self.assertEqual(response.data["report_id"], self.older.id)
+        self.assertEqual(response.data["overall_score"], 44)
+        self.assertEqual(response.data["dimensions"][0]["key"], "empathy")
+
+    def test_detail_by_id_opens_the_clicked_attempt(self):
+        response = self.client.get(f"/api/assessments/reports/id/{self.newer.id}/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["report_uid"], self.newer.report_uid)
+        self.assertEqual(response.data["overall_score"], 88)
+
+    def test_detail_is_scoped_to_the_authenticated_user(self):
+        other_user = get_user_model().objects.create_user(
+            username="other-detail@example.com",
+            email="other-detail@example.com",
+            password="test-password",
+        )
+        self.client.force_authenticate(user=other_user)
+
+        response = self.client.get(f"/api/assessments/reports/uid/{self.older.report_uid}/")
+
+        self.assertEqual(response.status_code, 404)
 
 
 class TraitenceAIChatContextTests(APITestCase):

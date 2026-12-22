@@ -6,6 +6,7 @@ import zlib
 from pathlib import Path
 from typing import Any
 
+import requests
 from django.conf import settings
 
 from ..llm import chat_completion_json, parse_json_object
@@ -511,10 +512,40 @@ def _timing_note(timing: dict[str, Any]) -> str:
     if not answered:
         return "Response timing was not available, so this report focuses on your answers."
     return (
-        f"You spent about {total:g} seconds in total, averaging {average:g} seconds across "
-        f"{answered} timed questions. Pacing is only a soft signal of how deliberate your "
-        "responding was, not a measure of ability."
+        f"You spent about {total:g} seconds in all, averaging {average:g} seconds across "
+        f"{answered} timed questions. That's a soft hint about your pace in the moment "
+        "\u2014 nothing about your ability, and neither quicker nor slower is better."
     )
+
+
+def _friend_note_fallback(module_name: str, report: dict[str, Any]) -> str:
+    name = str(module_name or "this assessment").strip() or "this assessment"
+    dimensions = [item for item in (report.get("dimensions") or []) if isinstance(item, dict)]
+    dimensions.sort(key=lambda item: float(item.get("score") or 0), reverse=True)
+    lead = str(dimensions[0].get("label") or dimensions[0].get("domain") or "").strip().lower() if dimensions else ""
+    quiet = str(dimensions[-1].get("label") or dimensions[-1].get("domain") or "").strip().lower() if dimensions else ""
+    if lead and quiet and lead != quiet:
+        lead_text = lead[:1].upper() + lead[1:]
+        return (
+            f"Okay, real talk: you brought actual main-character energy to {name}. "
+            f"{lead_text} was glowing, and even the low-key bits, like {quiet}, had their own little groove. "
+            "Nothing here says you're bad at anything — it just says you're a whole person with a very you way of showing up. "
+            "I'm genuinely rooting for you. Keep that spark and go be great."
+        )
+    return (
+        f"Okay, real talk: you showed up for {name} and made it your own. That alone is a vibe I respect. "
+        "You answered honestly, kept your cool, and didn't try to perform for the page — and that's the kind "
+        "of energy I'd keep. You've got this, genuinely."
+    )
+
+
+def _clean_friend_note(note: Any, fallback: str) -> str:
+    if not isinstance(note, str):
+        return fallback
+    text = note.strip()
+    if not text or len(text) > 1200 or re.search(r"\d", text):
+        return fallback
+    return text
 
 
 def _template_report(
@@ -532,19 +563,22 @@ def _template_report(
         top = dimensions[0]
         bottom = dimensions[-1]
         summary = (
-            f"On the {name} assessment your strongest theme is {top['label'].lower()} "
-            f"({top['score']}/100), and {bottom['label'].lower()} ({bottom['score']}/100) is the "
-            f"quietest. The overall score from your answers is {overall}/100. Treat this as a "
-            "descriptive snapshot of how you responded, not a fixed label or a ranking."
+            f"Honestly, the thing that stood out on {name} was {top['label'].lower()} "
+            f"({top['score']}/100) \u2014 that's where you had the most room to shine in this attempt. "
+            f"{bottom['label'][:1].upper()}{bottom['label'][1:].lower()} ({bottom['score']}/100) was "
+            f"quieter, and that's not a flaw; it just had less airtime this time. Your overall came "
+            "out at "
+            f"{overall}/100. I'd hold onto this as a snapshot of how you responded, not a label or a ranking."
         )
     else:
         summary = (
-            f"Your {name} overall score is {overall}/100. Treat this as a descriptive snapshot "
-            "of how you responded rather than a fixed label."
+            f"Your overall on {name} came out at {overall}/100. "
+            "It's a friendly snapshot of this attempt, not a label or a ranking."
         )
 
     return {
         "summary": summary,
+        "friend_note": _friend_note_fallback(name, {"dimensions": dimensions}),
         "timing_note": _timing_note(timing),
         "dimensions": dimensions,
         "insights": insights,
@@ -564,7 +598,8 @@ def _build_prompt(
     overall = round(float(((result.get("overall") or {}).get("score") or 0)), 1)
     response_grounding = response_grounding or {}
     lines: list[str] = [
-        "You are a warm, precise report writer for Traitence.",
+        "You are the reader's thoughtful, encouraging best friend and a sharp report writer for Traitence.",
+        "Voice everywhere: warm, naturally upbeat, positive and genuinely on their side. Sound like a real friend who notices their strengths, offers practical perspective, and believes in them. Use contractions and everyday words; avoid forced slang, empty hype, judgment, or clinical language. Keep every encouraging claim grounded in the data.",
         f'Write a personalised, research-informed interpretation for the "{name}" ({module_code}) assessment. This is NOT IQ.',
         "Hard rules:",
         '- Address the reader as "you". Be specific, supportive, non-judgemental, and avoid vague filler.',
@@ -573,6 +608,7 @@ def _build_prompt(
         "- Timing may only appear in timing_note as a soft pacing note (deliberate/rushed feel) if useful; never imply speed = ability.",
         "- Do NOT repeat the same sentence structure across dimensions. Vary wording. Be concrete to THIS module and THESE responses.",
         "- Do NOT output internal instructions or meta text.",
+        '- friend_note is a separate field: write 3 short paragraphs like a warm, encouraging best friend. Use "you". Be positive and genuine without forced slang or overpromising. Never include digits, scores, percentages, seconds, /100, strongest/quietest recaps, or report-style language. Do not repeat the structure of the report.',
         "- Return ONLY JSON matching the schema. No markdown, no code fences.",
         "",
         "Orientation rules (use the orientation field on each dimension):",
@@ -588,7 +624,8 @@ def _build_prompt(
         "",
         "Schema (use these exact keys):",
         '{"summary": "4-6 sentences, personalised to this module and the score pattern", '
-        '"timing_note": "1-2 sentences only if timing data exists, else empty string", '
+        '"friend_note": "3 short paragraphs, warm encouraging best-friend voice, no numbers", '
+        '"timing_note": "1-2 grounded sentences if timing data exists, otherwise empty string", '
         '"dimensions": [{"domain": "...", "meaning": "1-2 sentences: what this dimension means in this module", '
         '"behavioral_tendencies": "2-3 sentences: response-grounded tendencies you see from the answers/patterns", '
         '"potential_blind_spots": "1-2 sentences: plausible blind spots or trade-offs for this score/band", '
@@ -597,7 +634,7 @@ def _build_prompt(
         '"insights": [{"key": "...", "title": "short title", "insight": "2-4 sentences: meaningful cross-dimensional pattern grounded in these scores", '
         '"action": "1-2 concrete next steps"}]}',
         "",
-        f"Only use these numerical values from the assessment data: overall {overall}/100 and the per-dimension scores listed below.",
+        f"Only use these numerical values from the assessment data: overall {overall}/100 and the per-dimension scores listed below. The friend_note field is the sole exception: it must contain no numbers of any kind.",
         "",
         f"Overall score (from data): {overall}/100",
     ]
@@ -656,7 +693,8 @@ def _build_prompt(
 
     lines.append("")
     lines.append(
-        "Output JSON only. For each dimension include all five fields. "
+        "Output JSON only. Include a non-empty summary and friend_note, a timing_note string, every listed dimension, and every listed insight. "
+        "For each dimension include all five fields; for each insight include title, insight and action. Never leave narrative fields to be filled by a template. "
         "development_exercises must be practical and specific to the trait, orientation and band, not generic platitudes. "
         "Write a fresh summary and fresh insight prose that is specific to this module; do not reuse boilerplate."
     )
@@ -669,12 +707,21 @@ def _parse_json_object(text: str) -> dict[str, Any] | None:
 
 def _merge_ai_report(base: dict[str, Any], parsed: dict[str, Any]) -> dict[str, Any]:
     report = dict(base)
-    summary = parsed.get("summary")
-    if isinstance(summary, str) and summary.strip():
-        report["summary"] = summary.strip()
-    timing_note = parsed.get("timing_note")
-    if isinstance(timing_note, str) and timing_note.strip():
-        report["timing_note"] = timing_note.strip()
+    def required_text(value: Any, field: str, *, allow_empty: bool = False) -> str:
+        if not isinstance(value, str) or (not allow_empty and not value.strip()):
+            raise ValueError(f"AI report is missing required text for {field}.")
+        return value.strip()
+
+    report["summary"] = required_text(parsed.get("summary"), "summary")
+    timing_note = required_text(parsed.get("timing_note"), "timing_note", allow_empty=True)
+    if report.get("timing", {}).get("answered_questions") and not timing_note:
+        raise ValueError("AI report is missing a timing note for available timing data.")
+    report["timing_note"] = timing_note
+
+    friend_note = _clean_friend_note(parsed.get("friend_note"), "")
+    if not friend_note:
+        raise ValueError("AI report is missing a valid friend note.")
+    report["friend_note"] = friend_note
 
     parsed_dims = {
         str(item.get("domain")): item
@@ -694,13 +741,12 @@ def _merge_ai_report(base: dict[str, Any], parsed: dict[str, Any]) -> dict[str, 
     for dim in base.get("dimensions", []):
         item = dict(dim)
         override = parsed_dims.get(str(dim.get("domain")))
-        if override:
-            for field in text_fields:
-                value = override.get(field)
-                if isinstance(value, str) and value.strip():
-                    item[field] = value.strip()
-            if item.get("behavioral_tendencies") and not override.get("interpretation"):
-                item["interpretation"] = item["behavioral_tendencies"]
+        if not override:
+            raise ValueError(f"AI report is missing dimension {dim.get('domain')}.")
+        for field in text_fields[:5]:
+            item[field] = required_text(override.get(field), f"{dim.get('domain')}.{field}")
+        item["interpretation"] = item["behavioral_tendencies"]
+        item["action"] = item["development_exercises"]
         merged_dims.append(item)
     report["dimensions"] = merged_dims
 
@@ -713,32 +759,32 @@ def _merge_ai_report(base: dict[str, Any], parsed: dict[str, Any]) -> dict[str, 
     for insight in base.get("insights", []):
         item = dict(insight)
         override = parsed_insights.get(str(insight.get("key")))
-        if override:
-            title = override.get("title")
-            if isinstance(title, str) and title.strip():
-                item["title"] = title.strip()
-            text = override.get("insight") or override.get("interpretation")
-            if isinstance(text, str) and text.strip():
-                item["insight"] = text.strip()
-                item["interpretation"] = text.strip()
-            action = override.get("action")
-            if isinstance(action, str) and action.strip():
-                item["action"] = action.strip()
+        if not override:
+            raise ValueError(f"AI report is missing insight {insight.get('key')}.")
+        item["title"] = required_text(override.get("title"), f"{insight.get('key')}.title")
+        item["insight"] = required_text(
+            override.get("insight") or override.get("interpretation"),
+            f"{insight.get('key')}.insight",
+        )
+        item["interpretation"] = item["insight"]
+        item["action"] = required_text(override.get("action"), f"{insight.get('key')}.action")
         merged_insights.append(item)
     report["insights"] = merged_insights
 
     return report
 
 
-def _generate_with_ollama(prompt: str) -> tuple[dict[str, Any] | None, str]:
+def _generate_with_ollama(prompt: str, *, max_tokens: int = 3500) -> tuple[dict[str, Any] | None, str]:
     model = _model_name()
     try:
         parsed = chat_completion_json(
             [{"role": "user", "content": prompt}],
             timeout=120,
-            max_tokens=3500,
+            max_tokens=max_tokens,
             reasoning_effort="low",
         )
+    except requests.HTTPError:
+        raise
     except Exception:
         parsed = None
     if parsed:
@@ -751,9 +797,11 @@ def _generate_short_with_ollama(prompt: str) -> dict[str, Any] | None:
         return chat_completion_json(
             [{"role": "user", "content": prompt}],
             timeout=60,
-            max_tokens=500,
+            max_tokens=300,
             reasoning_effort="low",
         )
+    except requests.HTTPError:
+        raise
     except Exception:
         return None
 
@@ -801,7 +849,7 @@ def _normalize_short_description(text: str, fallback: list[str]) -> str:
     return "\n".join(lines[:5])
 
 
-def _raw_answer_digest(result: dict[str, Any], limit: int = 45) -> str:
+def _raw_answer_digest(result: dict[str, Any], limit: int = 12) -> str:
     rows: list[str] = []
     for item in (result.get("per_question") or [])[:limit]:
         if not isinstance(item, dict):
@@ -825,36 +873,32 @@ def generate_short_description(module_name: str, result: dict[str, Any], report:
         f"- {item.get('title') or item.get('label')}: {item.get('insight') or item.get('interpretation') or ''}"
         for item in (report.get("insights") or [])
         if isinstance(item, dict)
-    )
+    )[:900]
     answers_text = _raw_answer_digest(result)
     code = report.get("module") or ""
     prompt = "\n".join(
         [
             "You write short, public-safe profile summaries for Traitence assessment reports.",
-            "Use the full report below: overall scores, dimension scores, insight summaries and the raw answers.",
+            "Sound like the reader's confident, funky best friend: upbeat, normal, positive, and genuinely on their side, while staying exact and respectful.",
+            "Use the report below: overall, dimension scores, and key insights. Keep it specific to this score pattern.",
             "Hard rules:",
             "- Write exactly five short lines, each a complete sentence under 20 words.",
-            "- Be specific to this person's score pattern and answer themes, not generic filler.",
             "- Describe dimensions marked strong as strengths and dimensions marked quiet as growing edges; never call a quiet dimension a strength.",
             "- Reflect the mix: when there is at least one strong and one quiet dimension, name both.",
-            "- This is published on a public profile, so keep it respectful and non-sensitive; do not quote raw answers verbatim.",
+            "- Public-safe and respectful; do not quote raw answers verbatim.",
             "- Do not diagnose, do not claim clinical conditions, do not claim IQ/percentiles/rankings, do not assign a fixed personality type.",
             "- Do not use markdown bullets or numbering.",
             'Return ONLY JSON with a list of exactly five strings: {"lines": ["line 1", "line 2", "line 3", "line 4", "line 5"]}',
             "",
             f"Assessment: {module_name} ({code})",
             f"Overall score: {round(float(((result.get('overall') or {}).get('score') or 0)), 1)}/100",
-            "",
             "Dimension scores (strong >= 70, quiet < 45, balanced in between):",
             dimension_text or "- none",
-            "",
             "Report summary:",
-            str(report.get("summary") or "")[:1200],
-            "",
+            str(report.get("summary") or "")[:700],
             "Key insights:",
-            insights_text[:1200] or "- none",
-            "",
-            "Raw answers (question -> selected option):",
+            insights_text or "- none",
+            "Answer themes (do not quote):",
             answers_text or "- none",
         ]
     )
@@ -1062,68 +1106,30 @@ def _build_iq_prompt(
             if isinstance(item, dict)
         ],
     }
+    compact_data = {k: v for k, v in data.items() if k not in ("memory", "memory_tasks")}
+    compact_data["memory"] = data.get("memory") or {}
+    compact_data["memory_tasks"] = data.get("memory_tasks") or []
     return "\n".join(
         [
-            "You are a warm, friendly, encouraging narrative writer for Traitence. You write explanations and guidance only.",
+            "You are the reader's confident, funky best friend and a narrative writer for Traitence. You write explanations and guidance only.",
             f'Write a personalised, user-friendly interpretation for the "{module_name}" assessment.',
-            "Tone (very important):",
-            "- Sound like a supportive coach: kind, clear, and human. Never sound rude, harsh, judgmental, or clinical.",
-            "- Celebrate what went well before suggesting improvements. Frame gaps as 'room to grow' or 'things to try next', not failures or weaknesses.",
-            "- Avoid blunt/negative phrasing like 'wrong', 'incorrect', 'poor', 'weak', 'failed', 'deficiency'. Use gentle phrasing like 'a good try', 'not quite this time', 'skipped', 'a chance to practice'.",
-            "- Use plain language; avoid jargon.",
-            "Hard rules:",
-            "- All numeric values were computed deterministically. Keep them unchanged; never invent, rescale or reinterpret scores.",
-            "- Do not mention IQ-style scores, standardized IQ, percentiles, population rankings, diagnoses, superiority, giftedness or fixed ability labels.",
-            "- Describe this as a friendly snapshot of this attempt using the answers actually given.",
-            "- Base every claim only on the supplied counts, scores, per-question outcomes, calculation notes, difficulty data and memory data.",
-            "- Use the supplied counts exactly, but phrase them kindly (e.g. 'got right', 'to learn from', 'skipped').",
-            "- Explain each reasoning domain: what it measures in simple words, what went nicely, and one friendly, practical tip to grow.",
-            "- When discussing difficulty, gently note that skipped questions don't add points. Keep it reassuring.",
-            "- Memory has only three short recall tasks. Explain character retention and positional accuracy in simple, friendly words; do not make broad memory claims.",
-            "- Timing is just context. Never imply speed equals ability. Keep it light and reassuring.",
-            "- Recommendations must be concrete and easy to try (worked examples, saying the rule out loud, chunking, quick review, checking calculations). Avoid generic motivation.",
-            "- Keep any notes/caveats short and friendly; do not repeat the same caution in multiple fields.",
-            '- Address the reader as "you". Be specific, warm and encouraging.',
-            "- Do not quote raw answers verbatim. Do not repeat the same sentence structure across dimensions.",
-            "- Return ONLY JSON matching the schema. No markdown, no code fences.",
-            "",
-            "Schema (use these exact keys):",
-            '{"summary": "4-6 sentences, personalised to this attempt", '
-            '"timing_note": "1-2 sentences only if timing data exists, else empty string", '
-            '"dimensions": [{"domain": "...", "meaning": "1-2 sentences on what the domain measures", '
-            '"behavioral_tendencies": "2-3 sentences grounded in the recorded item outcomes", '
-            '"potential_blind_spots": "1-2 sentences on likely reasoning steps to check, not fixed traits", '
-            '"professional_personal_implications": "1-2 sentences on how this skill can be used in study, work or daily decisions, non-clinical", '
-            '"development_exercises": "2-3 concrete, evidence-informed steps tailored to this domain and its recorded outcomes"}], '
-            '"insights": [{"key": "...", "title": "short title", "insight": "2-4 sentences connecting actual domain, difficulty and recall evidence", "action": "1-2 concrete next steps"}]}',
-            "",
-            f"Overall weighted cognitive score (from data): {overall}/100",
+            "Tone: upbeat, casual, positive, assured, kind, clear, human. Never rude/harsh/judgmental/clinical. Celebrate what went well; frame gaps as room to grow/things to try next (never failures/weaknesses). Avoid wrong/incorrect/poor/weak/failed/deficiency; prefer got right, a good try, not quite this time, skipped. Plain language.",
+            "Hard rules: Keep all supplied numbers/counts unchanged; never invent/rescale scores. No IQ-style scores, standardized IQ, percentiles, population rankings, diagnoses, superiority, giftedness or fixed ability labels. Friendly snapshot of this attempt only. Base every claim only on supplied counts/scores/per-question outcomes/calculation notes/difficulty/memory data. Use counts exactly but phrase kindly. Explain each reasoning domain (what it measures, what went nicely, one friendly practical tip). Mention gently that skipped questions don't add points. Memory is only 3 short recall tasks (character retention + positional accuracy) - no broad memory claims. Timing is light context only; never imply speed equals ability. Recommendations concrete and easy to try. Keep caveats short/friendly. Address reader as \"you\". Do not quote raw answers verbatim. Do not repeat sentence structure across dimensions.",
+            'friend_note: 3 short paragraphs like a funky, confident best friend hyping the reader up with real evidence. Upbeat/normal/positive, never sappy/stiff. No digits/scores/percentages/seconds//100/strongest-quietest recap. Do not repeat report structure.',
+            "Return ONLY JSON matching schema. No markdown/fences.",
+            "Schema (exact keys):",
+            '{"summary":"4-6 sentences","friend_note":"3 short paragraphs, no numbers","timing_note":"1-2 sentences or empty string","dimensions":[{"domain":"...","meaning":"1-2 sentences","behavioral_tendencies":"2-3 sentences","potential_blind_spots":"1-2 sentences","professional_personal_implications":"1-2 sentences","development_exercises":"2-3 concrete steps"}],"insights":[{"key":"...","title":"short title","insight":"2-4 sentences","action":"1-2 concrete next steps"}],"interpretation":{"report_title":"Your Cognitive Performance Profile","executive_summary":"2-4 sentences","overall_interpretation":"3-5 sentences","domain_analysis":{"logical_reasoning":{"interpretation":"2-3 sentences","relative_position":"1 sentence","observed_strengths":["..."],"development_opportunities":["..."]},"numerical_reasoning":{"interpretation":"2-3 sentences","relative_position":"1 sentence","observed_strengths":["..."],"development_opportunities":["..."]},"verbal_reasoning":{"interpretation":"2-3 sentences","relative_position":"1 sentence","observed_strengths":["..."],"development_opportunities":["..."]},"abstract_reasoning":{"interpretation":"2-3 sentences","relative_position":"1 sentence","observed_strengths":["..."],"development_opportunities":["..."]},"memory_recall":{"interpretation":"2-3 sentences","relative_position":"1 sentence","limitations":["..."]}},"cognitive_strengths":["..."],"development_areas":["..."],"difficulty_analysis":"2-4 sentences","memory_analysis":"2-4 sentences","response_time_analysis":"1-3 sentences or empty string","personalised_recommendations":["..."],"interpretation_limitations":["..."],"closing_note":"1-2 sentences"}}',
+            f"Overall weighted cognitive score (from data): {overall}/100 (friend_note must contain no numbers).",
             "Computed data:",
-            json.dumps(data, ensure_ascii=False),
-            "",
-            "Timing (from data, soft context only):",
+            json.dumps(compact_data, ensure_ascii=False),
+            "Timing (soft context only):",
             json.dumps(timing, ensure_ascii=False),
-            "",
-            "Dimensions (from data; keep the domain and score unchanged):",
+            "Dimensions (keep domain/score unchanged):",
             json.dumps(dimensions, ensure_ascii=False),
-            "",
-            "Insight keys to write (keep each key unchanged):",
-            json.dumps(
-                [
-                    {
-                        "key": item.get("key"),
-                        "label": item.get("label"),
-                        "domains": item.get("domains") or [],
-                    }
-                    for item in insights
-                    if isinstance(item, dict) and item.get("key")
-                ],
-                ensure_ascii=False,
-            ),
-            "",
-            "Per-question outcomes (got right / good try / skipped are the source of truth):",
-            _iq_question_digest(result) or "- none",
-            "",
+            "Insight keys to write (keep keys unchanged):",
+            json.dumps([{"key": item.get("key"), "label": item.get("label"), "domains": item.get("domains") or []} for item in insights if isinstance(item, dict) and item.get("key")], ensure_ascii=False),
+            "Per-question outcomes (got right / good try / skipped = source of truth):",
+            _iq_question_digest(result, limit=35) or "- none",
             "Return JSON only.",
         ]
     )
@@ -1138,7 +1144,7 @@ IQ_INTERPRETATION_DOMAINS = (
 )
 
 IQ_INTERPRETATION_SCHEMA = {
-    "report_title": "Your Thinking Snapshot",
+    "report_title": "Your Cognitive Performance Profile",
     "executive_summary": "",
     "overall_interpretation": "",
     "domain_analysis": {
@@ -1444,7 +1450,7 @@ def build_iq_interpretation(
         )
     else:
         memory_analysis = (
-            "Recall details weren't available this time. This assessment has just three short recall tasks, so even full "
+            "Recall details weren't available this time. This assessment has just three recall tasks, so even full "
             "data would only describe those tasks. Character retention looks at characters kept in order; positional "
             "accuracy looks at characters kept in the same spot."
         )
@@ -1463,7 +1469,7 @@ def build_iq_interpretation(
         )
     else:
         response_time_analysis = (
-            "Timing details weren't available, so there's nothing to say about pace this time."
+            "No usable response-time data was recorded, so there's nothing to say about pace this time."
         )
 
     recommendations = []
@@ -1505,7 +1511,7 @@ def build_iq_interpretation(
     )
 
     return {
-        "report_title": "Your Thinking Snapshot",
+        "report_title": "Your Cognitive Performance Profile",
         "executive_summary": (
             f"On this assessment, your weighted cognitive score was {weighted:.1f}/100. You answered {answered} of "
             f"{total} questions: {correct} you got right, {answered_but_not_correct} to learn from, and {unanswered} skipped. "
@@ -1637,14 +1643,14 @@ def _build_iq_interpretation_prompt(
     }
     return "\n".join(
         [
-            "# TRAITENCE - ASSESSMENT RESULT NARRATIVE (FRIENDLY)",
+            "# TRAITENCE — IQ ASSESSMENT RESULT INTERPRETATION ENGINE",
             "## Role",
-            "You are Traitence's friendly, encouraging Narrative Writer. Turn the deterministic results into a warm, easy-to-read, personalised report.",
+            "You are Traitence's confident, funky best friend and Narrative Writer. Turn the deterministic results into an upbeat, easy-to-read, personalised report that's genuinely on the reader's side.",
             "You write explanations and next steps only. You do not diagnose or test psychological constructs. Use ONLY the structured results provided.",
             "Never calculate, change, or invent scores, counts, or percentages.",
             "",
             "## Tone (very important)",
-            "- Warm, supportive, human, and clear — like a kind coach. Celebrate effort and what went well.",
+            "- Upbeat, casual, normal, positive, assured, and human — like a best friend hyping them up with real evidence. Celebrate effort and what went well.",
             "- Never rude, harsh, blunt, judgmental, or clinical. No jargon.",
             "- Frame gaps kindly as 'room to grow' or 'something to try next time' (not weaknesses/deficits/failures).",
             "- Avoid words like wrong, incorrect, poor, weak, failed, deficiency. Prefer: got right, a good try, to learn from, skipped.",
@@ -1676,7 +1682,7 @@ def _build_iq_interpretation_prompt(
 
 def _merge_iq_interpretation(base: dict[str, Any], parsed: dict[str, Any]) -> dict[str, Any]:
     output = dict(base)
-    output["report_title"] = _text(base.get("report_title")) or "Your Thinking Snapshot"
+    output["report_title"] = _text(base.get("report_title")) or "Your Cognitive Performance Profile"
 
     for key in (
         "executive_summary",
@@ -1751,6 +1757,7 @@ def _merge_iq_report(base: dict[str, Any], parsed: dict[str, Any]) -> dict[str, 
     timing_note = parsed.get("timing_note")
     if isinstance(timing_note, str) and timing_note.strip():
         report["timing_note"] = timing_note.strip()
+    report["friend_note"] = _clean_friend_note(parsed.get("friend_note"), str(report.get("friend_note") or ""))
 
     parsed_dimensions = {
         str(item.get("domain")): item
@@ -1800,6 +1807,11 @@ def _merge_iq_report(base: dict[str, Any], parsed: dict[str, Any]) -> dict[str, 
                 item["action"] = action.strip()
         merged_insights.append(item)
     report["insights"] = merged_insights
+    if isinstance(parsed.get("interpretation"), dict):
+        report["interpretation"] = _merge_iq_interpretation(
+            report.get("interpretation") if isinstance(report.get("interpretation"), dict) else build_iq_interpretation(report.get("module_name") or "IQ", report.get("result") or {}, report.get("timing") or {}),
+            parsed["interpretation"],
+        )
     return report
 
 
@@ -1825,6 +1837,7 @@ def generate_iq_report(
         "module": code,
         "module_name": name,
         "summary": summary,
+        "friend_note": _friend_note_fallback(name, {"dimensions": dimensions}),
         "short_description": short_fallback,
         "timing_note": _timing_note(timing),
         "dimensions": dimensions,
@@ -1838,7 +1851,7 @@ def generate_iq_report(
         "result": result,
     }
     prompt = _build_iq_prompt(name, result, dimensions, insights, timing)
-    parsed, model = _generate_with_ollama(prompt)
+    parsed, model = _generate_with_ollama(prompt, max_tokens=5500)
     if parsed:
         report = _merge_iq_report(base, parsed)
         report["model"] = model or _model_name()
@@ -1853,9 +1866,10 @@ def generate_iq_report(
         report["short_description"] = generate_short_description(name, result, report)
     except Exception:
         report["short_description"] = short_fallback
-    report["interpretation"] = generate_iq_interpretation(
-        name, result, timing, fallback=interpretation_fallback
-    )
+    if not isinstance((parsed or {}).get("interpretation"), dict):
+        report["interpretation"] = generate_iq_interpretation(
+            name, result, timing, fallback=interpretation_fallback
+        )
     return report
 
 
@@ -1874,17 +1888,16 @@ def generate_module_report(
     timing = summarize_timing(questions, response_times)
     grounding = build_response_grounding(questions, answers, result)
     base = _template_report(module_def, result, timing, grounding)
+    base["timing"] = timing
     prompt = _build_prompt(
         module_def, module_code, result, timing, base["dimensions"], base["insights"], grounding
     )
 
     parsed, model = _generate_with_ollama(prompt)
-    if parsed:
-        report = _merge_ai_report(base, parsed)
-        report["model"] = model
-    else:
-        report = base
-        report["model"] = "template-fallback"
+    if not parsed:
+        raise RuntimeError("The AI model did not return a complete report.")
+    report = _merge_ai_report(base, parsed)
+    report["model"] = model
 
     report["timing"] = timing
     report["response_grounding"] = grounding
