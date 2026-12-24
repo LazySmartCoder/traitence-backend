@@ -118,7 +118,7 @@ OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY', '')
 OPENAI_MODEL = os.environ.get('OPENAI_MODEL', 'gpt-6-luna')
 OPENAI_BASE_URL = os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1')
 # Legacy names kept so older envs don't break; model selection now uses OPENAI_MODEL.
-OLLAMA_BASE_URL = os.environ.get('OLLAMA_BASE_URL', 'http://127.0.0.1:11434')
+OLLAMA_BASE_URL = os.environ.get('OLLAMA_BASE_URL', OPENAI_BASE_URL)
 OLLAMA_MODEL = os.environ.get('OLLAMA_MODEL', OPENAI_MODEL)
 OLLAMA_FALLBACK_MODEL = os.environ.get('OLLAMA_FALLBACK_MODEL', OPENAI_MODEL)
 

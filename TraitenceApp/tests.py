@@ -392,7 +392,7 @@ class ModuleAssessmentSubmissionTests(APITestCase):
             {
                 "email": "assessment@example.com",
                 "module_id": "EQ",
-                "module_name": "Emotional Intelligence",
+                "module_name": "Are You Emotionally Intelligent or Just Sensitive?",
                 "answers": {"1": "Never"},
                 "response_times": {"1": 4.2},
             },
@@ -412,7 +412,7 @@ class ModuleAssessmentSubmissionTests(APITestCase):
     ):
         generate_iq_report.return_value = {
             "module": "IQ",
-            "module_name": "Intelligence Quotient",
+            "module_name": "Are You Actually Intelligent?",
             "summary": "AI summary",
             "short_description": "AI summary",
             "timing_note": "",
@@ -429,7 +429,7 @@ class ModuleAssessmentSubmissionTests(APITestCase):
             {
                 "email": "iq@example.com",
                 "module_id": "IQ",
-                "module_name": "Intelligence Quotient",
+                "module_name": "Are You Actually Intelligent?",
                 "answers": {"1": "583714"},
                 "response_times": {"1": 4.2},
                 "memory_responses": {},
@@ -465,7 +465,7 @@ class PaymentFlowTests(APITestCase):
             {
                 "email": "buyer@example.com",
                 "module_id": "EQ",
-                "module_title": "Emotional Intelligence",
+                "module_title": "Are You Emotionally Intelligent or Just Sensitive?",
             },
             format="json",
         )
@@ -553,7 +553,7 @@ class PublicProfileTests(APITestCase):
         profile = UserProfile.objects.get(username="alice")
         EQReport.objects.create(
             user_profile=profile,
-            report={"module_name": "Emotional Intelligence"},
+            report={"module_name": "Are You Emotionally Intelligent or Just Sensitive?"},
             summary="A short summary.",
             overall_score=72,
             completed_at=timezone.now(),
@@ -625,7 +625,7 @@ class AuthenticatedProfileAttemptsTests(APITestCase):
         now = timezone.now()
         older = EQReport.objects.create(
             user_profile=profile,
-            report={"module_name": "Emotional Intelligence"},
+            report={"module_name": "Are You Emotionally Intelligent or Just Sensitive?"},
             overall_score=61,
             completed_at=now - timedelta(days=1),
             archetype={
@@ -640,7 +640,7 @@ class AuthenticatedProfileAttemptsTests(APITestCase):
         )
         newer = EQReport.objects.create(
             user_profile=profile,
-            report={"module_name": "Emotional Intelligence"},
+            report={"module_name": "Are You Emotionally Intelligent or Just Sensitive?"},
             overall_score=78,
             completed_at=now,
         )
@@ -674,7 +674,7 @@ class ReportDetailTests(APITestCase):
         self.older = EQReport.objects.create(
             user_profile=self.profile,
             report={
-                "module_name": "Emotional Intelligence",
+                "module_name": "Are You Emotionally Intelligent or Just Sensitive?",
                 "dimensions": [{"key": "empathy", "label": "Empathy", "score": 44}],
                 "result": {"domains": {"empathy": {"label": "Empathy", "score": 44}}, "per_question": []},
             },
@@ -683,7 +683,7 @@ class ReportDetailTests(APITestCase):
         )
         self.newer = EQReport.objects.create(
             user_profile=self.profile,
-            report={"module_name": "Emotional Intelligence", "dimensions": [], "result": {}},
+            report={"module_name": "Are You Emotionally Intelligent or Just Sensitive?", "dimensions": [], "result": {}},
             overall_score=88,
             completed_at=timezone.now(),
         )
@@ -762,7 +762,7 @@ class TraitenceAIChatContextTests(APITestCase):
         EQReport.objects.create(
             user_profile=self.profile,
             report={
-                "module_name": "Emotional Intelligence",
+                "module_name": "Are You Emotionally Intelligent or Just Sensitive?",
                 "dimensions": [{"domain": "empathy", "score": 80}],
                 "insights": [{"label": "Latest insight"}],
                 "response_grounding": {"domain_stats": {"empathy": {"examples": ["I stay calm"]}}},
@@ -774,7 +774,7 @@ class TraitenceAIChatContextTests(APITestCase):
         EQReport.objects.create(
             user_profile=self.profile,
             report={
-                "module_name": "Emotional Intelligence",
+                "module_name": "Are You Emotionally Intelligent or Just Sensitive?",
                 "dimensions": [{"domain": "empathy", "score": 20}],
                 "response_grounding": {"domain_stats": {"empathy": {"examples": ["I lose my temper"]}}},
             },
@@ -785,7 +785,7 @@ class TraitenceAIChatContextTests(APITestCase):
         RIReport.objects.create(
             user_profile=self.profile,
             report={
-                "module_name": "Relationship Intelligence",
+                "module_name": "Why Do Your Relationships Turn Out the Way They Do?",
                 "response_grounding": {"domain_stats": {"trust_building": {"examples": ["Secret relationship answer"]}}},
             },
             summary="RELATIONSHIP SUMMARY",
@@ -801,7 +801,7 @@ class TraitenceAIChatContextTests(APITestCase):
 
         self.assertEqual(active, "EQ")
         system = messages[0]["content"]
-        self.assertIn("Emotional Intelligence", system)
+        self.assertIn("Are You Emotionally Intelligent or Just Sensitive?", system)
         self.assertIn("LATEST SUMMARY", system)
         self.assertIn("I stay calm", system)
         self.assertIn('"overall_score": 80', system)
@@ -811,7 +811,7 @@ class TraitenceAIChatContextTests(APITestCase):
         self.assertNotIn("RELATIONSHIP SUMMARY", system)
         self.assertNotIn("Secret relationship answer", system)
         self.assertNotIn("trust_building", system)
-        self.assertIn("Relationship Intelligence", system)
+        self.assertIn("Why Do Your Relationships Turn Out the Way They Do?", system)
         self.assertNotIn('"module_code"', system)
         self.assertNotIn('"module": "EQ"', system)
         self.assertNotIn('"module": "RI"', system)
@@ -835,7 +835,7 @@ class TraitenceAIChatContextTests(APITestCase):
     def test_chat_send_end_to_end(self, ollama_reply, tool_plan):
         EQReport.objects.create(
             user_profile=self.profile,
-            report={"module_name": "Emotional Intelligence", "response_grounding": {}},
+            report={"module_name": "Are You Emotionally Intelligent or Just Sensitive?", "response_grounding": {}},
             summary="My summary",
             overall_score=72,
             completed_at=timezone.now(),
@@ -846,7 +846,7 @@ class TraitenceAIChatContextTests(APITestCase):
         other_profile = UserProfile.objects.create(user=other_user, email=other_user.email)
         EQReport.objects.create(
             user_profile=other_profile,
-            report={"module_name": "Emotional Intelligence", "secret": "OTHER USER DATA"},
+            report={"module_name": "Are You Emotionally Intelligent or Just Sensitive?", "secret": "OTHER USER DATA"},
             summary="Other summary",
             overall_score=91,
             completed_at=timezone.now(),
@@ -883,7 +883,7 @@ class TraitenceAIChatContextTests(APITestCase):
     def test_execute_tool_is_scoped_to_user(self):
         EQReport.objects.create(
             user_profile=self.profile,
-            report={"module_name": "Emotional Intelligence"},
+            report={"module_name": "Are You Emotionally Intelligent or Just Sensitive?"},
             summary="Mine",
             overall_score=72,
             completed_at=timezone.now(),
@@ -894,7 +894,7 @@ class TraitenceAIChatContextTests(APITestCase):
         other_profile = UserProfile.objects.create(user=other_user, email=other_user.email)
         EQReport.objects.create(
             user_profile=other_profile,
-            report={"module_name": "Emotional Intelligence", "secret": "OTHER DATA"},
+            report={"module_name": "Are You Emotionally Intelligent or Just Sensitive?", "secret": "OTHER DATA"},
             summary="Theirs",
             overall_score=91,
             completed_at=timezone.now(),
@@ -909,14 +909,14 @@ class TraitenceAIChatContextTests(APITestCase):
 
         unknown = chat_tools.execute_tool("get_assessment", {"module_code": "XX"}, self.profile)
         self.assertIn("error", unknown)
-        self.assertIn("Emotional Intelligence", unknown["valid_assessments"])
+        self.assertIn("Are You Emotionally Intelligent or Just Sensitive?", unknown["valid_assessments"])
 
     @patch("TraitenceApp.views_chat._tool_plan")
     @patch("TraitenceApp.views_chat._ollama_reply", return_value="A warm reply")
     def test_chat_send_uses_tool_data(self, ollama_reply, tool_plan):
         EQReport.objects.create(
             user_profile=self.profile,
-            report={"module_name": "Emotional Intelligence"},
+            report={"module_name": "Are You Emotionally Intelligent or Just Sensitive?"},
             summary="My summary",
             overall_score=72,
             completed_at=timezone.now(),
@@ -954,7 +954,7 @@ class TraitenceAIChatContextTests(APITestCase):
     def test_planning_skipped_for_acknowledgement(self, ollama_reply, tool_plan):
         EQReport.objects.create(
             user_profile=self.profile,
-            report={"module_name": "Emotional Intelligence"},
+            report={"module_name": "Are You Emotionally Intelligent or Just Sensitive?"},
             summary="My summary",
             overall_score=72,
             completed_at=timezone.now(),
@@ -980,15 +980,15 @@ class TraitenceAIChatContextTests(APITestCase):
 
         self.assertEqual(active, "LP")
         system = messages[0]["content"]
-        self.assertIn("has not completed the Leadership Potential assessment", system)
-        self.assertIn("complete the Leadership Potential assessment first", system)
+        self.assertIn("has not completed the Were You Born to Lead or Follow? assessment", system)
+        self.assertIn("complete the Were You Born to Lead or Follow? assessment first", system)
 
     def test_final_messages_hide_codes_and_include_example_answers(self):
         EQReport.objects.create(
             user_profile=self.profile,
             report={
                 "module": "EQ",
-                "module_name": "Emotional Intelligence",
+                "module_name": "Are You Emotionally Intelligent or Just Sensitive?",
                 "dimensions": [{"domain": "empathy", "score": 80}],
                 "response_grounding": {
                     "domain_stats": {
@@ -1015,7 +1015,7 @@ class TraitenceAIChatContextTests(APITestCase):
         )
 
         system = messages[0]["content"]
-        self.assertIn("Emotional Intelligence", system)
+        self.assertIn("Are You Emotionally Intelligent or Just Sensitive?", system)
         self.assertIn("I stay calm when criticised", system)
         self.assertIn("yes/no suitability question", system)
         self.assertIn("example answers", system)

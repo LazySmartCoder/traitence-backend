@@ -258,7 +258,7 @@ def submit_iq_assessment(request):
     questions = _apply_question_overrides(_load_iq_bank(), data.get("questions"))
     result = compute_iq_scores(questions, merged_answers, response_times)
     module_id = str(data.get("module_id") or "IQ").upper()
-    module_name = str(data.get("module_name") or "Intelligence & Cognitive Ability")
+    module_name = str(data.get("module_name") or "Are You Actually Intelligent?")
     try:
         explanations = generate_question_explanations(
             result.get("per_question", []), module_id, module_name

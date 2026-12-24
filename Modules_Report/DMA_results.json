@@ -1,6 +1,6 @@
 {
   "module": "DMA",
-  "name": "Decision-Making Ability",
+  "name": "Do You Make Smart Decisions or Costly Mistakes?",
   "parameters": [
     {
       "domain": "problem_definition",

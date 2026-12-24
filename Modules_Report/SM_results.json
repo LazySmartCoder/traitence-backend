@@ -1,6 +1,6 @@
 {
   "module": "SM",
-  "name": "Stress Management",
+  "name": "Do You Break Under Pressure?",
   "parameters": [
     {
       "domain": "stress_recognition",
