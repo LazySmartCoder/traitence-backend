@@ -10,6 +10,7 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db import models
 from django.db.models import F
+from django.http import HttpResponse
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
@@ -52,6 +53,9 @@ from .scoring.reports import (
 from .scoring.archetypes import select_archetype_and_figure
 
 from .auth_views import get_authenticated_user
+from .report_email import send_report_ready_email
+from .report_pdf import build_report_pdf
+from .certificate_pdf import build_certificate_pdf, verify_url
 
 User = get_user_model()
 
@@ -380,6 +384,12 @@ def submit_iq_assessment(request):
             completed_at=timezone.now(),
             **domain_kwargs,
         )
+        send_report_ready_email(
+            email or (profile.email if profile else ""),
+            module_id,
+            module_name,
+            report_record.report_uid,
+        )
 
     return Response({
         "success": True,
@@ -509,6 +519,12 @@ def submit_module_assessment(request, module_name: str):
         if figure_image_url and profile.avatar != figure_image_url:
             profile.avatar = figure_image_url
             profile.save(update_fields=["avatar"])
+        send_report_ready_email(
+            email or (profile.email if profile else ""),
+            module_id,
+            module_title,
+            report_record.report_uid,
+        )
 
     return Response({
         "success": True,
@@ -580,13 +596,7 @@ def module_report_history(request, module_name: str):
     return Response({"module_id": code, "history": history})
 
 
-def _report_detail(request, *, report_id: int | None = None, report_uid: str | None = None):
-    user = get_authenticated_user(request)
-    if user is None:
-        return Response({"detail": "Authentication required."}, status=status.HTTP_401_UNAUTHORIZED)
-
-    record = None
-    code = None
+def _find_report(user, *, report_id: int | None = None, report_uid: str | None = None):
     for module_code, model in MODULE_REPORT_MODELS.items():
         records = model.objects.filter(user_profile__user=user)
         if report_uid is not None:
@@ -594,9 +604,16 @@ def _report_detail(request, *, report_id: int | None = None, report_uid: str | N
         else:
             candidate = records.filter(id=report_id).first()
         if candidate is not None:
-            record, code = candidate, module_code
-            break
+            return candidate, module_code
+    return None, None
 
+
+def _report_detail(request, *, report_id: int | None = None, report_uid: str | None = None):
+    user = get_authenticated_user(request)
+    if user is None:
+        return Response({"detail": "Authentication required."}, status=status.HTTP_401_UNAUTHORIZED)
+
+    record, code = _find_report(user, report_id=report_id, report_uid=report_uid)
     if record is None:
         return Response({"detail": "Report not found."}, status=status.HTTP_404_NOT_FOUND)
 
@@ -649,6 +666,95 @@ def report_detail_by_uid(request, report_uid: str):
 @permission_classes([AllowAny])
 def report_detail_by_id(request, report_id: int):
     return _report_detail(request, report_id=report_id)
+
+
+def _report_pdf(request, *, report_id: int | None = None, report_uid: str | None = None):
+    user = get_authenticated_user(request)
+    if user is None:
+        return Response({"detail": "Authentication required."}, status=status.HTTP_401_UNAUTHORIZED)
+
+    record, code = _find_report(user, report_id=report_id, report_uid=report_uid)
+    if record is None:
+        return Response({"detail": "Report not found."}, status=status.HTTP_404_NOT_FOUND)
+
+    pdf_bytes = build_report_pdf(record, code or "")
+    filename = f"Traitence-{code or 'Assessment'}-{record.report_uid}.pdf"
+    response = HttpResponse(pdf_bytes, content_type="application/pdf")
+    response["Content-Disposition"] = f'attachment; filename="{filename}"'
+    response["Cache-Control"] = "no-store"
+    return response
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def report_pdf_by_uid(request, report_uid: str):
+    return _report_pdf(request, report_uid=str(report_uid).strip().upper())
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def report_pdf_by_id(request, report_id: int):
+    return _report_pdf(request, report_id=report_id)
+
+
+def _certificate_payload(record, code: str) -> dict:
+    report = record.report or {}
+    profile = getattr(record, "user_profile", None)
+    recipient = (getattr(profile, "name", "") or "").strip() or None
+    email = (getattr(profile, "email", "") or "").strip()
+    if not recipient and email and "@" in email:
+        local = email.split("@", 1)[0].replace(".", " ").replace("_", " ").replace("-", " ").strip()
+        recipient = " ".join(part.capitalize() for part in local.split() if part) or "Traitence Member"
+    return {
+        "certificate_id": f"TC-{record.report_uid}",
+        "report_uid": record.report_uid,
+        "recipient_name": recipient or "Traitence Member",
+        "module_id": code,
+        "module_name": report.get("module_name") or code,
+        "completed_at": record.completed_at,
+        "verify_url": verify_url(record),
+    }
+
+
+def _report_certificate(request, *, report_id: int | None = None, report_uid: str | None = None):
+    user = get_authenticated_user(request)
+    if user is None:
+        return Response({"detail": "Authentication required."}, status=status.HTTP_401_UNAUTHORIZED)
+
+    record, code = _find_report(user, report_id=report_id, report_uid=report_uid)
+    if record is None:
+        return Response({"detail": "Report not found."}, status=status.HTTP_404_NOT_FOUND)
+
+    pdf_bytes = build_certificate_pdf(record, code or "")
+    filename = f"Traitence-Certificate-{code or 'Assessment'}-{record.report_uid}.pdf"
+    response = HttpResponse(pdf_bytes, content_type="application/pdf")
+    response["Content-Disposition"] = f'attachment; filename="{filename}"'
+    response["Cache-Control"] = "no-store"
+    return response
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def report_certificate_by_uid(request, report_uid: str):
+    return _report_certificate(request, report_uid=str(report_uid).strip().upper())
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def report_certificate_by_id(request, report_id: int):
+    return _report_certificate(request, report_id=report_id)
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def verify_certificate(request, report_uid: str):
+    uid = str(report_uid or "").strip().upper()
+    for module_code, model in MODULE_REPORT_MODELS.items():
+        record = model.objects.filter(report_uid__iexact=uid).select_related("user_profile").first()
+        if record is not None:
+            payload = _certificate_payload(record, module_code)
+            return Response({"valid": True, "certificate": payload})
+    return Response({"valid": False, "detail": "Certificate not found."}, status=status.HTTP_404_NOT_FOUND)
 
 
 @api_view(["POST"])

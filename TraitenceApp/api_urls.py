@@ -25,11 +25,16 @@ from .views_scoring import (
     profile_view,
     public_profile,
     rate_report,
+    report_certificate_by_id,
+    report_certificate_by_uid,
     report_detail_by_id,
     report_detail_by_uid,
+    report_pdf_by_id,
+    report_pdf_by_uid,
     regenerate_report_insights,
     submit_iq_assessment,
     submit_module_assessment,
+    verify_certificate,
 )
 
 urlpatterns = [
@@ -51,6 +56,11 @@ urlpatterns = [
     path("assessments/upvotes/", module_upvotes, name="module-upvotes"),
     path("assessments/reports/uid/<str:report_uid>/", report_detail_by_uid, name="report-detail-uid"),
     path("assessments/reports/id/<int:report_id>/", report_detail_by_id, name="report-detail-id"),
+    path("assessments/reports/uid/<str:report_uid>/pdf/", report_pdf_by_uid, name="report-pdf-uid"),
+    path("assessments/reports/id/<int:report_id>/pdf/", report_pdf_by_id, name="report-pdf-id"),
+    path("assessments/reports/uid/<str:report_uid>/certificate/", report_certificate_by_uid, name="report-certificate-uid"),
+    path("assessments/reports/id/<int:report_id>/certificate/", report_certificate_by_id, name="report-certificate-id"),
+    path("certificates/verify/<str:report_uid>/", verify_certificate, name="certificate-verify"),
     path("assessments/reports/<str:module_name>/history/", module_report_history, name="module-report-history"),
     path("assessments/reports/<int:report_id>/insights/", regenerate_report_insights, name="regenerate-report-insights"),
     path("assessments/reports/<int:report_id>/rate/", rate_report, name="rate-report"),

@@ -2,6 +2,7 @@ from datetime import timedelta
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.core import mail
 from django.test import SimpleTestCase, override_settings
 from django.utils import timezone
 from rest_framework.test import APITestCase
@@ -369,6 +370,7 @@ class FriendNoteTests(SimpleTestCase):
         self.assertNotRegex(report["friend_note"], r"\d")
 
 
+@override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
 class ModuleAssessmentSubmissionTests(APITestCase):
     def test_module_submission_requires_email(self):
         response = self.client.post(
@@ -403,6 +405,10 @@ class ModuleAssessmentSubmissionTests(APITestCase):
         self.assertIsNone(response.data["score_id"])
         self.assertIn("result", response.data)
         self.assertIn("report_id", response.data)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["assessment@example.com"])
+        self.assertIn(response.data["report_uid"], mail.outbox[0].body)
+        self.assertIn("/assessments/emotional-intelligence/results/", mail.outbox[0].body)
 
     @patch("TraitenceApp.scoring.archetypes.chat_completion_json", return_value=None)
     @patch("TraitenceApp.views_scoring.generate_question_explanations", return_value={})
@@ -447,11 +453,64 @@ class ModuleAssessmentSubmissionTests(APITestCase):
         self.assertTrue(report.archetype)
         self.assertTrue(report.historical_figure)
         self.assertIsNotNone(report.traitence_iq)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["iq@example.com"])
+        self.assertIn(report.report_uid, mail.outbox[0].body)
+        self.assertIn("/assessments/logical-reasoning/results/", mail.outbox[0].body)
 
         self.client.force_authenticate(user=get_user_model().objects.get(email="iq@example.com"))
         profile = self.client.get("/api/auth/me/")
         self.assertEqual(profile.status_code, 200)
         self.assertTrue(any(item["module_id"] == "IQ" for item in profile.data["completed"]))
+
+
+@override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+class ReportPdfTests(APITestCase):
+    @patch("TraitenceApp.views_scoring.generate_question_explanations", return_value={})
+    @patch("TraitenceApp.views_scoring.generate_iq_report")
+    def test_authenticated_user_can_download_designer_pdf(self, generate_iq_report, _explanations):
+        generate_iq_report.return_value = {
+            "module": "IQ",
+            "module_name": "Are You Actually Intelligent?",
+            "summary": "Your weighted cognitive score was 72/100.",
+            "short_description": "A balanced cognitive profile.",
+            "timing_note": "",
+            "dimensions": [{"label": "Logical reasoning", "score": 72}],
+            "insights": [],
+            "timing": {},
+            "parameters": [],
+            "insights_definition": [],
+            "model": "test-model",
+            "result": {},
+        }
+        response = self.client.post(
+            "/api/assessments/iq/submit/",
+            {
+                "email": "pdf@example.com",
+                "module_id": "IQ",
+                "module_name": "Are You Actually Intelligent?",
+                "answers": {"1": "583714"},
+                "response_times": {"1": 4.2},
+                "memory_responses": {},
+            },
+            format="json",
+        )
+        self.assertEqual(response.status_code, 201)
+        report_uid = response.data["report_uid"]
+        report_id = response.data["report_id"]
+
+        self.assertEqual(self.client.get(f"/api/assessments/reports/uid/{report_uid}/pdf/").status_code, 401)
+
+        self.client.force_authenticate(user=get_user_model().objects.get(email="pdf@example.com"))
+        for path in (
+            f"/api/assessments/reports/uid/{report_uid}/pdf/",
+            f"/api/assessments/reports/id/{report_id}/pdf/",
+        ):
+            pdf = self.client.get(path)
+            self.assertEqual(pdf.status_code, 200)
+            self.assertEqual(pdf["Content-Type"], "application/pdf")
+            self.assertIn("attachment;", pdf["Content-Disposition"])
+            self.assertTrue(pdf.content.startswith(b"%PDF-"))
 
 
 @override_settings(REPORT_PRICE_PAISE=2900, RAZORPAY_KEY_ID="test_key")

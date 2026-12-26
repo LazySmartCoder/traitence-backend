@@ -89,36 +89,90 @@ def get_authenticated_user(request):
 
 
 def _send_otp_email(email: str, code: str) -> None:
-    subject = f"Your Traitence code: {code}"
+    subject = "Your Traitence verification code"
     text = (
-        f"Your Traitence verification code is {code}.\n\n"
-        "Enter it to continue. It expires in 5 minutes.\n\n"
-        "If you didn't request this, you can safely ignore this email.\n"
+        "Hello,\n\n"
+        "We received a request to verify your email address for your Traitence account. "
+        "Use the one-time password (OTP) below to continue.\n\n"
+        "Your verification code is:\n\n"
+        f"{code}\n\n"
+        "This code is valid for 5 minutes.\n\n"
+        "For your security, do not share this code with anyone. Traitence will never ask you for your OTP.\n\n"
+        "Regards,\n"
+        "Team Traitence\n\n"
+        "--\n"
+        "© 2026 Traitence\n"
+        "Bengaluru, Karnataka, India\n"
+        "Visit website: https://traitence.me\n"
+        "Terms and Conditions: https://traitence.me/tac\n"
+        "Contact Support: hey@traitence.me\n\n"
+        "This is an automated email. Please do not reply to this message.\n"
     )
     html = f"""\
 <!doctype html>
 <html>
-  <body style="margin:0;padding:0;background:#f7f8f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f8f5;padding:32px 16px;">
+  <body style="margin:0;padding:0;background:#f4f6f3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f3;padding:40px 16px;">
       <tr>
         <td align="center">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:440px;background:#ffffff;border-radius:24px;padding:32px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e6ece8;border-radius:20px;overflow:hidden;box-shadow:0 16px 40px -24px rgba(22,36,28,0.18);">
             <tr>
-              <td style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6b7a70;">Traitence</td>
+              <td style="height:6px;background:#244b37;font-size:0;line-height:0;">&nbsp;</td>
             </tr>
             <tr>
-              <td style="padding-top:12px;font-size:24px;font-weight:600;color:#16241c;">Your verification code</td>
-            </tr>
-            <tr>
-              <td style="padding-top:8px;font-size:15px;line-height:1.6;color:#5c6b61;">Enter this code to continue. It expires in 5 minutes.</td>
-            </tr>
-            <tr>
-              <td style="padding-top:24px;">
-                <span style="display:inline-block;background:#244b37;color:#ffffff;border-radius:16px;padding:16px 24px;font-size:30px;letter-spacing:.35em;font-weight:600;">{code}</span>
+              <td style="padding:36px 40px 8px;">
+                <h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em;color:#16241c;">Your verification code</h1>
               </td>
             </tr>
             <tr>
-              <td style="padding-top:24px;font-size:13px;line-height:1.6;color:#8a978f;">If you didn't request this code, you can safely ignore this email.</td>
+              <td style="padding:16px 40px 0;font-size:15px;line-height:1.7;color:#33423a;">Hello,</td>
+            </tr>
+            <tr>
+              <td style="padding:12px 40px 0;font-size:15px;line-height:1.7;color:#5c6b61;">
+                We received a request to verify your email address for your Traitence account. Use the one-time password (OTP) below to continue.
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:28px 40px 0;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f8f5;border:1px dashed #b9cbc0;border-radius:16px;">
+                  <tr>
+                    <td align="center" style="padding:24px 16px;">
+                      <div style="font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6b7a70;">One-time password</div>
+                      <div style="padding-top:10px;font-size:36px;line-height:1.2;font-weight:700;color:#244b37;">{code}</div>
+                      <div style="padding-top:12px;font-size:13px;color:#5c6b61;">Valid for 5 minutes</div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px 40px 0;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf6ec;border-left:3px solid #d6a752;border-radius:8px;">
+                  <tr>
+                    <td style="padding:12px 16px;font-size:13px;line-height:1.7;color:#6b5a35;">
+                      For your security, do not share this code with anyone. Traitence will never ask you for your OTP.
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:28px 40px 32px;font-size:15px;line-height:1.7;color:#33423a;">
+                Regards,<br /><span style="font-weight:600;color:#16241c;">Team Traitence</span>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px 40px 32px;border-top:1px solid #e6ece8;background:#fafbf9;font-size:12px;line-height:1.9;color:#7a8780;">
+                <div>&copy; 2026 Traitence &middot; Bengaluru, Karnataka, India</div>
+                <div style="padding-top:6px;">
+                  <a href="https://traitence.me" style="color:#244b37;text-decoration:underline;">Visit website</a>
+                  <span style="padding:0 8px;color:#c4cfc8;">|</span>
+                  <a href="https://traitence.me/tac" style="color:#244b37;text-decoration:underline;">Terms and Conditions</a>
+                  <span style="padding:0 8px;color:#c4cfc8;">|</span>
+                  <a href="mailto:hey@traitence.me" style="color:#244b37;text-decoration:underline;">Contact Support</a>
+                </div>
+                <div style="padding-top:10px;color:#98a39c;">This is an automated email. Please do not reply to this message.</div>
+              </td>
             </tr>
           </table>
         </td>
